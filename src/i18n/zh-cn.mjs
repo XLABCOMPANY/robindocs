@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: '导航路径',
     onThisPage: '本页目录',
     lastUpdatedLabel: '更新于',
-    lastUpdatedDate: '2026-12-05',
+    lastUpdatedDate: '2026-12-06',
   },
 
   nav: {
@@ -74,16 +74,16 @@ export default {
 
   home: {
     title: 'Robindocs 开发者文档：架构设计与发布记录',
-    description: 'Robindocs 技术概览：基于 pdfcore WebAssembly 的 44 个网页 PDF 工具、16 个离线 Android 工具、系统架构、发布历史与开源许可清单。',
+    description: 'Robindocs 技术概览：基于 pdfcore WebAssembly 的 62 个网页 PDF 工具（55 个浏览器端、7 个服务端）、16 个离线 Android 工具、系统架构、发布历史与开源许可清单。',
     h1: 'Robindocs 开发者文档',
-    lead: 'Robindocs 是由 XLAB 基于自研 C++20 引擎 pdfcore（构建于 PDFium 与 qpdf 之上）开发的 PDF 阅读、编辑与转换平台。生产环境网页端面向 10 种语言提供 44 个在线 PDF 工具与 1 个格式转换中心，Android 版已在 Google Play 上线 16 个离线工具，iOS 版本正在筹备发布。',
+    lead: 'Robindocs 是由 XLAB 基于自研 C++20 引擎 pdfcore（构建于 PDFium 与 qpdf 之上）开发的 PDF 阅读、编辑与转换平台。生产环境网页端面向 10 种语言提供 62 个在线 PDF 工具与 1 个格式转换中心（63 个页面，31 个转换器），Android 版已在 Google Play 上线 16 个离线工具，iOS 版本正在筹备发布。',
     actions: {
       architecture: '系统架构',
       changelog: '发布更新日志',
     },
     metricsAriaLabel: '技术规格',
     metrics: [
-      { value: '44 + 1', label: '网页工具 + 格式转换中心', detail: '39 个在浏览器 WASM 本地运行，5 个 Office 转换在服务端内存处理' },
+      { value: '62 + 1', label: '网页工具 + 格式转换中心', detail: '55 个在浏览器 WASM/AI 本地运行，7 个 Office 转换在服务端内存处理' },
       { value: '16', label: '离线 Android 工具', detail: 'Android 7.0+ (arm64-v8a)，版本 1.0.3 (build 7)' },
       { value: '10', label: '支持语言', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: '全宽松许可技术栈', detail: '仅采用 BSD、MIT、Apache-2.0、zlib 与 SIL OFL 1.1' },
@@ -112,9 +112,9 @@ export default {
       rows: [
         {
           surface: 'Web (robindocs.com)',
-          stack: 'Astro、React 19、pdfcore WebAssembly',
-          execution: '39 个工具在浏览器本地内存运行（单文件上限 100 MB）；5 个 Office 工具在服务端内存转换',
-          status: '已上线（10 种语言，共 45 个页面）',
+          stack: 'Astro、React 19、pdfcore WebAssembly、Chrome AI',
+          execution: '55 个工具在浏览器本地内存或 Chrome AI 运行（单文件上限 100 MB）；7 个 Office 工具在服务端内存转换',
+          status: '已上线（10 种语言，共 63 个页面）',
         },
         {
           surface: 'Android (com.xlab.robindocs)',
@@ -156,7 +156,7 @@ export default {
         {
           key: 'licenses',
           title: '开源许可协议',
-          summary: '列出 pdfcore（PDFium、qpdf、HarfBuzz、Zopfli）、网页前端包、OFL 字体与 Material Symbols 的完整宽松许可组件清单。',
+          summary: '列出 pdfcore（PDFium、qpdf、HarfBuzz、Zopfli）、内置 hpvcd WASM、DOMPurify、网页前端包、OFL 字体与 Material Symbols 的完整宽松许可组件清单。',
           href: 'licenses/',
           cta: '查看许可清单',
         },
@@ -176,24 +176,24 @@ export default {
   },
 
   architecture: {
-    title: 'Robindocs 架构：pdfcore WASM 与 Office 内存转换',
-    description: '了解 Robindocs 如何通过 pdfcore 在本地运行 39 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中处理 5 个 Office 转换。',
+    title: 'Robindocs 架构：WASM 与纯内存转换',
+    description: '深入了解 Robindocs 如何通过 pdfcore 在本地运行 55 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。',
     h1: 'Robindocs 系统架构',
-    lead: 'Robindocs 根据文档格式的处理需求将执行路径划分为两条确定性管线。全部 39 个浏览器 PDF 工具与已发布的 16 个 Android 应用工具均在 pdfcore 本地运行且零文件上传；仅 5 个 Office 转 PDF 工具通过隔离的服务端内存流式转换并在完成后立即清除。',
+    lead: 'Robindocs 根据文档格式的处理需求将执行路径划分为两条确定性管线。全部 55 个浏览器 PDF 与 Chrome AI 工具及已发布的 16 个 Android 应用工具均在设备本地运行且零文件上传；仅 7 个 Office 转 PDF 工具通过隔离的服务端内存流式转换并在完成后立即清除。',
     diagram: {
       heading: '文档处理流程',
       caption: '图 1：本地 pdfcore 执行路径与隔离的纯内存 Office 转换管道对比。',
       ariaLabel: '展示浏览器或 Android 本地 pdfcore 处理流程以及基于 Go 和 Gotenberg 的隔离 Office 转 PDF 纯内存管道的架构流程图',
-      localTitle: '路径 A · 设备与浏览器本地（39 网页 + 16 Android）',
+      localTitle: '路径 A · 设备与浏览器（55 网页 + 16 Android）',
       localSub: '零文件上传 · 加载后支持离线运行',
       localStep1: '1. 文件输入',
       localStep1Detail: '系统选择器 / 浏览器拖放 (<= 100 MB)',
       localStep2: '2. pdfcore 引擎',
-      localStep2Detail: 'C++20 / WASM · PDFium + qpdf',
+      localStep2Detail: 'C++20 / WASM · PDFium, qpdf, Chrome AI',
       localStep3: '3. 本地输出',
       localStep3Detail: '增量保存（应用端）或完整副本（网页端）',
-      serverTitle: '路径 B · Office 转换（5 个服务端工具）',
-      serverSub: '仅限 DOCX、XLSX、PPTX、ODT、RTF 转 PDF',
+      serverTitle: '路径 B · Office 转换（7 个服务端工具）',
+      serverSub: 'DOCX, XLSX, PPTX, ODT, RTF, ODS, ODP',
       serverStep1: '1. 完整性校验',
       serverStep1Detail: 'Turnstile / App Check -> 15 分钟令牌',
       serverStep2: '2. Go convert-api',
@@ -209,7 +209,9 @@ export default {
         bullets: [
           '瓦片式渲染、文本搜索、表单域写入、越南语及中日韩字形排版、永久涂黑以及 AES-256 加密均在客户端进程内完成。',
           'PDF 转 Word 解析同样在 pdfcore 本地执行，无需调用转换服务器。',
-          '在网页端，39 个工具支持单文件最高 100 MB（合并 PDF 与图片转 PDF 支持最多 50 个文件且总计 100 MB），仅受限于标签页内存。',
+          '在网页端，55 个工具支持单文件最高 100 MB（合并 PDF 与图片转 PDF 支持最多 50 个文件且总计 100 MB），仅受限于标签页内存。',
+          'HEIC 转 PDF 通过三层本地管线解码：Safari 原生 createImageBitmap、ISOBMFF 解析器配合 WebCodecs VideoDecoder（执行 Display P3 到 sRGB 转换），以及当原生 HEIC 与 WebCodecs HEVC 均不可用时按需加载的内嵌 hpvcd (v0.3.6) WASM 回退方案。',
+          '翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中通过内置 Translator、LanguageDetector 与 Summarizer API 于设备本地运行（仅在用户点击时下载模型权重，绝不向外部上传文本），其他浏览器回退至本地 pdf-to-text 或 ocr-pdf。',
           '在 Android 应用中，已上线的 16 个工具全部可离线使用，仅可选的越南语 OCR 语言包和额外中日韩表单字体会在首次使用时按需下载。',
         ],
       },
@@ -242,10 +244,10 @@ export default {
       {
         id: 'office-server',
         h2: '纯内存 Go 与 Gotenberg Office 转换管道',
-        l0: '由于在移动网络下向浏览器分发完整的 LibreOffice WebAssembly 运行时不切实际，5 个 Office 转 PDF 工具（Word、Excel、PowerPoint、ODT 与 RTF 转 PDF）会通过 HTTPS 将文档发送至位于越南的隔离 Go 转换服务。',
+        l0: '由于在移动网络下向浏览器分发完整的 LibreOffice WebAssembly 运行时不切实际，7 个 Office 转 PDF 工具（Word、Excel、PowerPoint、ODT、RTF、ODS 与 ODP 转 PDF）会通过 HTTPS 将文档发送至位于越南的隔离 Go 转换服务。',
         steps: [
           '上传前客户端校验：网页端需通过 Cloudflare Turnstile 验证，Android 使用基于 Google Play Integrity 的 Firebase App Check，iOS 使用 Apple App Attest 或 DeviceCheck，验证通过后签发 15 分钟有效会话令牌。',
-          '内存内上传校验：Go API 会检查文件内容签名，剥除除扩展名（例如 .docx）外的原始文件名，并拒绝带宏文件、受密码保护的 Office 文件以及旧版 .doc、.xls、.ppt 二进制格式。',
+          '内存内上传校验：Go API 会检查文件内容签名，剥除除扩展名（例如 .docx、.ods 或 .odp）外的原始文件名，并拒绝带宏文件、受密码保护的 Office 文件以及旧版 .doc、.xls、.ppt 二进制格式。',
           '隔离转换执行：每次上传都在内存中交给 Gotenberg 容器内新启动的 LibreOffice 进程处理，容器配置为零外部互联网访问，确保文档内的外链无法发起网络请求。',
           '立即销毁数据：无论转换成功还是失败，HTTP 请求一结束，输入字节与输出 PDF 都会立即从内存中彻底抹除。',
         ],
@@ -266,7 +268,7 @@ export default {
 
   changelog: {
     title: 'Robindocs 更新日志：Android、网页与 iOS 发布',
-    description: '涵盖 Google Play 上 Android 1.0.0 至 1.0.3 版本、robindocs.com 44 个网页工具以及 iOS TestFlight 内部构建的已验证发布历史。',
+    description: '涵盖 Google Play 上 Android 1.0.0 至 1.0.3 版本、robindocs.com 62 个网页工具以及 iOS TestFlight 内部构建的已验证发布历史。',
     h1: 'Robindocs 发布更新日志',
     lead: '本更新日志记录已在 Google Play 正式发布的 Android 版本、robindocs.com 网页端重要里程碑以及 iOS 内部 TestFlight 构建。所有日期均按 GMT+7 时区记录并对应真实代码仓库标签与提交。',
     introLinkPrefix: '安装包说明与受支持的 Android 设备要求维护在 ',
@@ -274,6 +276,18 @@ export default {
     introLinkText: 'robindocs.com 的 Google Play 发布详情页',
     introLinkSuffix: '。',
     releases: [
+      {
+        id: 'web-2026-12-06',
+        platform: 'Web (robindocs.com)',
+        version: '支持 10 种语言的 62 工具套件',
+        date: '2026-12-06',
+        status: '生产环境 · 已上线',
+        items: [
+          '在 10 种语言中上线 18 个全新工具（共计 62 个工具：55 个浏览器/AI 工具 + 7 个纯内存 Office 转换器，加上 1 个转换中心共 63 个实时页面）：包括 16 个浏览器/AI 工具（pdf-to-ppt、epub-to-pdf、pdf-to-epub、csv-to-pdf、html-to-pdf、zip-to-pdf、pdf-to-tiff、pdf-to-webp、pdf-booklet、add-margins-pdf、bates-numbering-pdf、pdf-metadata-editor、pdf-word-counter、heic-to-pdf、translate-pdf、ai-pdf-summarizer）与 2 个纯内存服务端 Office 转换器（ods-to-pdf、odp-to-pdf）。',
+          '将 pdf-converter 中心扩展至 31 种格式转换（19 种转 PDF 与 12 种从 PDF 导出），并通过按需懒加载工具分包保持首屏页面体积不变。',
+          '在 heic-to-pdf 中实现三层本地 HEIC 解码（Safari 原生 createImageBitmap、ISOBMFF 解析器 + 带 Display P3 到 sRGB 校色的 WebCodecs VideoDecoder、按需加载内嵌 hpvcd v0.3.6 WASM 回退），并为 translate-pdf 与 ai-pdf-summarizer 接入基于 Translator、LanguageDetector 与 Summarizer 的桌面版 Chrome 138+ 端侧 AI。',
+        ],
+      },
       {
         id: 'android-1-0-3',
         platform: 'Android',
@@ -305,7 +319,7 @@ export default {
         status: '生产环境 · 已上线',
         items: [
           '上线 18 个新增浏览器工具与转换路由，以 10 种语言本地化路径提供共计 44 个工具（39 个浏览器 WASM 工具 + 5 个纯内存 Office 转换 + 1 个 PDF 转换中心 = 45 个实时页面）。',
-          '新增统一网页工作区框架、明确区分本地运行与服务器处理的交互文件卡、pdfcore WASM 中日韩字形渲染改进以及面向 EEA/UK/CH 的合规分析开关。',
+          '新增统一网页工作区框架、明确区分本地运行与服务器处理的交互文件卡、懒加载 ⌘K / / 快捷工具搜索面板、pdfcore WASM 中日韩字形渲染改进以及面向 EEA/UK/CH 的合规分析开关，并向搜索引擎开放 robindocs.com 索引收录。',
         ],
       },
       {
@@ -336,7 +350,7 @@ export default {
 
   licenses: {
     title: 'Robindocs 开源许可：全宽松许可软件栈',
-    description: 'Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、SIL OFL 字体、Material Symbols 与前端 npm 依赖包。',
+    description: 'Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、hpvcd、DOMPurify、SIL OFL 字体、Material Symbols 与网页前端依赖包。',
     h1: '开源许可协议与第三方依赖',
     lead: 'Robindocs 仅分发遵循 BSD、MIT、Apache-2.0、zlib、Unicode 与 SIL Open Font License 1.1 条款的宽松许可开源软件。无论是 pdfcore、移动端应用还是网页端生产构建，均未链接任何 GPL、LGPL 或 AGPL 库。',
     policyHeading: '纯宽松许可分发原则',
@@ -376,6 +390,7 @@ export default {
           ['Be Vietnam Pro', 'SIL OFL 1.1', '支持完整越南语变音符号的主界面与正文字体'],
           ['Bricolage Grotesque', 'SIL OFL 1.1', '用于网页标题与 Open Graph 分享图的展示字体'],
           ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', '供 PDF 表单填写与批注使用的引擎回退字体包'],
+          ['Noto Sans JP, Noto Sans KR, Noto Sans SC', 'SIL OFL 1.1', '用于日文、韩文与简体中文 Open Graph 分享卡片的子集化 CJK 字体'],
           ['Liberation Sans, Serif, Mono (v2.1.5)', 'SIL OFL 1.1', '度量兼容的标准字体家族（仅使用 2.x 系列）'],
           ['Material Symbols Rounded', 'Apache-2.0', '用于 Android 与网页端的 20 px 和 24 px 界面图标'],
         ],
@@ -383,16 +398,18 @@ export default {
       {
         id: 'web-packages',
         h2: '网页应用依赖包',
-        intro: '随 robindocs.com 前端页面及浏览器 Worker 一同分发的宽松许可 JavaScript 与 TypeScript 软件包。',
+        intro: '随 robindocs.com 前端页面及浏览器 Worker 一同分发的宽松许可 JavaScript、TypeScript 与 WebAssembly 软件包。',
         rows: [
           ['Astro & @astrojs/react', 'MIT', '静态站点生成与 React 局部交互水合'],
           ['React & React DOM', 'MIT', '浏览器内交互式 PDF 工作区与工具控件'],
-          ['fflate', 'MIT', '用于拆分 PDF 与图片导出的浏览器端高速 ZIP 打包'],
+          ['fflate', 'MIT', '用于拆分 PDF、图片导出、EPUB、ZIP、PPTX 与贝茨 ZIP 打包的浏览器端高速 ZIP 压缩及 OOXML/EPUB 打包解包'],
+          ['DOMPurify (v3.5.1)', 'Apache-2.0', '采用 Apache-2.0 OR MPL-2.0 双重许可（依 Apache-2.0 条款采用）；在 HTML 转 PDF 与 EPUB 转 PDF 排版前清洗不可信 HTML 及 EPUB XHTML'],
           ['jsPDF & svg2pdf.js', 'MIT', '客户端 SVG 与画布转 PDF 工具库'],
-          ['marked', 'MIT', '用于 Markdown 转 PDF 的 Markdown 语法解析'],
+          ['marked', 'MIT', '用于 Markdown 转 PDF 解析以及 AI PDF 摘要结果渲染'],
           ['diff', 'BSD-3-Clause', '用于对比 PDF 的逐行与文本差异计算'],
-          ['UTIF2', 'MIT', '用于 TIFF 转 PDF 的多页 TIFF 解码'],
+          ['UTIF2', 'MIT', '用于 TIFF 转 PDF 与 PDF 转 TIFF 的多页 TIFF 解码及编码'],
           ['onnxruntime-web', 'MIT', '客户端 WebAssembly 神经网络 OCR 推理运行时'],
+          ['hpvcd (v0.3.6, 内嵌分支)', 'BSD-3-Clause OR Apache-2.0', 'Copyright Radzivon Bartoshyk (https://github.com/awxkee/hpvcd, tag 0.3.6, 37b56dc)；为规避 LGPL 协议的 libheif 而引入，加入 4 行 wasm32 单线程 ThreadPool::new 保护并通过 wasm-bindgen (MIT OR Apache-2.0) 编译；仅在原生 HEIC 与 WebCodecs HEVC 不可用时按需懒加载'],
         ],
       },
     ],
@@ -400,7 +417,7 @@ export default {
 
   faq: {
     title: 'Robindocs 开发者常见问题：离线、限制与安全',
-    description: '解答 Robindocs 离线可用工具、浏览器本地存储、文件大小限制、增量数字签名、Android 权限机制与请求完整性校验等技术疑问。',
+    description: '详细解答 Robindocs 62 个网页工具与 16 个 Android 工具的离线运行范围、浏览器本地存储、文件大小与页数上限、增量数字签名、零权限架构以及请求完整性校验等技术疑问。',
     h1: '开发者与 IT 管理员常见问题',
     lead: '面向工程师、安全评估人员与 IT 管理员的技术解答，说明 Robindocs 如何处理本地文件、浏览器内存、Office 转换服务器隔离、数字签名与移动应用权限。',
     morePrefix: '终端用户的操作问答请参阅 ',
@@ -414,17 +431,17 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Robindocs 哪些工具支持离线运行？',
-        a: '已发布的 Android 应用中的全部 16 个工具均通过原生 pdfcore C++ 引擎完全离线运行，包含内置拉丁字符 OCR。只有可选的越南语 OCR 包和额外中日韩表单字体会在首次使用时按需下载一次。在网页端，页面加载完成后全部 39 个浏览器工具都在 WebAssembly 中本地执行，仅 5 个 Office 转 PDF 工具需要联网连接转换服务器。',
+        a: '已发布的 Android 应用中的全部 16 个工具均通过原生 pdfcore C++ 引擎完全离线运行，包含内置拉丁字符 OCR。只有可选的越南语 OCR 包和额外中日韩表单字体会在首次使用时按需下载一次。在网页端，页面加载完成后 55 个浏览器工具都在本地执行：pdfcore WebAssembly 本地运行，HEIC 转 PDF 通过三层路径（Safari 原生 createImageBitmap、ISOBMFF + WebCodecs VideoDecoder 或按需加载的内嵌 hpvcd WASM）在本地解码，翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中由用户点击下载模型权重后在设备本地运行（其他环境可回退至本地 pdf-to-text 或 ocr-pdf）。仅 7 个 Office 转 PDF 工具需要联网连接转换服务器。',
       },
       {
         id: 'where-files-go',
         q: '文件在处理过程中会存放在哪里？',
-        a: '对于 39 个网页本地工具和全部 16 个 Android 应用工具，PDF 字节数据永远不会离开用户设备。用户在网页工具落地页选择文件后，文件仅会在跳转进入编辑器工作区的一瞬间暂存在本地浏览器存储中，工作区打开文档后即刻删除。5 个 Office 转换工具（Word、Excel、PowerPoint、ODT、RTF 转 PDF）会经 HTTPS 上传至位于越南的服务器，全程仅驻留于内存而绝不写入磁盘，并在断网隔离容器中请求完成或失败后立即清除。',
+        a: '对于 55 个网页本地工具和全部 16 个 Android 应用工具，PDF 字节数据与提取出的文本永远不会离开用户设备。用户在网页工具落地页选择文件后，文件仅会在跳转进入编辑器工作区的一瞬间暂存在本地浏览器存储中，工作区打开文档后即刻删除；Chrome 138+ 翻译与摘要 AI API 同样严格在设备端执行且绝不外传文本，HEIC 转 PDF 全部三层均在当前标签页内完成解码。7 个 Office 转换工具（Word、Excel、PowerPoint、ODT、RTF、ODS 与 ODP 转 PDF）会经 HTTPS 上传至位于越南的服务器，全程仅驻留于内存而绝不写入磁盘，并在断网隔离容器中请求完成或失败后立即清除。',
       },
       {
         id: 'formats-and-limits',
         q: '支持哪些文件格式，大小和页数上限是多少？',
-        a: '浏览器 WASM 工具支持单文件最大 100 MB 的 PDF 与图片（合并 PDF 和 JPG/PNG 转 PDF 最多支持 50 个文件且总计 100 MB）。Office 转换服务器支持 .docx、.xlsx、.pptx、.odt 和 .rtf 文件，匿名请求上限为 25 MB、300 页、60 秒；使用 XLAB 账号登录或在 Android 上使用激励凭证后上限提升至 100 MB、1,000 页、120 秒。带有宏的文件、加密的 Office 文档以及旧版 .doc、.xls、.ppt 格式一律拒绝接收。',
+        a: '浏览器 WASM 工具支持单文件最大 100 MB 的 PDF、电子书、标记文本、压缩包与图片（合并 PDF 和图片转 PDF 最多支持 50 个文件且总计 100 MB）。Office 转换服务器支持 .docx、.xlsx、.pptx、.odt、.rtf、.ods 和 .odp 文件，匿名请求上限为 25 MB、300 页、60 秒；使用 XLAB 账号登录或在 Android 上使用激励凭证后上限提升至 100 MB、1,000 页、120 秒。带有宏的文件、加密的 Office 文档以及旧版 .doc、.xls、.ppt 格式一律拒绝接收。',
       },
       {
         id: 'incremental-save-signatures',
@@ -438,8 +455,8 @@ export default {
       },
       {
         id: 'why-five-server-tools',
-        q: '为什么 PDF 转 Word 在本地运行，而 5 个 Office 工具需要服务器？',
-        a: '将 PDF 版面区块解析为 Word (.docx) 可在 pdfcore 内部直接完成而无需外部依赖。但要把复杂的 Word、Excel、PowerPoint、ODT 和 RTF 排版高保真地渲染为 PDF，必须依赖完整的办公套件排版引擎（Gotenberg 容器内的 LibreOffice），若打包进浏览器会迫使移动网络用户下载数百兆资源。借助纯内存隔离服务器既能保证网页端轻快打开，又能维持零磁盘持久化。',
+        q: '为什么 PDF 转 Word 在本地运行，而 7 个 Office 工具需要服务器？',
+        a: '将 PDF 版面区块解析为 Word (.docx) 可在 pdfcore 内部直接完成而无需外部依赖。但要把复杂的 Word、Excel、PowerPoint、ODT、RTF、ODS 和 ODP 排版高保真地渲染为 PDF，必须依赖完整的办公套件排版引擎（Gotenberg 容器内的 LibreOffice），若打包进浏览器会迫使移动网络用户下载数百兆资源。借助纯内存隔离服务器既能保证网页端轻快打开，又能维持零磁盘持久化。',
       },
       {
         id: 'bot-integrity-checks',

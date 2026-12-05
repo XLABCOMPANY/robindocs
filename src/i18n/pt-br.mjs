@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: 'Navegação estrutural',
     onThisPage: 'Nesta página',
     lastUpdatedLabel: 'Atualizado',
-    lastUpdatedDate: '2026-12-05',
+    lastUpdatedDate: '2026-12-06',
   },
 
   nav: {
@@ -76,19 +76,19 @@ export default {
   },
 
   home: {
-    // 57 chars (<= 60)
+    // 55 chars (<= 60)
     title: 'Documentação Técnica Robindocs: Arquitetura e Versões',
-    // 144 chars (110-158)
-    description: 'Visão técnica do Robindocs: 44 ferramentas PDF web via pdfcore WebAssembly, 16 ferramentas Android offline, arquitetura, lançamentos e licenças.',
+    // 143 chars (110-158)
+    description: 'Visão técnica do Robindocs: 62 ferramentas PDF web (55 navegador, 7 servidor), 16 ferramentas Android offline, arquitetura, versões e licenças.',
     h1: 'Documentação para desenvolvedores Robindocs',
-    lead: 'O Robindocs é um leitor, editor e conversor de PDF desenvolvido pela XLAB sobre o pdfcore, um motor interno em C++20 construído sobre PDFium e qpdf. A plataforma web executa 44 ferramentas PDF ativas mais 1 central de conversão de formatos em 10 idiomas, enquanto o aplicativo Android entrega 16 ferramentas offline no Google Play e a versão iOS está em preparação.',
+    lead: 'O Robindocs é um leitor, editor e conversor de PDF desenvolvido pela XLAB sobre o pdfcore, um motor interno em C++20 construído sobre PDFium e qpdf. A plataforma web executa 62 ferramentas PDF ativas mais 1 central de conversão de formatos (63 páginas, 31 conversores) em 10 idiomas, enquanto o aplicativo Android entrega 16 ferramentas offline no Google Play e a versão iOS está em preparação.',
     actions: {
       architecture: 'Arquitetura do sistema',
       changelog: 'Histórico de versões',
     },
     metricsAriaLabel: 'Especificações técnicas',
     metrics: [
-      { value: '44 + 1', label: 'Ferramentas web + conversor central', detail: '39 rodam em WASM no navegador, 5 conversores Office rodam na RAM do servidor' },
+      { value: '62 + 1', label: 'Ferramentas web + conversor central', detail: '55 rodam em WASM/IA no navegador, 7 conversores Office rodam na RAM do servidor' },
       { value: '16', label: 'Ferramentas Android offline', detail: 'Android 7.0+ (arm64-v8a), versão 1.0.3 (build 7)' },
       { value: '10', label: 'Idiomas suportados', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Pilha 100% permissiva', detail: 'Somente BSD, MIT, Apache-2.0, zlib e SIL OFL 1.1' },
@@ -117,9 +117,9 @@ export default {
       rows: [
         {
           surface: 'Web (robindocs.com)',
-          stack: 'Astro, React 19, pdfcore WebAssembly',
-          execution: '39 ferramentas rodam localmente na memória do navegador (até 100 MB); 5 ferramentas Office convertem na RAM do servidor',
-          status: 'No ar (45 páginas em 10 idiomas)',
+          stack: 'Astro, React 19, pdfcore WebAssembly, Chrome AI',
+          execution: '55 ferramentas rodam localmente na memória do navegador ou Chrome AI (até 100 MB); 7 ferramentas Office convertem na RAM do servidor',
+          status: 'No ar (63 páginas em 10 idiomas)',
         },
         {
           surface: 'Android (com.xlab.robindocs)',
@@ -161,7 +161,7 @@ export default {
         {
           key: 'licenses',
           title: 'Licenças de código aberto',
-          summary: 'Inventário completo de componentes permissivos no pdfcore (PDFium, qpdf, HarfBuzz, Zopfli), pacotes web, fontes OFL e Material Symbols.',
+          summary: 'Inventário completo de componentes permissivos no pdfcore (PDFium, qpdf, HarfBuzz, Zopfli), hpvcd WASM incorporado, DOMPurify, pacotes web, fontes OFL e Material Symbols.',
           href: 'licenses/',
           cta: 'Ver licenças',
         },
@@ -181,26 +181,26 @@ export default {
   },
 
   architecture: {
-    // 55 chars (<= 60)
+    // 53 chars (<= 60)
     title: 'Arquitetura Robindocs: pdfcore WASM e RAM do Servidor',
-    // 144 chars (110-158)
-    description: 'Veja como o Robindocs executa 39 ferramentas web e 16 Android localmente via pdfcore, enquanto 5 conversores Office operam em RAM isolada.',
+    // 139 chars (110-158)
+    description: 'Veja como o Robindocs executa 55 ferramentas web e 16 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.',
     h1: 'Arquitetura do sistema Robindocs',
-    lead: 'O Robindocs divide a execução de documentos em dois caminhos determinísticos conforme os requisitos de formato. Todas as 39 ferramentas PDF de navegador e as 16 ferramentas lançadas no app Android rodam localmente dentro do pdfcore sem enviar arquivos, enquanto 5 conversores Office para PDF processam arquivos na RAM isolada do servidor e os apagam ao concluir.',
+    lead: 'O Robindocs divide a execução de documentos em dois caminhos determinísticos conforme os requisitos de formato. Todas as 55 ferramentas PDF e de IA do Chrome no navegador e as 16 ferramentas lançadas no app Android rodam localmente no dispositivo sem enviar arquivos, enquanto 7 conversores Office para PDF processam arquivos na RAM isolada do servidor e os apagam ao concluir.',
     diagram: {
       heading: 'Fluxo de processamento de documentos',
       caption: 'Figura 1: Caminho de execução local pdfcore versus fluxo de conversão Office isolado somente em RAM.',
       ariaLabel: 'Diagrama de fluxo arquitetural mostrando o processamento local do pdfcore no navegador ou Android ao lado do fluxo isolado Go e Gotenberg em RAM para Office para PDF',
-      localTitle: 'Caminho A · Dispositivo e Navegador (39 Web + 16 Android)',
+      localTitle: 'Caminho A · Dispositivo e Navegador (55 Web + 16 Android)',
       localSub: 'Zero envio de arquivos · Roda offline após carregar',
       localStep1: '1. Entrada do arquivo',
       localStep1Detail: 'Seletor do sistema / Arrastar (<= 100 MB)',
       localStep2: '2. Motor pdfcore',
-      localStep2Detail: 'C++20 / WASM · PDFium + qpdf',
+      localStep2Detail: 'C++20 / WASM · PDFium, qpdf e Chrome AI',
       localStep3: '3. Saída local',
       localStep3Detail: 'Salvamento incremental (apps) ou cópia (web)',
-      serverTitle: 'Caminho B · Conversão Office (5 Ferramentas)',
-      serverSub: 'Somente DOCX, XLSX, PPTX, ODT, RTF para PDF',
+      serverTitle: 'Caminho B · Conversão Office (7 Ferramentas)',
+      serverSub: 'DOCX, XLSX, PPTX, ODT, RTF, ODS, ODP para PDF',
       serverStep1: '1. Checagem de atestado',
       serverStep1Detail: 'Turnstile / App Check -> token 15 min',
       serverStep2: '2. Go convert-api',
@@ -216,7 +216,9 @@ export default {
         bullets: [
           'Renderização em blocos, busca de texto, preenchimento de formulários, conformação de glifos vietnamitas e CJK, tarjamento permanente e criptografia AES-256 rodam dentro do processo do cliente.',
           'A extração de PDF para Word também roda localmente no pdfcore sem acionar o servidor de conversão.',
-          'Na web, 39 ferramentas aceitam arquivos de até 100 MB por documento (até 50 arquivos e 100 MB combinados em Juntar PDF e imagens para PDF), limitadas apenas pela memória da aba.',
+          'Na web, 55 ferramentas aceitam arquivos de até 100 MB por documento (até 50 arquivos e 100 MB combinados em Juntar PDF e imagens para PDF), limitadas apenas pela memória da aba.',
+          'HEIC para PDF decodifica localmente em um fluxo de 3 camadas: createImageBitmap nativo no Safari, analisador ISOBMFF junto ao WebCodecs VideoDecoder (convertendo Display P3 para sRGB) e um fallback WebAssembly hpvcd (v0.3.6) incorporado e carregado sob demanda quando nem HEIC nativo nem WebCodecs HEVC estão disponíveis.',
+          'Traduzir PDF e Resumir PDF com IA rodam no dispositivo no Chrome 138+ para desktop pelas APIs integradas Translator, LanguageDetector e Summarizer (baixando pesos do modelo somente ao clique do usuário, com zero envio externo de texto) e recorrem ao pdf-to-text ou ocr-pdf local nos demais navegadores.',
           'No aplicativo Android, todas as 16 ferramentas lançadas funcionam offline; apenas o pacote opcional de OCR vietnamita e fontes extras CJK para formulários são baixados no primeiro uso.',
         ],
       },
@@ -249,10 +251,10 @@ export default {
       {
         id: 'office-server',
         h2: 'Fluxo de conversão Office em Go e Gotenberg somente em RAM',
-        l0: 'Cinco ferramentas Office para PDF (Word, Excel, PowerPoint, ODT e RTF para PDF) enviam documentos via HTTPS para um serviço isolado de conversão em Go no Vietnã porque distribuir um LibreOffice completo em WebAssembly é inviável para conexões móveis.',
+        l0: 'Sete ferramentas Office para PDF (Word, Excel, PowerPoint, ODT, RTF, ODS e ODP para PDF) enviam documentos via HTTPS para um serviço isolado de conversão em Go no Vietnã porque distribuir um LibreOffice completo em WebAssembly é inviável para conexões móveis.',
         steps: [
           'Atestado antes do envio: clientes web passam por verificação Cloudflare Turnstile; o Android usa Firebase App Check com Google Play Integrity; o iOS usa Apple App Attest ou DeviceCheck. Verificações válidas emitem um token de sessão de 15 minutos.',
-          'Validação do envio na memória: a API Go checa assinaturas de conteúdo, remove o nome original preservando apenas a extensão (por exemplo .docx) e recusa arquivos com macros, arquivos Office com senha e binários legados .doc, .xls ou .ppt.',
+          'Validação do envio na memória: a API Go checa assinaturas de conteúdo, remove o nome original preservando apenas a extensão (por exemplo .docx, .ods ou .odp) e recusa arquivos com macros, arquivos Office com senha e binários legados .doc, .xls ou .ppt.',
           'Conversão isolada: cada envio passa em RAM para um processo novo do LibreOffice dentro de um contêiner Gotenberg configurado sem acesso de saída à internet para que links embutidos não disparem chamadas externas.',
           'Descarte imediato: tanto os bytes de entrada quanto o PDF gerado são eliminados da memória assim que a requisição HTTP termina, com sucesso ou erro.',
         ],
@@ -272,10 +274,10 @@ export default {
   },
 
   changelog: {
-    // 57 chars (<= 60)
+    // 50 chars (<= 60)
     title: 'Histórico de Versões Robindocs: Android, Web e iOS',
-    // 144 chars (110-158)
-    description: 'Histórico versionado de lançamentos do Robindocs abrangendo Android 1.0.0 a 1.0.3, 44 ferramentas web em robindocs.com e builds TestFlight iOS.',
+    // 139 chars (110-158)
+    description: 'Histórico versionado de lançamentos do Robindocs abrangendo Android 1.0.0 a 1.0.3, 62 ferramentas web em robindocs.com e TestFlight iOS.',
     h1: 'Histórico de lançamentos do Robindocs',
     lead: 'Este registro documenta lançamentos verificados em produção no Google Play para Android, marcos da plataforma web em robindocs.com e compilações internas de TestFlight no iOS. Todas as datas seguem GMT+7 e refletem tags e commits reais do repositório.',
     introLinkPrefix: 'Instruções de instalação e requisitos de aparelhos Android compatíveis ficam na ',
@@ -283,6 +285,18 @@ export default {
     introLinkText: 'página de download e detalhes do app Android no robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-06',
+        platform: 'Web (robindocs.com)',
+        version: 'Pacote de 62 ferramentas em 10 idiomas',
+        date: '2026-12-06',
+        status: 'Produção · No ar',
+        items: [
+          'Lançou 18 novas ferramentas em 10 idiomas (total de 62 ferramentas: 55 no navegador/IA + 7 conversores Office somente em RAM, mais 1 central de conversão = 63 páginas web ativas): 16 ferramentas de navegador/IA (pdf-to-ppt, epub-to-pdf, pdf-to-epub, csv-to-pdf, html-to-pdf, zip-to-pdf, pdf-to-tiff, pdf-to-webp, pdf-booklet, add-margins-pdf, bates-numbering-pdf, pdf-metadata-editor, pdf-word-counter, heic-to-pdf, translate-pdf, ai-pdf-summarizer) e 2 conversores Office em RAM no servidor (ods-to-pdf, odp-to-pdf).',
+          'Expandiu a central pdf-converter para 31 conversores de formatos (19 para PDF e 12 a partir de PDF) mantendo o tamanho do pacote inicial inalterado graças ao carregamento sob demanda.',
+          'Adicionou decodificação local de HEIC em 3 camadas no heic-to-pdf (createImageBitmap nativo no Safari, analisador ISOBMFF + WebCodecs VideoDecoder com conversão Display P3 para sRGB e fallback WASM hpvcd v0.3.6 incorporado sob demanda) e IA no dispositivo no Chrome 138+ desktop para translate-pdf e ai-pdf-summarizer via Translator, LanguageDetector e Summarizer.',
+        ],
+      },
       {
         id: 'android-1-0-3',
         platform: 'Android',
@@ -314,7 +328,7 @@ export default {
         status: 'Produção · No ar',
         items: [
           'Lançou 18 ferramentas adicionais de navegador e rotas de conversão (totalizando 44 ferramentas: 39 WASM no navegador + 5 conversores Office em RAM + 1 central de conversão = 45 páginas ativas) com URLs localizadas em 10 idiomas.',
-          'Adicionou estrutura unificada de espaço de trabalho web, cartões interativos diferenciando execução local de servidor, melhorias de renderização CJK no pdfcore WASM e analítica condicionada a consentimento no EEE/UK/CH.',
+          'Adicionou estrutura unificada de espaço de trabalho web, cartões interativos diferenciando execução local de servidor, paleta rápida de busca de ferramentas sob demanda ⌘K / /, melhorias de renderização CJK no pdfcore WASM, analítica condicionada a consentimento no EEE/UK/CH e abertura de robindocs.com para indexação em buscadores.',
         ],
       },
       {
@@ -344,10 +358,10 @@ export default {
   },
 
   licenses: {
-    // 57 chars (<= 60)
+    // 51 chars (<= 60)
     title: 'Licenças Open Source do Robindocs: Pilha Permissiva',
-    // 144 chars (110-158)
-    description: 'Política de software aberto permissivo e licenças dos componentes do Robindocs: PDFium, qpdf, fontes OFL, Material Symbols e pacotes web.',
+    // 139 chars (110-158)
+    description: 'Política de software aberto permissivo e licenças dos componentes do Robindocs: PDFium, qpdf, hpvcd, DOMPurify, fontes OFL e pacotes web.',
     h1: 'Licenças de código aberto e dependências',
     lead: 'O Robindocs distribui exclusivamente software de código aberto sob licenças permissivas BSD, MIT, Apache-2.0, zlib, Unicode e SIL Open Font License 1.1. Nenhuma biblioteca GPL, LGPL ou AGPL é vinculada ao pdfcore, aos aplicativos móveis ou ao pacote web em produção.',
     policyHeading: 'Política de entrega apenas permissiva',
@@ -387,6 +401,7 @@ export default {
           ['Be Vietnam Pro', 'SIL OFL 1.1', 'Fonte principal de interface e texto com suporte completo a acentos vietnamitas'],
           ['Bricolage Grotesque', 'SIL OFL 1.1', 'Fonte de títulos usada nos cabeçalhos web e imagens Open Graph'],
           ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', 'Pacote de fontes alternativo do motor para formulários e anotações PDF'],
+          ['Noto Sans JP, Noto Sans KR, Noto Sans SC', 'SIL OFL 1.1', 'Fontes CJK em subconjuntos para cartões Open Graph em japonês, coreano e chinês simplificado'],
           ['Liberation Sans, Serif, Mono (v2.1.5)', 'SIL OFL 1.1', 'Família de fontes padrão compatível em métricas (somente série 2.x)'],
           ['Material Symbols Rounded', 'Apache-2.0', 'Iconografia de interface em 20 px e 24 px no Android e na web'],
         ],
@@ -394,26 +409,28 @@ export default {
       {
         id: 'web-packages',
         h2: 'Pacotes da aplicação web',
-        intro: 'Pacotes JavaScript e TypeScript permissivos entregues no frontend de robindocs.com e no worker do navegador.',
+        intro: 'Pacotes JavaScript, TypeScript e WebAssembly permissivos entregues no frontend de robindocs.com e no worker do navegador.',
         rows: [
           ['Astro & @astrojs/react', 'MIT', 'Geração de site estático e hidratação de ilhas React'],
           ['React & React DOM', 'MIT', 'Espaço de trabalho interativo de PDF e controles de ferramentas'],
-          ['fflate', 'MIT', 'Compactação ZIP rápida no navegador para Dividir PDF e exportação de imagens'],
+          ['fflate', 'MIT', 'Compactação ZIP rápida e empacotamento/desempacotamento OOXML e EPUB no navegador para Dividir PDF, exportação de imagens, EPUB, ZIP, PPTX e pacotes Bates ZIP'],
+          ['DOMPurify (v3.5.1)', 'Apache-2.0', 'Licenciamento duplo Apache-2.0 OR MPL-2.0 (adotado sob Apache-2.0); higieniza HTML não confiável e XHTML de EPUB antes do layout em HTML para PDF e EPUB para PDF'],
           ['jsPDF & svg2pdf.js', 'MIT', 'Utilitários de conversão SVG e canvas para PDF no cliente'],
-          ['marked', 'MIT', 'Análise de Markdown para conversão de Markdown para PDF'],
+          ['marked', 'MIT', 'Análise e renderização de Markdown para conversão Markdown para PDF e saída de resumo PDF por IA'],
           ['diff', 'BSD-3-Clause', 'Comparação de linhas e texto para Comparar PDF'],
-          ['UTIF2', 'MIT', 'Decodificação TIFF multipágina para TIFF para PDF'],
+          ['UTIF2', 'MIT', 'Decodificação e codificação TIFF multipágina para TIFF para PDF e PDF para TIFF'],
           ['onnxruntime-web', 'MIT', 'Runtime de inferência OCR neural em WebAssembly no lado do cliente'],
+          ['hpvcd (v0.3.6, fork incorporado)', 'BSD-3-Clause OR Apache-2.0', 'Copyright Radzivon Bartoshyk (https://github.com/awxkee/hpvcd, tag 0.3.6, 37b56dc); incorporado com guarda de 4 linhas ThreadPool::new single-threaded em wasm32 e compilado via wasm-bindgen (MIT OR Apache-2.0) para evitar libheif LGPL; carregado sob demanda apenas quando HEIC nativo e WebCodecs HEVC não estão disponíveis'],
         ],
       },
     ],
   },
 
   faq: {
-    // 55 chars (<= 60)
+    // 51 chars (<= 60)
     title: 'FAQ Técnico Robindocs: Offline, Limites e Segurança',
-    // 145 chars (110-158)
-    description: 'Respostas técnicas sobre ferramentas offline do Robindocs, memória do navegador, limites de arquivo, assinaturas incrementais e permissões Android.',
+    // 138 chars (110-158)
+    description: 'Respostas técnicas sobre ferramentas offline do Robindocs, memória do navegador, limites de arquivo, assinaturas incrementais e Android.',
     h1: 'Perguntas frequentes de desenvolvedores e TI',
     lead: 'Respostas para engenheiros, revisores de segurança e administradores de TI que avaliam como o Robindocs trata arquivos locais, memória do navegador, isolamento do servidor Office, assinaturas digitais e permissões móveis.',
     morePrefix: 'Dúvidas de fluxo para usuários finais estão cobertas na seção de ',
@@ -427,17 +444,17 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Quais ferramentas do Robindocs funcionam offline?',
-        a: 'Todas as 16 ferramentas do aplicativo Android lançado rodam totalmente offline usando o motor C++ nativo pdfcore, incluindo o OCR em alfabeto latino integrado. Apenas o pacote opcional de OCR vietnamita e fontes CJK extras de formulário são baixados uma vez no primeiro uso. Na web, todas as 39 ferramentas de navegador executam localmente em WebAssembly após o carregamento da página, enquanto as 5 ferramentas Office para PDF exigem conexão para alcançar o servidor de conversão.',
+        a: 'Todas as 16 ferramentas do aplicativo Android lançado rodam totalmente offline usando o motor C++ nativo pdfcore, incluindo o OCR em alfabeto latino integrado. Apenas o pacote opcional de OCR vietnamita e fontes CJK extras de formulário são baixados uma vez no primeiro uso. Na web, todas as 55 ferramentas de navegador executam localmente após o carregamento: o pdfcore WebAssembly roda localmente, HEIC para PDF decodifica localmente em 3 camadas (createImageBitmap nativo no Safari, ISOBMFF + WebCodecs VideoDecoder ou hpvcd WASM incorporado sob demanda) e Traduzir PDF / Resumir PDF com IA usam a IA integrada no dispositivo do Chrome 138+ desktop após o usuário clicar para baixar pesos do modelo (recorrendo a pdf-to-text ou ocr-pdf localmente nos demais casos). As 7 ferramentas Office para PDF exigem conexão para alcançar o servidor de conversão.',
       },
       {
         id: 'where-files-go',
         q: 'Para onde vão os arquivos do usuário durante o processamento?',
-        a: 'Nas 39 ferramentas de navegador e nas 16 ferramentas do app Android, os bytes do PDF nunca saem do dispositivo do usuário. Ao selecionar um arquivo na página de entrada web, ele fica guardado temporariamente no armazenamento local do navegador apenas até a aba do editor carregá-lo, sendo apagado logo em seguida. Nos 5 conversores Office (Word, Excel, PowerPoint, ODT e RTF para PDF), o envio vai por HTTPS ao nosso servidor no Vietnã, permanece estritamente em RAM sem gravação em disco, roda em contêiner isolado sem acesso à internet e é apagado ao concluir ou falhar a requisição.',
+        a: 'Nas 55 ferramentas de navegador e nas 16 ferramentas do app Android, os bytes do PDF e o texto extraído nunca saem do dispositivo do usuário. Ao selecionar um arquivo na página de entrada web, ele fica guardado temporariamente no armazenamento local do navegador apenas até a aba do editor carregá-lo, sendo apagado logo em seguida; as APIs de IA Traduzir e Resumir no Chrome 138+ rodam estritamente no dispositivo com zero envio externo de texto, e HEIC para PDF decodifica localmente na aba em todas as 3 camadas. Nos 7 conversores Office (Word, Excel, PowerPoint, ODT, RTF, ODS e ODP para PDF), o envio vai por HTTPS ao nosso servidor no Vietnã, permanece estritamente em RAM sem gravação em disco, roda em contêiner isolado sem acesso à internet e é apagado ao concluir ou falhar a requisição.',
       },
       {
         id: 'formats-and-limits',
         q: 'Quais são os formatos suportados e os limites de tamanho de arquivo?',
-        a: 'As ferramentas WASM de navegador aceitam PDFs e imagens de até 100 MB por arquivo (Juntar PDF e JPG/PNG para PDF aceitam até 50 arquivos e 100 MB no total). O servidor de conversão Office aceita .docx, .xlsx, .pptx, .odt e .rtf de até 25 MB, 300 páginas e 60 segundos em requisições anônimas, ou até 100 MB, 1.000 páginas e 120 segundos com conta XLAB conectada ou bilhete premiado no Android. Arquivos com macros, arquivos Office com senha e formatos legados .doc, .xls ou .ppt são recusados.',
+        a: 'As ferramentas WASM de navegador aceitam PDFs, e-books, marcação, pacotes ZIP e imagens de até 100 MB por arquivo (Juntar PDF e imagens para PDF aceitam até 50 arquivos e 100 MB no total). O servidor de conversão Office aceita .docx, .xlsx, .pptx, .odt, .rtf, .ods e .odp de até 25 MB, 300 páginas e 60 segundos em requisições anônimas, ou até 100 MB, 1.000 páginas e 120 segundos com conta XLAB conectada ou bilhete premiado no Android. Arquivos com macros, arquivos Office com senha e formatos legados .doc, .xls ou .ppt são recusados.',
       },
       {
         id: 'incremental-save-signatures',
@@ -451,8 +468,8 @@ export default {
       },
       {
         id: 'why-five-server-tools',
-        q: 'Por que 5 ferramentas Office usam servidor enquanto PDF para Word roda localmente?',
-        a: 'Analisar blocos de layout de um PDF para gerar Word (.docx) é feito diretamente dentro do pdfcore sem dependências externas. Já converter layouts complexos de Word, Excel, PowerPoint, ODT e RTF para PDF fiel exige um motor completo de escritório (LibreOffice dentro do Gotenberg), o que forçaria downloads de centenas de megabytes no navegador móvel. Rodar isso em servidor isolado em RAM mantém o cliente web leve sem persistência em disco.',
+        q: 'Por que 7 ferramentas Office usam servidor enquanto PDF para Word roda localmente?',
+        a: 'Analisar blocos de layout de um PDF para gerar Word (.docx) é feito diretamente dentro do pdfcore sem dependências externas. Já converter layouts complexos de Word, Excel, PowerPoint, ODT, RTF, ODS e ODP para PDF fiel exige um motor completo de escritório (LibreOffice dentro do Gotenberg), o que forçaria downloads de centenas de megabytes no navegador móvel. Rodar isso em servidor isolado em RAM mantém o cliente web leve sem persistência em disco.',
       },
       {
         id: 'bot-integrity-checks',

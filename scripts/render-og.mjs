@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
-const ROBINDOCS_SITE = '/Users/tungnguyen/Documents/workspace/webcloudphone/robindocs/site';
+const ROBINDOCS_SITE = process.env.ROBINDOCS_SITE || join(ROOT, '../robindocs/site');
 const require = createRequire(join(ROBINDOCS_SITE, 'package.json'));
 const { chromium } = require('playwright');
 
@@ -153,7 +153,7 @@ const html = `<!doctype html>
     <div class="foot">
       <div><strong>xlabcompany.github.io/robindocs</strong> · XLAB CO.,LTD</div>
       <div class="pill-row">
-        <span class="pill">44 Web Tools</span>
+        <span class="pill">62 Web Tools</span>
         <span class="pill">16 Android Tools</span>
         <span class="pill">10 Languages</span>
       </div>

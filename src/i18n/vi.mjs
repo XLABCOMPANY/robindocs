@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: 'Đường dẫn',
     onThisPage: 'Trên trang này',
     lastUpdatedLabel: 'Cập nhật',
-    lastUpdatedDate: '2026-12-05',
+    lastUpdatedDate: '2026-12-06',
   },
 
   nav: {
@@ -76,19 +76,19 @@ export default {
   },
 
   home: {
-    // 55 chars (<= 60)
+    // 50 chars (<= 60)
     title: 'Tài liệu kỹ thuật Robindocs: Kiến trúc & Phiên bản',
     // 141 chars (110-158)
-    description: 'Tổng quan kỹ thuật Robindocs: 44 công cụ PDF web chạy pdfcore WebAssembly, 16 công cụ Android offline, kiến trúc, nhật ký phát hành và giấy phép.',
+    description: 'Tổng quan kỹ thuật Robindocs: 62 công cụ PDF web (55 trình duyệt, 7 máy chủ), 16 công cụ Android offline, kiến trúc, phát hành và giấy phép.',
     h1: 'Tài liệu nhà phát triển Robindocs',
-    lead: 'Robindocs là trình đọc, chỉnh sửa và chuyển đổi PDF do XLAB phát triển trên pdfcore, engine C++20 tự xây dựng dựa trên PDFium và qpdf. Nền tảng web chạy 44 công cụ PDF cùng 1 trang hub chuyển đổi qua 10 ngôn ngữ, ứng dụng Android cung cấp 16 công cụ ngoại tuyến trên Google Play và bản iOS đang được chuẩn bị.',
+    lead: 'Robindocs là trình đọc, chỉnh sửa và chuyển đổi PDF do XLAB phát triển trên pdfcore, engine C++20 tự xây dựng dựa trên PDFium và qpdf. Nền tảng web chạy 62 công cụ PDF cùng 1 trang hub chuyển đổi (63 trang hoạt động, 31 trình chuyển định dạng) qua 10 ngôn ngữ, ứng dụng Android cung cấp 16 công cụ ngoại tuyến trên Google Play và bản iOS đang được chuẩn bị.',
     actions: {
       architecture: 'Kiến trúc hệ thống',
       changelog: 'Nhật ký phát hành',
     },
     metricsAriaLabel: 'Thông số kỹ thuật',
     metrics: [
-      { value: '44 + 1', label: 'Công cụ web + hub chuyển đổi', detail: '39 chạy bằng WASM tại trình duyệt, 5 công cụ Office chạy trong RAM máy chủ' },
+      { value: '62 + 1', label: 'Công cụ web + hub chuyển đổi', detail: '55 chạy bằng WASM/AI tại trình duyệt, 7 công cụ Office chạy trong RAM máy chủ' },
       { value: '16', label: 'Công cụ Android offline', detail: 'Android 7.0+ (arm64-v8a), phiên bản 1.0.3 (build 7)' },
       { value: '10', label: 'Ngôn ngữ hỗ trợ', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Thư viện giấy phép thoáng', detail: 'Chỉ dùng BSD, MIT, Apache-2.0, zlib và SIL OFL 1.1' },
@@ -117,9 +117,9 @@ export default {
       rows: [
         {
           surface: 'Web (robindocs.com)',
-          stack: 'Astro, React 19, pdfcore WebAssembly',
-          execution: '39 công cụ chạy cục bộ trong bộ nhớ trình duyệt (tối đa 100 MB); 5 công cụ Office chạy trong RAM máy chủ',
-          status: 'Đang chạy (45 trang qua 10 ngôn ngữ)',
+          stack: 'Astro, React 19, pdfcore WebAssembly, Chrome AI',
+          execution: '55 công cụ chạy cục bộ trong bộ nhớ trình duyệt hoặc Chrome AI (tối đa 100 MB); 7 công cụ Office chạy trong RAM máy chủ',
+          status: 'Đang chạy (63 trang qua 10 ngôn ngữ)',
         },
         {
           surface: 'Android (com.xlab.robindocs)',
@@ -161,7 +161,7 @@ export default {
         {
           key: 'licenses',
           title: 'Giấy phép mã nguồn mở',
-          summary: 'Danh mục đầy đủ các thành phần giấy phép thoáng trong pdfcore (PDFium, qpdf, HarfBuzz, Zopfli), gói web, phông SIL OFL và Material Symbols.',
+          summary: 'Danh mục đầy đủ các thành phần giấy phép thoáng trong pdfcore (PDFium, qpdf, HarfBuzz, Zopfli), hpvcd WASM lưu nội bộ, DOMPurify, gói web, phông SIL OFL và Material Symbols.',
           href: 'licenses/',
           cta: 'Xem giấy phép',
         },
@@ -181,26 +181,26 @@ export default {
   },
 
   architecture: {
-    // 55 chars (<= 60)
+    // 47 chars (<= 60)
     title: 'Kiến trúc Robindocs: pdfcore WASM & RAM máy chủ',
-    // 138 chars (110-158)
-    description: 'Tìm hiểu cách Robindocs chạy cục bộ 39 công cụ web và 16 công cụ Android qua pdfcore, còn 5 công cụ Office chạy trong RAM máy chủ tách biệt.',
+    // 141 chars (110-158)
+    description: 'Tìm hiểu cách Robindocs chạy cục bộ 55 công cụ web và 16 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.',
     h1: 'Kiến trúc hệ thống Robindocs',
-    lead: 'Robindocs tách việc xử lý tài liệu thành hai luồng xác định rõ theo yêu cầu định dạng. Toàn bộ 39 công cụ PDF trên trình duyệt và 16 công cụ đã phát hành trên Android chạy cục bộ trong pdfcore không tải tệp lên, trong khi 5 công cụ chuyển Office sang PDF chạy qua RAM máy chủ tách biệt và xoá ngay khi xong.',
+    lead: 'Robindocs tách việc xử lý tài liệu thành hai luồng xác định rõ theo yêu cầu định dạng. Toàn bộ 55 công cụ PDF và Chrome AI trên trình duyệt cùng 16 công cụ đã phát hành trên Android chạy cục bộ tại thiết bị không tải tệp lên, trong khi 7 công cụ chuyển Office sang PDF chạy qua RAM máy chủ tách biệt và xoá ngay khi xong.',
     diagram: {
       heading: 'Luồng xử lý tài liệu',
       caption: 'Hình 1: Luồng thực thi cục bộ pdfcore đối chiếu với luồng chuyển đổi Office trong RAM tách biệt.',
       ariaLabel: 'Sơ đồ kiến trúc minh hoạ luồng xử lý pdfcore cục bộ trên trình duyệt hoặc Android song song với luồng Go và Gotenberg chạy trong RAM cho Office sang PDF',
-      localTitle: 'Luồng A · Thiết bị & Trình duyệt (39 Web + 16 Android)',
+      localTitle: 'Luồng A · Thiết bị & Trình duyệt (55 Web + 16 Android)',
       localSub: 'Không tải lên · Chạy offline sau khi nạp',
       localStep1: '1. Đầu vào tệp',
       localStep1Detail: 'Bộ chọn hệ thống / Thả tệp (<= 100 MB)',
       localStep2: '2. Engine pdfcore',
-      localStep2Detail: 'C++20 / WASM · PDFium + qpdf',
+      localStep2Detail: 'C++20 / WASM · PDFium, qpdf & Chrome AI',
       localStep3: '3. Đầu ra cục bộ',
       localStep3Detail: 'Lưu bổ sung (app) hoặc ghi bản mới (web)',
-      serverTitle: 'Luồng B · Chuyển đổi Office (5 công cụ máy chủ)',
-      serverSub: 'Chỉ DOCX, XLSX, PPTX, ODT, RTF sang PDF',
+      serverTitle: 'Luồng B · Chuyển đổi Office (7 công cụ máy chủ)',
+      serverSub: 'DOCX, XLSX, PPTX, ODT, RTF, ODS, ODP sang PDF',
       serverStep1: '1. Kiểm tra xác thực',
       serverStep1Detail: 'Turnstile / App Check -> token 15 phút',
       serverStep2: '2. Dịch vụ Go convert-api',
@@ -216,7 +216,9 @@ export default {
         bullets: [
           'Dựng trang theo ô lưới, tìm chữ, điền biểu mẫu, định hình chữ tiếng Việt và CJK, che nội dung và mã hoá AES-256 đều chạy bên trong tiến trình máy khách.',
           'Tính năng trích xuất PDF sang Word cũng chạy cục bộ trong pdfcore thay vì gọi máy chủ chuyển đổi.',
-          'Trên web, 39 công cụ nhận tệp tới 100 MB mỗi tài liệu (tối đa 50 tệp và tổng 100 MB cho Ghép PDF và ảnh sang PDF), chỉ giới hạn bởi RAM của tab.',
+          'Trên web, 55 công cụ nhận tệp tới 100 MB mỗi tài liệu (tối đa 50 tệp và tổng 100 MB cho Ghép PDF và ảnh sang PDF), chỉ giới hạn bởi RAM của tab.',
+          'HEIC sang PDF giải mã cục bộ qua luồng 3 tầng: createImageBitmap gốc trên Safari, bộ tách ISOBMFF kết hợp WebCodecs VideoDecoder (chuyển Display P3 sang sRGB), và nhánh dự phòng WebAssembly hpvcd (v0.3.6) lưu nội bộ tải lười khi cả HEIC gốc lẫn WebCodecs HEVC đều không khả dụng.',
+          'Dịch PDF và Tóm tắt PDF bằng AI chạy trên thiết bị ở Chrome 138+ máy tính qua các API tích hợp Translator, LanguageDetector và Summarizer (chỉ tải trọng số mô hình khi người dùng bấm và không gửi văn bản ra ngoài), đồng thời có phương án dự phòng sang pdf-to-text hoặc ocr-pdf trên trình duyệt khác.',
           'Trong ứng dụng Android, cả 16 công cụ đều chạy offline; chỉ có gói OCR tiếng Việt tuỳ chọn và bộ phông biểu mẫu CJK mở rộng tải một lần ở lần dùng đầu.',
         ],
       },
@@ -249,10 +251,10 @@ export default {
       {
         id: 'office-server',
         h2: 'Luồng chuyển đổi Office Go và Gotenberg chỉ chạy trong RAM',
-        l0: 'Năm công cụ Office sang PDF (Word, Excel, PowerPoint, ODT và RTF sang PDF) gửi tài liệu qua HTTPS tới dịch vụ chuyển đổi Go tách biệt đặt tại Việt Nam vì nhúng cả bộ LibreOffice vào WebAssembly quá nặng cho mạng di động.',
+        l0: 'Bảy công cụ Office sang PDF (Word, Excel, PowerPoint, ODT, RTF, ODS và ODP sang PDF) gửi tài liệu qua HTTPS tới dịch vụ chuyển đổi Go tách biệt đặt tại Việt Nam vì nhúng cả bộ LibreOffice vào WebAssembly quá nặng cho mạng di động.',
         steps: [
           'Xác thực trước khi tải lên: trình duyệt vượt qua kiểm tra Cloudflare Turnstile; Android dùng Firebase App Check kèm Google Play Integrity; iOS dùng Apple App Attest hoặc DeviceCheck. Kiểm tra hợp lệ cấp token phiên 15 phút.',
-          'Kiểm tra tệp tải lên trong bộ nhớ: API Go kiểm tra chữ ký định dạng, bỏ tên tệp gốc chỉ giữ phần mở rộng (ví dụ .docx), và từ chối tệp chứa macro, tệp Office có mật khẩu cũng như định dạng cũ .doc, .xls, .ppt.',
+          'Kiểm tra tệp tải lên trong bộ nhớ: API Go kiểm tra chữ ký định dạng, bỏ tên tệp gốc chỉ giữ phần mở rộng (ví dụ .docx, .ods hoặc .odp), và từ chối tệp chứa macro, tệp Office có mật khẩu cũng như định dạng cũ .doc, .xls, .ppt.',
           'Chuyển đổi cách ly: mỗi lượt tải lên đi thẳng trong RAM vào một tiến trình LibreOffice mới trong container Gotenberg đã chặn hoàn toàn Internet đi ra ngoài để liên kết nhúng không gọi mạng được.',
           'Xoá ngay lập tức: cả dữ liệu đầu vào lẫn PDF kết quả được xoá sạch khỏi bộ nhớ ngay khi yêu cầu HTTP kết thúc, dù chuyển đổi thành công hay lỗi.',
         ],
@@ -272,10 +274,10 @@ export default {
   },
 
   changelog: {
-    // 55 chars (<= 60)
+    // 48 chars (<= 60)
     title: 'Nhật ký phát hành Robindocs: Android, Web và iOS',
     // 141 chars (110-158)
-    description: 'Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 44 công cụ web trên robindocs.com và các bản TestFlight iOS nội bộ.',
+    description: 'Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 62 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.',
     h1: 'Nhật ký phát hành Robindocs',
     lead: 'Nhật ký này ghi lại các bản phát hành Android chính thức trên Google Play, các mốc nền tảng web trên robindocs.com và các bản TestFlight iOS nội bộ. Mọi mốc ngày dùng giờ GMT+7 và khớp với tag phát hành trong kho mã nguồn.',
     introLinkPrefix: 'Thông tin cài đặt và cấu hình Android hỗ trợ được duy trì tại ',
@@ -283,6 +285,18 @@ export default {
     introLinkText: 'trang tải ứng dụng Android chính thức trên robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-06',
+        platform: 'Web (robindocs.com)',
+        version: 'Bộ 62 công cụ qua 10 ngôn ngữ',
+        date: '2026-12-06',
+        status: 'Chính thức · Đang chạy',
+        items: [
+          'Ra mắt thêm 18 công cụ mới qua 10 ngôn ngữ (tổng 62 công cụ: 55 trình duyệt/AI + 7 trình chuyển Office chỉ chạy trong RAM, cộng 1 hub chuyển đổi = 63 trang web hoạt động): 16 công cụ trình duyệt/AI (pdf-to-ppt, epub-to-pdf, pdf-to-epub, csv-to-pdf, html-to-pdf, zip-to-pdf, pdf-to-tiff, pdf-to-webp, pdf-booklet, add-margins-pdf, bates-numbering-pdf, pdf-metadata-editor, pdf-word-counter, heic-to-pdf, translate-pdf, ai-pdf-summarizer) và 2 trình chuyển Office qua RAM máy chủ (ods-to-pdf, odp-to-pdf).',
+          'Mở rộng hub pdf-converter lên 31 định dạng chuyển đổi (19 sang PDF và 12 từ PDF) mà vẫn giữ nguyên kích thước gói tải ban đầu nhờ nạp lười các phần công cụ.',
+          'Bổ sung giải mã HEIC cục bộ 3 tầng trong heic-to-pdf (createImageBitmap gốc Safari, bộ tách ISOBMFF + WebCodecs VideoDecoder chuyển Display P3 sang sRGB, và hpvcd v0.3.6 WASM lưu nội bộ tải lười) cùng AI chạy trên thiết bị ở Chrome 138+ máy tính cho translate-pdf và ai-pdf-summarizer qua Translator, LanguageDetector và Summarizer.',
+        ],
+      },
       {
         id: 'android-1-0-3',
         platform: 'Android',
@@ -314,7 +328,7 @@ export default {
         status: 'Chính thức · Đang chạy',
         items: [
           'Ra mắt thêm 18 công cụ trình duyệt và tuyến chuyển đổi (tổng 44 công cụ: 39 WASM trình duyệt + 5 chuyển đổi Office qua RAM + 1 hub chuyển đổi PDF = 45 trang hoạt động) với đường dẫn bản địa hoá cho 10 ngôn ngữ.',
-          'Bổ sung khung làm việc thống nhất trên trình duyệt, thẻ thả tệp phân biệt rõ xử lý cục bộ với máy chủ, cập nhật dựng ký tự CJK trong pdfcore WASM và đo lường theo đồng ý tại EEA/UK/CH.',
+          'Bổ sung khung làm việc thống nhất trên trình duyệt, thẻ thả tệp phân biệt rõ xử lý cục bộ với máy chủ, bảng tìm công cụ nhanh nạp lười ⌘K / /, cập nhật dựng ký tự CJK trong pdfcore WASM, đo lường theo đồng ý tại EEA/UK/CH và mở robindocs.com cho máy tìm kiếm lập chỉ mục.',
         ],
       },
       {
@@ -344,10 +358,10 @@ export default {
   },
 
   licenses: {
-    // 55 chars (<= 60)
+    // 57 chars (<= 60)
     title: 'Giấy phép nguồn mở Robindocs: Thành phần giấy phép thoáng',
-    // 141 chars (110-158)
-    description: 'Chính sách phần mềm nguồn mở giấy phép thoáng và danh mục thư viện của Robindocs: PDFium, qpdf, phông OFL, Material Symbols và gói JavaScript web.',
+    // 134 chars (110-158)
+    description: 'Chính sách phần mềm nguồn mở và danh mục thư viện của Robindocs: PDFium, qpdf, hpvcd, DOMPurify, phông OFL và gói JavaScript web.',
     h1: 'Giấy phép và thư viện mã nguồn mở',
     lead: 'Robindocs chỉ đóng gói các phần mềm mã nguồn mở có giấy phép thoáng thuộc nhóm BSD, MIT, Apache-2.0, zlib, Unicode và SIL Open Font License 1.1. Không có thư viện GPL, LGPL hay AGPL nào được liên kết vào pdfcore, ứng dụng di động hay gói web phát hành.',
     policyHeading: 'Chính sách chỉ dùng giấy phép thoáng',
@@ -387,6 +401,7 @@ export default {
           ['Be Vietnam Pro', 'SIL OFL 1.1', 'Phông giao diện và nội dung chính hỗ trợ đầy đủ dấu tiếng Việt'],
           ['Bricolage Grotesque', 'SIL OFL 1.1', 'Phông tiêu đề hiển thị dùng trên web và ảnh Open Graph'],
           ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', 'Gói phông dự phòng của engine khi điền biểu mẫu và chú thích PDF'],
+          ['Noto Sans JP, Noto Sans KR, Noto Sans SC', 'SIL OFL 1.1', 'Phông CJK rút gọn dùng cho thẻ Open Graph tiếng Nhật, Hàn và Trung giản thể'],
           ['Liberation Sans, Serif, Mono (v2.1.5)', 'SIL OFL 1.1', 'Họ phông chuẩn tương thích kích thước chữ (chỉ dùng nhánh 2.x)'],
           ['Material Symbols Rounded', 'Apache-2.0', 'Biểu tượng giao diện cỡ 20 px và 24 px trên Android và web'],
         ],
@@ -394,16 +409,18 @@ export default {
       {
         id: 'web-packages',
         h2: 'Gói phần mềm ứng dụng web',
-        intro: 'Các gói JavaScript và TypeScript giấy phép thoáng đóng gói trong giao diện robindocs.com và worker trình duyệt.',
+        intro: 'Các gói JavaScript, TypeScript và WebAssembly giấy phép thoáng đóng gói trong giao diện robindocs.com và worker trình duyệt.',
         rows: [
           ['Astro & @astrojs/react', 'MIT', 'Dựng trang tĩnh và kích hoạt thành phần tương tác React'],
           ['React & React DOM', 'MIT', 'Không gian xử lý PDF tương tác và bảng điều khiển công cụ'],
-          ['fflate', 'MIT', 'Đóng gói tệp ZIP nhanh ngay trên trình duyệt cho Tách PDF và xuất ảnh'],
+          ['fflate', 'MIT', 'Đóng mở tệp ZIP nhanh và xử lý OOXML/EPUB ngay trên trình duyệt cho Tách PDF, xuất ảnh, EPUB, ZIP, PPTX và gói Bates ZIP'],
+          ['DOMPurify (v3.5.1)', 'Apache-2.0', 'Giấy phép kép Apache-2.0 OR MPL-2.0 (chọn áp dụng Apache-2.0); làm sạch mã HTML và EPUB XHTML trước khi dàn trang trong HTML sang PDF và EPUB sang PDF'],
           ['jsPDF & svg2pdf.js', 'MIT', 'Tiện ích chuyển đổi SVG và canvas sang PDF tại máy khách'],
-          ['marked', 'MIT', 'Phân tích cú pháp Markdown cho công cụ Markdown sang PDF'],
+          ['marked', 'MIT', 'Phân tích và dựng Markdown cho công cụ Markdown sang PDF và kết quả tóm tắt PDF bằng AI'],
           ['diff', 'BSD-3-Clause', 'Đối chiếu từng dòng và văn bản cho công cụ So sánh PDF'],
-          ['UTIF2', 'MIT', 'Giải mã ảnh TIFF nhiều trang cho TIFF sang PDF'],
+          ['UTIF2', 'MIT', 'Giải mã và mã hoá ảnh TIFF nhiều trang cho TIFF sang PDF và PDF sang TIFF'],
           ['onnxruntime-web', 'MIT', 'Môi trường suy luận OCR mạng nơ-ron bằng WebAssembly tại trình duyệt'],
+          ['hpvcd (v0.3.6, nhánh lưu nội bộ)', 'BSD-3-Clause OR Apache-2.0', 'Bản quyền Radzivon Bartoshyk (https://github.com/awxkee/hpvcd, tag 0.3.6, 37b56dc); lưu nội bộ kèm vá 4 dòng ThreadPool::new đơn luồng cho wasm32 và biên dịch qua wasm-bindgen (MIT OR Apache-2.0) để tránh libheif LGPL; chỉ nạp lười khi HEIC gốc và WebCodecs HEVC không khả dụng'],
         ],
       },
     ],
@@ -412,8 +429,8 @@ export default {
   faq: {
     // 55 chars (<= 60)
     title: 'Hỏi đáp kỹ thuật Robindocs: Offline, Giới hạn & Bảo mật',
-    // 145 chars (110-158)
-    description: 'Giải đáp kỹ thuật về công cụ offline của Robindocs, lưu trữ trình duyệt, giới hạn tệp, lưu bổ sung chữ ký số, quyền Android và xác thực chống bot.',
+    // 138 chars (110-158)
+    description: 'Giải đáp kỹ thuật về công cụ offline của Robindocs, lưu trữ trình duyệt, giới hạn tệp, chữ ký số lưu bổ sung, quyền Android và xác thực.',
     h1: 'Câu hỏi thường gặp cho kỹ sư và IT',
     lead: 'Câu trả lời dành cho kỹ sư phần mềm, chuyên gia đánh giá bảo mật và quản trị viên IT về cách Robindocs xử lý tệp cục bộ, bộ nhớ trình duyệt, máy chủ Office tách biệt, chữ ký số và quyền ứng dụng di động.',
     morePrefix: 'Các câu hỏi thao tác của người dùng cuối được giải đáp tại ',
@@ -427,17 +444,17 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Những công cụ Robindocs nào hoạt động ngoại tuyến?',
-        a: 'Cả 16 công cụ trong ứng dụng Android đã phát hành đều chạy ngoại tuyến hoàn toàn bằng engine C++ pdfcore gốc, bao gồm OCR chữ Latin có sẵn. Chỉ gói OCR tiếng Việt tuỳ chọn và phông biểu mẫu CJK mở rộng cần tải một lần ở lần dùng đầu tiên. Trên web, tất cả 39 công cụ trình duyệt chạy cục bộ bằng WebAssembly sau khi tải trang, còn 5 công cụ Office sang PDF cần kết nối mạng để gửi tới máy chủ chuyển đổi.',
+        a: 'Cả 16 công cụ trong ứng dụng Android đã phát hành đều chạy ngoại tuyến hoàn toàn bằng engine C++ pdfcore gốc, bao gồm OCR chữ Latin có sẵn. Chỉ gói OCR tiếng Việt tuỳ chọn và phông biểu mẫu CJK mở rộng cần tải một lần ở lần dùng đầu tiên. Trên web, tất cả 55 công cụ trình duyệt đều thực thi cục bộ sau khi nạp trang: pdfcore WebAssembly chạy tại máy, HEIC sang PDF giải mã cục bộ qua 3 tầng (createImageBitmap gốc Safari, ISOBMFF + WebCodecs VideoDecoder hoặc hpvcd WASM lưu nội bộ tải lười), còn Dịch PDF và Tóm tắt PDF bằng AI chạy AI tích hợp trên thiết bị ở Chrome 138+ máy tính sau khi người dùng bấm tải trọng số mô hình (hoặc dùng dự phòng pdf-to-text hay ocr-pdf). Bảy công cụ Office sang PDF cần kết nối Internet tới máy chủ chuyển đổi.',
       },
       {
         id: 'where-files-go',
         q: 'Tệp của người dùng đi đâu trong quá trình xử lý?',
-        a: 'Với 39 công cụ trình duyệt và 16 công cụ ứng dụng Android, dữ liệu byte của PDF không bao giờ rời khỏi thiết bị người dùng. Khi chọn tệp trên trang công cụ web, tệp chỉ nằm tạm trong bộ nhớ trình duyệt cục bộ cho đến lúc không gian làm việc mở tệp lên rồi bị xoá ngay khỏi bộ nhớ tạm. Với 5 công cụ chuyển Office (Word, Excel, PowerPoint, ODT và RTF sang PDF), tệp đi qua HTTPS tới máy chủ tại Việt Nam, chỉ nằm trong RAM không ghi ra ổ đĩa, chạy trong container tách biệt không có Internet và bị xoá ngay khi yêu cầu xong hoặc lỗi.',
+        a: 'Với 55 công cụ trình duyệt và 16 công cụ ứng dụng Android, dữ liệu byte PDF và văn bản tách xuất không bao giờ rời khỏi thiết bị người dùng. Khi chọn tệp trên trang công cụ web, tệp chỉ nằm tạm trong bộ nhớ trình duyệt cục bộ cho đến lúc không gian làm việc mở tệp lên rồi bị xoá ngay khỏi bộ nhớ tạm; API AI Dịch và Tóm tắt trên Chrome 138+ chạy hoàn toàn trên thiết bị không tải chữ ra ngoài, còn HEIC sang PDF giải mã tại tab qua cả 3 tầng. Với 7 công cụ chuyển Office (Word, Excel, PowerPoint, ODT, RTF, ODS và ODP sang PDF), tệp đi qua HTTPS tới máy chủ tại Việt Nam, chỉ nằm trong RAM không ghi đĩa, chạy trong container tách biệt không có Internet và bị xoá ngay khi yêu cầu xong hoặc lỗi.',
       },
       {
         id: 'formats-and-limits',
         q: 'Định dạng hỗ trợ và giới hạn dung lượng tệp là bao nhiêu?',
-        a: 'Các công cụ WASM trình duyệt nhận PDF và ảnh tối đa 100 MB mỗi tệp (Ghép PDF và JPG/PNG sang PDF nhận tối đa 50 tệp và tổng 100 MB). Máy chủ chuyển đổi Office nhận .docx, .xlsx, .pptx, .odt và .rtf tối đa 25 MB, 300 trang và 60 giây với lượt ẩn danh, hoặc tới 100 MB, 1.000 trang và 120 giây khi đăng nhập tài khoản XLAB hoặc dùng vé thưởng trên Android. Tệp có macro, tệp Office có mật khẩu và định dạng cũ .doc, .xls, .ppt đều bị từ chối.',
+        a: 'Các công cụ WASM trình duyệt nhận PDF, sách điện tử, mã đánh dấu, tệp nén ZIP và ảnh tối đa 100 MB mỗi tệp (Ghép PDF và ảnh sang PDF nhận tối đa 50 tệp và tổng 100 MB). Máy chủ chuyển đổi Office nhận .docx, .xlsx, .pptx, .odt, .rtf, .ods và .odp tối đa 25 MB, 300 trang và 60 giây với lượt ẩn danh, hoặc tới 100 MB, 1.000 trang và 120 giây khi đăng nhập tài khoản XLAB hoặc dùng vé thưởng trên Android. Tệp có macro, tệp Office có mật khẩu và định dạng cũ .doc, .xls, .ppt đều bị từ chối.',
       },
       {
         id: 'incremental-save-signatures',
@@ -451,8 +468,8 @@ export default {
       },
       {
         id: 'why-five-server-tools',
-        q: 'Vì sao 5 công cụ Office dùng máy chủ trong khi PDF sang Word chạy cục bộ?',
-        a: 'Việc phân tích bố cục khối trong PDF thành Word (.docx) được thực hiện trực tiếp trong pdfcore không cần phụ thuộc ngoài. Ngược lại, dựng lại bố cục phức tạp của Word, Excel, PowerPoint, ODT và RTF thành PDF chuẩn đòi hỏi bộ máy dàn trang văn phòng đầy đủ (LibreOffice trong Gotenberg), vốn nặng hàng trăm megabyte nếu tải về trình duyệt di động. Chạy trên máy chủ RAM tách biệt giúp trang web nhẹ nhanh mà vẫn không lưu tệp lên ổ đĩa.',
+        q: 'Vì sao 7 công cụ Office dùng máy chủ trong khi PDF sang Word chạy cục bộ?',
+        a: 'Việc phân tích bố cục khối trong PDF thành Word (.docx) được thực hiện trực tiếp trong pdfcore không cần phụ thuộc ngoài. Ngược lại, dựng lại bố cục phức tạp của Word, Excel, PowerPoint, ODT, RTF, ODS và ODP thành PDF chuẩn đòi hỏi bộ máy dàn trang văn phòng đầy đủ (LibreOffice trong Gotenberg), vốn nặng hàng trăm megabyte nếu tải về trình duyệt di động. Chạy trên máy chủ RAM tách biệt giúp trang web nhẹ nhanh mà vẫn không lưu tệp lên ổ đĩa.',
       },
       {
         id: 'bot-integrity-checks',

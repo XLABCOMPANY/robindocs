@@ -22,7 +22,7 @@ Robindocs lets users read, annotate, fill forms, sign, organize, compress, and c
 
 ## Platform scope
 
-- **Web (`robindocs.com`)**: `44` live PDF tools (`39` client-side browser WebAssembly tools powered by `pdfcore` + `5` isolated RAM-only Office-to-PDF converters) plus `1` [browser PDF format conversion catalog](https://robindocs.com/pdf-converter) (`45` live pages) across 10 languages.
+- **Web (`robindocs.com`)**: `62` live PDF tools (`55` client-side browser WebAssembly / Chrome AI tools + `7` isolated RAM-only Office-to-PDF converters) plus `1` [browser PDF format conversion catalog](https://robindocs.com/pdf-converter) (`63` live pages, `31` converters) across 10 languages.
 - **Android (`com.xlab.robindocs`)**: `16` offline tools on Android 7.0+ (`arm64-v8a`) running natively via JNI `pdfcore`, with zero storage, camera, microphone, location, contacts, or advertising ID permissions.
 - **iOS & Apple silicon Mac**: Native SwiftUI/UIKit + PencilKit client currently in internal TestFlight builds `1–5` (coming soon to the App Store).
 
@@ -30,12 +30,17 @@ Robindocs lets users read, annotate, fill forms, sign, organize, compress, and c
 
 Robindocs separates document processing into two paths:
 
-1. **On-device & browser (`pdfcore` C++20 / WASM)**: `39` browser tools (up to 100 MB per file) and all `16` released Android tools process files locally without uploading document bytes. Native apps use incremental append-only saves so earlier digital signatures remain verifiable while flagging subsequent edits.
-2. **Isolated Office conversion in RAM (`5` server tools)**: Word, Excel, PowerPoint, ODT, and RTF to PDF conversions verify callers with Cloudflare Turnstile (web) or Firebase App Check (Play Integrity / App Attest), hold uploads strictly in RAM with zero disk writes inside isolated Gotenberg containers without internet access, and delete input and output immediately when the request ends.
+1. **On-device & browser (`pdfcore` C++20 / WASM / Chrome AI)**: `55` browser tools (up to 100 MB per file, including 3-tier local HEIC decoding with lazy `hpvcd` WASM fallback and desktop Chrome 138+ built-in AI for translation/summarization) and all `16` released Android tools process files locally without uploading document bytes. Native apps use incremental append-only saves so earlier digital signatures remain verifiable while flagging subsequent edits.
+2. **Isolated Office conversion in RAM (`7` server tools)**: Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF conversions verify callers with Cloudflare Turnstile (web) or Firebase App Check (Play Integrity / App Attest), hold uploads strictly in RAM with zero disk writes inside isolated Gotenberg containers without internet access, and delete input and output immediately when the request ends.
 
 Full architecture diagram and lifecycle details: [Robindocs engine and server architecture](https://xlabcompany.github.io/robindocs/architecture/).
 
 ## Latest release
+
+**Web (`robindocs.com`) 62-tool suite · 2026-12-06**
+
+- Added 18 new live tools across 10 languages (`55` browser/AI + `7` RAM-only Office converters including `ods-to-pdf` and `odp-to-pdf`, plus the `pdf-converter` hub expanded to 31 converters = `63` live pages).
+- Added 3-tier local HEIC decoding (`hpvcd v0.3.6` vendored WASM fallback) and desktop Chrome 138+ on-device AI (`Translator`, `LanguageDetector`, `Summarizer`).
 
 **Android 1.0.3 (build 7) · 2026-12-05**
 

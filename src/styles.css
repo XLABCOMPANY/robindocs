@@ -762,7 +762,14 @@ th {
   font-weight: 600;
   color: var(--text);
   background: var(--surface);
+}
+
+thead th {
   white-space: nowrap;
+}
+
+tbody th {
+  text-align: left;
 }
 
 tbody tr:last-child td {
@@ -924,6 +931,19 @@ tbody tr:last-child td {
   .release-entry {
     grid-template-columns: minmax(0, 1fr);
     padding: 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  table {
+    font-size: 0.875rem;
+  }
+  thead th {
+    white-space: normal;
+  }
+  th, td {
+    padding: 10px 10px;
+    overflow-wrap: anywhere;
   }
 }
 
