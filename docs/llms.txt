@@ -1,0 +1,61 @@
+# Robindocs Developer Documentation
+
+> Public technical documentation, architecture diagrams, release changelog, open-source licenses, and IT FAQ for Robindocs by XLAB Technology and Solutions Company Limited.
+
+- Google Play (Android): https://play.google.com/store/apps/details?id=com.xlab.robindocs
+- GitHub Repository: https://github.com/XLABCOMPANY/robindocs
+- Official Web App: https://robindocs.com/
+- User Guides: https://robindocs.pages.dev/
+
+## Documentation Pages
+
+- [Robindocs Developer Docs: Architecture & Releases](https://xlabcompany.github.io/robindocs/): Technical overview of Robindocs: 44 web PDF tools on pdfcore WebAssembly, 16 offline Android tools, architecture, releases, and licenses.
+- [Robindocs Architecture: pdfcore WASM & Office RAM](https://xlabcompany.github.io/robindocs/architecture/): Explore how Robindocs runs 39 browser and 16 Android PDF tools locally via pdfcore, while 5 Office converters run in isolated server RAM.
+- [Robindocs Changelog: Android, Web & iOS Releases](https://xlabcompany.github.io/robindocs/changelog/): Versioned release history for Robindocs across Android 1.0.0 to 1.0.3, 44 web tools on robindocs.com, and internal iOS TestFlight builds.
+- [Robindocs Open-Source Licenses: Permissive Stack](https://xlabcompany.github.io/robindocs/licenses/): Permissive open-source software policy and component licenses for Robindocs: PDFium, qpdf, OFL fonts, Material Symbols, and web packages.
+- [Robindocs Developer FAQ: Offline, Limits & Security](https://xlabcompany.github.io/robindocs/faq/): Technical answers on Robindocs offline tools, browser storage, file limits, incremental PDF signatures, Android permissions, and verification.
+- [Tài liệu kỹ thuật Robindocs: Kiến trúc & Phiên bản](https://xlabcompany.github.io/robindocs/vi/): Tổng quan kỹ thuật Robindocs: 44 công cụ PDF web chạy pdfcore WebAssembly, 16 công cụ Android offline, kiến trúc, nhật ký phát hành và giấy phép.
+- [Kiến trúc Robindocs: pdfcore WASM & RAM máy chủ](https://xlabcompany.github.io/robindocs/vi/architecture/): Tìm hiểu cách Robindocs chạy cục bộ 39 công cụ web và 16 công cụ Android qua pdfcore, còn 5 công cụ Office chạy trong RAM máy chủ tách biệt.
+- [Nhật ký phát hành Robindocs: Android, Web và iOS](https://xlabcompany.github.io/robindocs/vi/changelog/): Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 44 công cụ web trên robindocs.com và các bản TestFlight iOS nội bộ.
+- [Giấy phép nguồn mở Robindocs: Thành phần giấy phép thoáng](https://xlabcompany.github.io/robindocs/vi/licenses/): Chính sách phần mềm nguồn mở giấy phép thoáng và danh mục thư viện của Robindocs: PDFium, qpdf, phông OFL, Material Symbols và gói JavaScript web.
+- [Hỏi đáp kỹ thuật Robindocs: Offline, Giới hạn & Bảo mật](https://xlabcompany.github.io/robindocs/vi/faq/): Giải đáp kỹ thuật về công cụ offline của Robindocs, lưu trữ trình duyệt, giới hạn tệp, lưu bổ sung chữ ký số, quyền Android và xác thực chống bot.
+- [Dokumentasi Pengembang Robindocs: Arsitektur & Rilis](https://xlabcompany.github.io/robindocs/id/): Ringkasan teknis Robindocs: 44 alat PDF web via pdfcore WebAssembly, 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi sumber terbuka.
+- [Arsitektur Robindocs: pdfcore WASM & RAM Server](https://xlabcompany.github.io/robindocs/id/architecture/): Pelajari cara Robindocs menjalankan 39 alat browser dan 16 alat Android secara lokal via pdfcore, serta 5 alat Office di RAM server terisolasi.
+- [Catatan Rilis Robindocs: Android, Web & iOS](https://xlabcompany.github.io/robindocs/id/changelog/): Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 44 alat web di robindocs.com, dan build TestFlight internal untuk iOS.
+- [Lisensi Sumber Terbuka Robindocs: Tumpukan Permisif](https://xlabcompany.github.io/robindocs/id/licenses/): Kebijakan perangkat lunak sumber terbuka permisif dan lisensi komponen Robindocs: PDFium, qpdf, font OFL, Material Symbols, dan paket web.
+- [FAQ Pengembang Robindocs: Luring, Batas & Keamanan](https://xlabcompany.github.io/robindocs/id/faq/): Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, batas file, tanda tangan PDF inkremental, izin Android, dan verifikasi.
+- [Documentação Técnica Robindocs: Arquitetura e Versões](https://xlabcompany.github.io/robindocs/pt-br/): Visão técnica do Robindocs: 44 ferramentas PDF web via pdfcore WebAssembly, 16 ferramentas Android offline, arquitetura, lançamentos e licenças.
+- [Arquitetura Robindocs: pdfcore WASM e RAM do Servidor](https://xlabcompany.github.io/robindocs/pt-br/architecture/): Veja como o Robindocs executa 39 ferramentas web e 16 Android localmente via pdfcore, enquanto 5 conversores Office operam em RAM isolada.
+- [Histórico de Versões Robindocs: Android, Web e iOS](https://xlabcompany.github.io/robindocs/pt-br/changelog/): Histórico versionado de lançamentos do Robindocs abrangendo Android 1.0.0 a 1.0.3, 44 ferramentas web em robindocs.com e builds TestFlight iOS.
+- [Licenças Open Source do Robindocs: Pilha Permissiva](https://xlabcompany.github.io/robindocs/pt-br/licenses/): Política de software aberto permissivo e licenças dos componentes do Robindocs: PDFium, qpdf, fontes OFL, Material Symbols e pacotes web.
+- [FAQ Técnico Robindocs: Offline, Limites e Segurança](https://xlabcompany.github.io/robindocs/pt-br/faq/): Respostas técnicas sobre ferramentas offline do Robindocs, memória do navegador, limites de arquivo, assinaturas incrementais e permissões Android.
+- [Documentación técnica de Robindocs: arquitectura y cambios](https://xlabcompany.github.io/robindocs/es/): Resumen técnico de Robindocs: 44 herramientas PDF web con pdfcore WebAssembly, 16 herramientas Android sin conexión, arquitectura y licencias.
+- [Arquitectura de Robindocs: pdfcore WASM y RAM](https://xlabcompany.github.io/robindocs/es/architecture/): Descubre cómo Robindocs ejecuta 39 herramientas web y 16 de Android en local con pdfcore, y 5 conversores Office en memoria RAM aislada del servidor.
+- [Historial de Robindocs: Android, web e iOS](https://xlabcompany.github.io/robindocs/es/changelog/): Historial verificado de versiones de Robindocs en Android 1.0.0 a 1.0.3, 44 herramientas web en robindocs.com y compilaciones internas de iOS.
+- [Licencias de Robindocs: pila permisiva OSS](https://xlabcompany.github.io/robindocs/es/licenses/): Política de software libre permisivo y licencias de Robindocs: PDFium, qpdf, fuentes OFL, Material Symbols y paquetes web sin código GPL.
+- [Preguntas técnicas de Robindocs: límites y red](https://xlabcompany.github.io/robindocs/es/faq/): Respuestas técnicas sobre el modo sin conexión de Robindocs, almacenamiento local, límites de archivo, firmas incrementales y permisos en Android.
+- [Robindocs Entwicklerdoku: Architektur & Releases](https://xlabcompany.github.io/robindocs/de/): Technischer Überblick zu Robindocs: 44 Web-PDF-Tools mit pdfcore WebAssembly, 16 Offline-Tools für Android, Architektur, Releases und Lizenzen.
+- [Robindocs-Architektur: pdfcore WASM & Office-RAM](https://xlabcompany.github.io/robindocs/de/architecture/): Wie Robindocs 39 Browser- und 16 Android-PDF-Tools lokal über pdfcore ausführt, während 5 Office-Konverter im isolierten Server-RAM laufen.
+- [Robindocs Changelog: Android, Web & iOS Releases](https://xlabcompany.github.io/robindocs/de/changelog/): Versionierte Release-Historie von Robindocs für Android 1.0.0 bis 1.0.3, 44 Web-Tools auf robindocs.com sowie interne iOS-TestFlight-Builds.
+- [Robindocs Open-Source-Lizenzen: Permissive-Stack](https://xlabcompany.github.io/robindocs/de/licenses/): Richtlinie für rein permissive Open-Source-Lizenzen bei Robindocs: PDFium, qpdf, OFL-Schriften, Material Symbols und Web-Pakete ohne GPL.
+- [Robindocs Entwickler-FAQ: Offline & Sicherheit](https://xlabcompany.github.io/robindocs/de/faq/): Technische Antworten zu Offline-Tools von Robindocs, Browser-Speicher, Dateigrenzen, inkrementellen Signaturen und Android-Berechtigungen.
+- [Doc développeur Robindocs : architecture et versions](https://xlabcompany.github.io/robindocs/fr/): Vue technique de Robindocs : 44 outils PDF web avec pdfcore WebAssembly, 16 outils Android hors ligne, architecture, sorties et licences.
+- [Architecture Robindocs : pdfcore WASM et RAM](https://xlabcompany.github.io/robindocs/fr/architecture/): Découvrez comment Robindocs exécute 39 outils web et 16 outils Android en local avec pdfcore, et 5 convertisseurs Office en RAM isolée.
+- [Journal des versions Robindocs : Android, web et iOS](https://xlabcompany.github.io/robindocs/fr/changelog/): Historique vérifié des versions Robindocs pour Android 1.0.0 à 1.0.3, 44 outils web sur robindocs.com et builds internes iOS TestFlight.
+- [Licences open source Robindocs : pile permissive](https://xlabcompany.github.io/robindocs/fr/licenses/): Politique de licences permissives et composants de Robindocs : PDFium, qpdf, polices OFL, Material Symbols et paquets web sans code GPL.
+- [FAQ développeur Robindocs : hors ligne et sécurité](https://xlabcompany.github.io/robindocs/fr/faq/): Réponses techniques sur le mode hors ligne Robindocs, stockage navigateur, limites de taille, signatures incrémentales et droits Android.
+- [Robindocs 開発者ドキュメント：設計とリリース](https://xlabcompany.github.io/robindocs/ja/): pdfcore WebAssembly による 44 の Web PDF ツール、16 のオフライン Android 機能、システム設計、リリース履歴、オープンソースライセンスの技術概要です。
+- [Robindocs アーキテクチャ：pdfcore WASM と Office RAM 変換](https://xlabcompany.github.io/robindocs/ja/architecture/): 39 のブラウザ PDF ツールと 16 の Android ツールが pdfcore でローカル完結し、5 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。
+- [Robindocs 変更履歴：Android・Web・iOS リリース](https://xlabcompany.github.io/robindocs/ja/changelog/): Google Play で公開中の Android 1.0.0〜1.0.3、robindocs.com の 44 の Web ツール、社内 iOS TestFlight ビルドのバージョン別リリース履歴です。
+- [Robindocs オープンソースライセンス：許容型構成](https://xlabcompany.github.io/robindocs/ja/licenses/): PDFium、qpdf、SIL OFL フォント、Material Symbols、Web パッケージなど、Robindocs が採用する許容型オープンソースライセンスと依存関係の一覧です。
+- [Robindocs 開発者 FAQ：オフライン・上限・セキュリティ](https://xlabcompany.github.io/robindocs/ja/faq/): Robindocs のオフライン動作範囲、ブラウザストレージ、ファイルサイズ上限、増分署名保存、Android の権限設計、リクエスト検証に関する技術 FAQ です。
+- [Robindocs 개발자 문서: 아키텍처 및 출시 기록](https://xlabcompany.github.io/robindocs/ko/): pdfcore WebAssembly 기반 웹 PDF 도구 44종, 오프라인 Android 도구 16종, 시스템 아키텍처, 버전별 출시 내역 및 오픈소스 라이선스 기술 개요입니다.
+- [Robindocs 아키텍처: pdfcore WASM과 Office RAM](https://xlabcompany.github.io/robindocs/ko/architecture/): 39개 웹 도구와 16개 Android 도구가 pdfcore로 로컬 실행되고 5개 Office 변환기만 격리된 서버 RAM에서 작동하는 구조를 설명합니다.
+- [Robindocs 변경 내역: Android·웹·iOS 출시 기록](https://xlabcompany.github.io/robindocs/ko/changelog/): Google Play의 Android 1.0.0~1.0.3, robindocs.com 웹 도구 44종, 사내 iOS TestFlight 빌드의 버전별 검증된 출시 기록입니다.
+- [Robindocs 오픈소스 라이선스: 허용형 스택](https://xlabcompany.github.io/robindocs/ko/licenses/): PDFium, qpdf, SIL OFL 글꼴, Material Symbols, 웹 패키지 등 Robindocs가 사용하는 허용형 오픈소스 소프트웨어 정책과 구성 요소 목록입니다.
+- [Robindocs 개발자 FAQ: 오프라인·제한·보안](https://xlabcompany.github.io/robindocs/ko/faq/): Robindocs의 오프라인 지원 범위, 브라우저 저장소, 파일 크기 제한, 증분 PDF 서명, Android 권한 설계 및 봇 검증에 관한 기술 FAQ입니다.
+- [Robindocs 开发者文档：架构设计与发布记录](https://xlabcompany.github.io/robindocs/zh-cn/): Robindocs 技术概览：基于 pdfcore WebAssembly 的 44 个网页 PDF 工具、16 个离线 Android 工具、系统架构、发布历史与开源许可清单。
+- [Robindocs 架构：pdfcore WASM 与 Office 内存转换](https://xlabcompany.github.io/robindocs/zh-cn/architecture/): 了解 Robindocs 如何通过 pdfcore 在本地运行 39 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中处理 5 个 Office 转换。
+- [Robindocs 更新日志：Android、网页与 iOS 发布](https://xlabcompany.github.io/robindocs/zh-cn/changelog/): 涵盖 Google Play 上 Android 1.0.0 至 1.0.3 版本、robindocs.com 44 个网页工具以及 iOS TestFlight 内部构建的已验证发布历史。
+- [Robindocs 开源许可：全宽松许可软件栈](https://xlabcompany.github.io/robindocs/zh-cn/licenses/): Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、SIL OFL 字体、Material Symbols 与前端 npm 依赖包。
+- [Robindocs 开发者常见问题：离线、限制与安全](https://xlabcompany.github.io/robindocs/zh-cn/faq/): 解答 Robindocs 离线可用工具、浏览器本地存储、文件大小限制、增量数字签名、Android 权限机制与请求完整性校验等技术疑问。

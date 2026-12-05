@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robindocs 개발자 FAQ: 오프라인·제한·보안</title>
+<meta name="description" content="Robindocs의 오프라인 지원 범위, 브라우저 저장소, 파일 크기 제한, 증분 PDF 서명, Android 권한 설계 및 봇 검증에 관한 기술 FAQ입니다.">
+<link rel="canonical" href="https://xlabcompany.github.io/robindocs/ko/faq/">
+<link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/">
+<link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/">
+<link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/">
+<link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/">
+<link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/">
+<link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/">
+<link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/">
+<link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/">
+<link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/">
+<link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/">
+<link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="author" content="XLAB Technology and Solutions Company Limited">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Robindocs 개발자 문서">
+<meta property="og:title" content="Robindocs 개발자 FAQ: 오프라인·제한·보안">
+<meta property="og:description" content="Robindocs의 오프라인 지원 범위, 브라우저 저장소, 파일 크기 제한, 증분 PDF 서명, Android 권한 설계 및 봇 검증에 관한 기술 FAQ입니다.">
+<meta property="og:url" content="https://xlabcompany.github.io/robindocs/ko/faq/">
+<meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Robindocs 개발자 FAQ: 오프라인·제한·보안">
+<meta name="twitter:description" content="Robindocs의 오프라인 지원 범위, 브라우저 저장소, 파일 크기 제한, 증분 PDF 서명, Android 권한 설계 및 봇 검증에 관한 기술 FAQ입니다.">
+<meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icon-180.png">
+<style>@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url('../../assets/fonts/be-vietnam-pro-400.woff2') format('woff2')}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url('../../assets/fonts/be-vietnam-pro-500.woff2') format('woff2')}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url('../../assets/fonts/be-vietnam-pro-600.woff2') format('woff2')}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url('../../assets/fonts/bricolage-grotesque-700.woff2') format('woff2')}:root{color-scheme:light dark;--accent:#0D5C55;--on-accent:#FFFFFF;--accent-soft:#E3F0EC;--on-accent-soft:#0A3F3A;--bg:#FFFFFF;--surface:#F5F7F6;--sunken:#EEF1F0;--hairline:#E3E7E5;--line:#858F8C;--text:#141817;--text-muted:#5C6563;--danger:#B3261E;--font-display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--radius-sm:8px;--radius-md:12px;--max-width:1080px;--measure:68ch;--gutter:clamp(16px,3vw,28px);--duration-fast:150ms;--ease-standard:cubic-bezier(0.2,0,0,1);--shadow-overlay:0 8px 28px rgba(16,24,22,0.14),0 1px 3px rgba(16,24,22,0.08)}@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--accent:#7FD3C6;--on-accent:#00302B;--accent-soft:#16332F;--on-accent-soft:#B9EFE6;--bg:#0E1110;--surface:#161A19;--sunken:#1D2220;--hairline:#262C2A;--line:#6B7572;--text:#E8ECEA;--text-muted:#9AA4A1;--danger:#F2B8B5}}:root[data-theme='dark']{color-scheme:dark;--accent:#7FD3C6;--on-accent:#00302B;--accent-soft:#16332F;--on-accent-soft:#B9EFE6;--bg:#0E1110;--surface:#161A19;--sunken:#1D2220;--hairline:#262C2A;--line:#6B7572;--text:#E8ECEA;--text-muted:#9AA4A1;--danger:#F2B8B5}:root[data-theme='light']{color-scheme:light}@media (prefers-reduced-motion:reduce){:root{--duration-fast:0ms}html{scroll-behavior:auto}}.no-trans *,.no-trans *::before,.no-trans *::after{transition:none !important}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--bg);color:var(--text);scroll-padding-top:76px;scrollbar-color:var(--line) var(--bg);overflow-x:clip}body{margin:0;font-family:var(--font-body);font-size:1rem;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}::selection{background:var(--accent-soft);color:var(--on-accent-soft)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}a{color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:0.2em;transition:color var(--duration-fast) var(--ease-standard)}a:hover{color:var(--text)}img,svg{display:block;max-width:100%;height:auto}.num{font-variant-numeric:tabular-nums}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:var(--radius-sm);font-weight:600;text-decoration:none}.skip:focus{left:16px;top:12px}.wrap{width:min(100% - 2 * var(--gutter),var(--max-width));margin-inline:auto}.site-head{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--hairline)}.head-row{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:60px;padding-block:8px}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex-shrink:0;order:1}.nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;order:2;margin-left:auto}.head-controls{display:flex;align-items:center;gap:6px;flex-shrink:0;order:3}.nav a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:var(--radius-sm);font-size:0.9375rem;font-weight:500;color:var(--text-muted);text-decoration:none;white-space:nowrap}.nav a:hover{color:var(--text);background:var(--surface)}.nav a[aria-current='page']{color:var(--on-accent-soft);background:var(--accent-soft);font-weight:600}.nav svg{width:16px;height:16px;flex-shrink:0}.brand-icon{width:32px;height:32px;flex-shrink:0}.brand-text{display:flex;flex-direction:column;line-height:1.15}.brand-text strong{font-family:var(--font-display);font-size:1.125rem;font-weight:700;letter-spacing:-0.02em;color:var(--text)}.brand-text span{font-size:0.75rem;color:var(--text-muted)}.ctrl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;padding:0 10px;border:1px solid var(--hairline);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:inherit;font-size:0.875rem;font-weight:500;cursor:pointer;transition:background var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard)}.ctrl-btn:hover{background:var(--surface);border-color:var(--line)}.ctrl-btn svg{width:18px;height:18px;flex-shrink:0}.lang-menu{position:relative}.lang-menu summary{list-style:none}.lang-menu summary::-webkit-details-marker{display:none}.lang-list{position:absolute;right:0;top:calc(100% + 6px);min-width:200px;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--hairline);border-radius:var(--radius-md);box-shadow:var(--shadow-overlay);z-index:70}.lang-list a{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:6px 12px;border-radius:var(--radius-sm);color:var(--text);text-decoration:none;font-size:0.875rem}.lang-list a:hover{background:var(--surface)}.lang-list a[aria-current='true']{background:var(--accent-soft);color:var(--on-accent-soft);font-weight:600}.lang-code{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted)}@media (max-width:900px){.head-row{flex-wrap:wrap}.head-controls{order:2;margin-left:auto}.nav{order:3;width:100%;margin-left:0;border-top:1px solid var(--hairline);padding-top:6px;flex-wrap:wrap;gap:4px 6px;overflow-x:visible}.nav a{padding:0 8px;font-size:0.875rem}.theme-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}:lang(ja) h1,:lang(ja) h2,:lang(ja) .btn{word-break:keep-all;word-break:auto-phrase;overflow-wrap:break-word}h1,h2,h3{font-family:var(--font-display);color:var(--text);text-wrap:balance;overflow-wrap:break-word}h1{font-size:clamp(2.125rem,1.55rem + 1.8vw,2.75rem);font-weight:700;line-height:1.12;letter-spacing:-0.025em;margin:0}h2{font-size:clamp(1.375rem,1.15rem + 0.7vw,1.625rem);font-weight:700;line-height:1.25;letter-spacing:-0.015em;margin:0 0 12px}h3{font-size:1.0625rem;font-weight:700;line-height:1.35;letter-spacing:-0.005em;margin:0 0 8px}p,li{max-width:var(--measure)}.crumbs ol{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;padding:0;margin:0 0 14px;font-size:0.875rem;color:var(--text-muted)}.crumbs li + li::before{content:'/';margin-right:10px;color:var(--line)}.crumbs a{color:var(--text-muted);text-decoration:none}.crumbs a:hover{color:var(--accent);text-decoration:underline}.page-hero{padding-block:clamp(32px,5vw,56px) clamp(24px,4vw,40px);border-bottom:1px solid var(--hairline)}.lead{margin:16px 0 0;font-size:1.0625rem;line-height:1.65;color:var(--text-muted);max-width:66ch}.action-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius-sm);font-size:0.9375rem;font-weight:600;text-decoration:none;border:1px solid transparent;transition:background var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard)}.btn-primary{background:var(--accent);color:var(--on-accent)}.btn-primary:hover{color:var(--on-accent);filter:brightness(1.06)}.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--hairline)}.btn-secondary:hover{background:var(--sunken);border-color:var(--line);color:var(--text)}.btn svg{width:18px;height:18px;flex-shrink:0}.spec-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--hairline)}.spec-cell{padding:20px 18px;border-right:1px solid var(--hairline);min-width:0}.spec-cell:last-child{border-right:0}.spec-val{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--accent);line-height:1.15;margin:0 0 6px;font-variant-numeric:tabular-nums}.spec-lbl{font-weight:600;font-size:0.9375rem;color:var(--text);margin:0 0 4px}.spec-detail{font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.45}@media (max-width:820px){.spec-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.spec-cell:nth-child(2n){border-right:0}.spec-cell:nth-child(-n+2){border-bottom:1px solid var(--hairline)}}@media (max-width:480px){.spec-strip{grid-template-columns:minmax(0,1fr)}.spec-cell{border-right:0;border-bottom:1px solid var(--hairline);padding:16px 0}.spec-cell:last-child{border-bottom:0}}.doc-section{padding-block:clamp(28px,4.5vw,44px);border-bottom:1px solid var(--hairline)}.doc-section:last-of-type{border-bottom:0}.section-intro{margin:0 0 20px;color:var(--text-muted)}.release-panel{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:20px 32px;padding:24px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-md)}.release-meta-ver{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--text);margin:0 0 6px}.release-meta-date{font-size:0.875rem;color:var(--text-muted);margin:0 0 16px;font-variant-numeric:tabular-nums}.release-panel ul{margin:12px 0 0;padding-left:20px}.release-panel li + li{margin-top:8px}@media (max-width:720px){.release-panel{grid-template-columns:minmax(0,1fr);padding:18px}}.doc-links-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.doc-link-item{display:flex;flex-direction:column;justify-content:space-between;padding:20px;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--bg)}.doc-link-item p{margin:0 0 14px;color:var(--text-muted);font-size:0.9375rem}.doc-link-cta{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:0.9375rem;text-decoration:none}.doc-link-cta svg{width:16px;height:16px}@media (max-width:680px){.doc-links-grid{grid-template-columns:minmax(0,1fr)}}.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--bg)}table{width:100%;border-collapse:collapse;font-size:0.9375rem;text-align:left}caption{padding:12px 16px;font-weight:600;font-size:0.875rem;color:var(--text-muted);text-align:left;background:var(--surface);border-bottom:1px solid var(--hairline)}th,td{padding:12px 16px;border-bottom:1px solid var(--hairline);vertical-align:top}th{font-weight:600;color:var(--text);background:var(--surface);white-space:nowrap}tbody tr:last-child td{border-bottom:0}.art-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding-block:clamp(28px,4vw,44px)}.toc{position:sticky;top:80px;align-self:start}.toc-title{font-size:0.8125rem;font-weight:600;color:var(--text-muted);margin:0 0 10px}.toc ol{margin:0;padding:0;list-style:none}.toc li a{display:block;padding:7px 12px;border-radius:var(--radius-sm);font-size:0.875rem;line-height:1.4;color:var(--text-muted);text-decoration:none}.toc li a:hover{color:var(--text);background:var(--surface)}.toc li a.active{color:var(--on-accent-soft);background:var(--accent-soft);font-weight:600}.prose{min-width:0}.prose > section + section{margin-top:36px;padding-top:32px;border-top:1px solid var(--hairline)}.prose ul,.prose ol{margin:14px 0 0;padding-left:22px}.prose li + li{margin-top:8px}@media (max-width:860px){.art-layout{grid-template-columns:minmax(0,1fr);gap:24px}.toc{position:static;padding:14px 16px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-md)}}.diagram-figure{margin:0;padding:20px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-md)}.diagram-figure figcaption{margin-top:12px;font-size:0.875rem;color:var(--text-muted)}.release-list{display:grid;gap:20px}.release-entry{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:16px 28px;padding:22px;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--bg)}.release-side{display:flex;flex-direction:column;gap:4px}.release-platform{font-size:0.875rem;font-weight:600;color:var(--accent)}.release-date{font-size:0.875rem;color:var(--text-muted);font-variant-numeric:tabular-nums}.release-status{display:inline-block;align-self:flex-start;margin-top:6px;padding:3px 10px;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--on-accent-soft);font-size:0.75rem;font-weight:600}.release-entry ul{margin:10px 0 0;padding-left:20px}.release-entry li + li{margin-top:8px}@media (max-width:720px){.release-entry{grid-template-columns:minmax(0,1fr);padding:18px}}.faq-list{display:grid;gap:0;border-top:1px solid var(--hairline)}.faq-item{padding-block:22px;border-bottom:1px solid var(--hairline)}.faq-item h2{font-size:1.125rem;margin:0 0 8px}.faq-item p{margin:0;color:var(--text-muted)}.notice-box{padding:20px 22px;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--surface)}.notice-box h2{font-size:1.0625rem;margin:0 0 6px}.notice-box p{margin:0;font-size:0.9375rem;color:var(--text-muted)}.site-foot{margin-top:32px;padding-block:28px 36px;border-top:1px solid var(--hairline);background:var(--surface)}.foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}.foot-note{margin:0;font-size:0.875rem;color:var(--text-muted)}.foot-nav{display:flex;flex-wrap:wrap;gap:8px 18px}.foot-nav a{font-size:0.875rem;color:var(--text-muted);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}.foot-nav a:hover{color:var(--accent);text-decoration:underline}</style>
+<link rel="sitemap" type="application/xml" href="https://xlabcompany.github.io/robindocs/sitemap.xml">
+<script>(function(){try{var t=localStorage.getItem('robindocs-gh-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://robindocs.com/#org",
+      "name": "XLAB Technology and Solutions Company Limited",
+      "alternateName": "XLAB CO.,LTD",
+      "url": "https://xlabcompany.com",
+      "email": "contact@xlabcompany.com",
+      "sameAs": [
+        "https://xlabcompany.com/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://xlabcompany.github.io/robindocs/#website",
+      "name": "Robindocs Developer Docs",
+      "url": "https://xlabcompany.github.io/robindocs/",
+      "inLanguage": [
+        "en",
+        "vi",
+        "id",
+        "pt-BR",
+        "es",
+        "de",
+        "fr",
+        "ja",
+        "ko",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://robindocs.com/#org"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://robindocs.com/#android-app",
+      "name": "Robindocs: PDF Editor",
+      "operatingSystem": "Android 7.0+",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "PDF Software",
+      "url": "https://robindocs.com/download",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.xlab.robindocs",
+      "image": "https://xlabcompany.github.io/robindocs/assets/icon-512.png",
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.xlab.robindocs",
+        "https://github.com/XLABCOMPANY/robindocs"
+      ],
+      "author": {
+        "@id": "https://robindocs.com/#org"
+      },
+      "publisher": {
+        "@id": "https://robindocs.com/#org"
+      },
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xlabcompany.github.io/robindocs/ko/faq/#webpage",
+      "url": "https://xlabcompany.github.io/robindocs/ko/faq/",
+      "name": "Robindocs 개발자 FAQ: 오프라인·제한·보안",
+      "description": "Robindocs의 오프라인 지원 범위, 브라우저 저장소, 파일 크기 제한, 증분 PDF 서명, Android 권한 설계 및 봇 검증에 관한 기술 FAQ입니다.",
+      "inLanguage": "ko",
+      "dateModified": "2026-12-05",
+      "isPartOf": {
+        "@id": "https://xlabcompany.github.io/robindocs/#website"
+      },
+      "about": {
+        "@id": "https://robindocs.com/#android-app"
+      },
+      "publisher": {
+        "@id": "https://robindocs.com/#org"
+      },
+      "breadcrumb": {
+        "@id": "https://xlabcompany.github.io/robindocs/ko/faq/#breadcrumb"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Robindocs의 어떤 도구들이 오프라인으로 작동하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "출시된 Android 앱의 16개 도구 전체는 내장 라틴 OCR을 포함해 네이티브 pdfcore C++ 엔진으로 완전 오프라인 작동합니다. 선택 기능인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 다운로드됩니다. 웹에서는 페이지를 불러온 뒤 39개 브라우저 도구가 WebAssembly로 로컬 실행되며, 5개 Office-to-PDF 도구만 변환 서버에 연결하기 위해 인터넷 연결이 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "처리하는 동안 사용자 파일은 어디로 이동하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "39개 브라우저 도구와 16개 Android 앱 도구의 경우 PDF 바이트는 절대 사용자 기기 밖으로 나가지 않습니다. 웹 도구 소개 페이지에서 파일을 선택하면 편집기 작업 공간으로 넘겨지는 짧은 순간에만 로컬 브라우저 저장소에 보관되었다가 작업 공간이 여는 즉시 삭제됩니다. 5개 Office 변환기(Word, Excel, PowerPoint, ODT, RTF)는 HTTPS로 베트남 서버에 전송되어 디스크 쓰기 없이 RAM에만 머무르며, 인터넷이 차단된 격리 컨테이너에서 요청이 완료되거나 실패하는 즉시 삭제됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지원되는 파일 형식과 크기 제한은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "브라우저 WASM 도구는 파일당 최대 100 MB의 PDF와 이미지를 지원합니다(PDF 합치기 및 JPG/PNG를 PDF로는 최대 50개 파일, 합계 100 MB). Office 변환 서버는 .docx, .xlsx, .pptx, .odt, .rtf 파일을 비로그인 기준 최대 25 MB, 300페이지, 60초까지 처리하며, XLAB 계정 로그인 또는 Android 보상형 티켓 사용 시 최대 100 MB, 1,000페이지, 120초까지 지원합니다. 매크로 포함 파일, 암호 보호 Office 파일, 구형 .doc/.xls/.ppt 형식은 거부됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Robindocs는 기존 디지털 서명을 어떻게 처리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android 및 iOS 네이티브 앱에서는 원본 EOF 마커 뒤에 수정 내용을 추가하는 pdfcore 증분 추가 모드로 저장하므로, 표준 PDF 검증기에서 이전 암호화 서명을 계속 검증할 수 있으며 서명 이후 문서가 수정되었음을 명확히 표시합니다. 반면 단독 웹 도구와 전체 재작성 작업(합치기, 분할, 압축, 가리기 등)에서는 새 PDF를 기록하므로 이전 서명이 무효화됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Android 앱이 저장공간이나 카메라 권한을 전혀 요청하지 않는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android용 Robindocs는 서명이나 페이지 이미지를 삽입할 때도 Android 시스템 파일 선택기(Storage Access Framework), Android 공유 시트 인텐트, Android 사진 선택기만 전적으로 사용합니다. 광범위한 외부 저장공간 접근, 카메라, 마이크, 위치, 연락처 또는 광고 ID 권한을 절대 요청하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PDF를 Word로 변환은 로컬인데 왜 5개 Office 도구만 서버를 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PDF 레이아웃 블록을 Word(.docx)로 파싱하는 작업은 외부 종속성 없이 pdfcore 내부에서 직접 처리됩니다. 반면 복잡한 Word, Excel, PowerPoint, ODT, RTF 서식을 충실히 PDF로 바꾸려면 전체 오피스 레이아웃 엔진(Gotenberg 내부 LibreOffice)이 필요해 모바일 네트워크에서 수백 메가바이트 브라우저 다운로드를 유발하게 됩니다. 격리된 RAM 전용 서버에서 처리함으로써 디스크 영구 저장 없이 웹 클라이언트를 가볍게 유지합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "변환 서버는 자동화된 악용 요청을 어떻게 검증하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Office 문서를 업로드하기 전에 웹 클라이언트는 Cloudflare Turnstile 검사를 통과하고, Android 클라이언트는 Google Play Integrity 기반 Firebase App Check 토큰을 제출하며, iOS 클라이언트는 Apple App Attest 또는 DeviceCheck를 사용합니다. 검증된 클라이언트에는 15분 수명의 단기 세션 토큰이 발급되며, 서버 요청 빈도 제한 역시 운영 로그에 IP 주소나 파일 이름을 기록하지 않고 메모리 내에서만 동작합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://xlabcompany.github.io/robindocs/ko/faq/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "개요",
+          "item": "https://xlabcompany.github.io/robindocs/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": "https://xlabcompany.github.io/robindocs/ko/faq/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="../../ko/">
+      <img class="brand-icon" src="../../assets/icon.svg" width="32" height="32" alt="">
+      <span class="brand-text"><strong>Robindocs</strong><span>개발자 문서</span></span>
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../../ko/">개요</a><a href="../../ko/architecture/">아키텍처</a><a href="../../ko/changelog/">변경 내역</a><a href="../../ko/licenses/">라이선스</a><a href="../../ko/faq/" aria-current="page">FAQ</a>
+      <a href="https://github.com/XLABCOMPANY/robindocs"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a>
+    </nav>
+    <div class="head-controls">
+      <button class="ctrl-btn" type="button" data-theme-toggle aria-pressed="false" data-light-label="라이트" data-dark-label="다크">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span class="sr-only">색상 테마 전환: </span><span class="theme-label" data-theme-text>라이트</span>
+      </button>
+      <details class="lang-menu">
+        <summary class="ctrl-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg><span class="sr-only">언어: </span><span>KO</span></summary>
+        <ul class="lang-list"><li><a href="../../faq/" hreflang="en"><span>English</span><span class="lang-code">en</span></a></li><li><a href="../../vi/faq/" hreflang="vi"><span>Tiếng Việt</span><span class="lang-code">vi</span></a></li><li><a href="../../id/faq/" hreflang="id"><span>Bahasa Indonesia</span><span class="lang-code">id</span></a></li><li><a href="../../pt-br/faq/" hreflang="pt-BR"><span>Português (Brasil)</span><span class="lang-code">pt-br</span></a></li><li><a href="../../es/faq/" hreflang="es"><span>Español</span><span class="lang-code">es</span></a></li><li><a href="../../de/faq/" hreflang="de"><span>Deutsch</span><span class="lang-code">de</span></a></li><li><a href="../../fr/faq/" hreflang="fr"><span>Français</span><span class="lang-code">fr</span></a></li><li><a href="../../ja/faq/" hreflang="ja"><span>日本語</span><span class="lang-code">ja</span></a></li><li><a href="../../ko/faq/" hreflang="ko" aria-current="true"><span>한국어</span><span class="lang-code">ko</span></a></li><li><a href="../../zh-cn/faq/" hreflang="zh-CN"><span>简体中文</span><span class="lang-code">zh-cn</span></a></li></ul>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치">
+  <ol>
+    <li><a href="../../ko/">개요</a></li>
+    <li aria-current="page">FAQ</li>
+  </ol>
+</nav>
+    <h1>개발자 및 IT 관리자 자주 묻는 질문</h1>
+    <p class="lead">Robindocs가 로컬 파일, 브라우저 메모리, Office 변환 서버 격리, 디지털 서명 및 모바일 앱 권한을 어떻게 처리하는지 검토하는 엔지니어, 보안 검토자, IT 관리자를 위한 답변입니다.</p>
+    <p style="margin-top:14px;color:var(--text-muted)">일반 사용자용 단계별 사용법은 <a href="https://robindocs.com/ko/faq">robindocs.com의 일반 사용자 FAQ</a>와 <a href="https://robindocs.pages.dev/ko/">도구별 작업 안내 가이드 사이트</a>에서 확인할 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="doc-section">
+  <div class="wrap">
+    <div class="faq-list">
+      <article class="faq-item" id="offline-behavior">
+  <h2>Robindocs의 어떤 도구들이 오프라인으로 작동하나요?</h2>
+  <p>출시된 Android 앱의 16개 도구 전체는 내장 라틴 OCR을 포함해 네이티브 pdfcore C++ 엔진으로 완전 오프라인 작동합니다. 선택 기능인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 다운로드됩니다. 웹에서는 페이지를 불러온 뒤 39개 브라우저 도구가 WebAssembly로 로컬 실행되며, 5개 Office-to-PDF 도구만 변환 서버에 연결하기 위해 인터넷 연결이 필요합니다.</p>
+</article>
+<article class="faq-item" id="where-files-go">
+  <h2>처리하는 동안 사용자 파일은 어디로 이동하나요?</h2>
+  <p>39개 브라우저 도구와 16개 Android 앱 도구의 경우 PDF 바이트는 절대 사용자 기기 밖으로 나가지 않습니다. 웹 도구 소개 페이지에서 파일을 선택하면 편집기 작업 공간으로 넘겨지는 짧은 순간에만 로컬 브라우저 저장소에 보관되었다가 작업 공간이 여는 즉시 삭제됩니다. 5개 Office 변환기(Word, Excel, PowerPoint, ODT, RTF)는 HTTPS로 베트남 서버에 전송되어 디스크 쓰기 없이 RAM에만 머무르며, 인터넷이 차단된 격리 컨테이너에서 요청이 완료되거나 실패하는 즉시 삭제됩니다.</p>
+</article>
+<article class="faq-item" id="formats-and-limits">
+  <h2>지원되는 파일 형식과 크기 제한은 어떻게 되나요?</h2>
+  <p>브라우저 WASM 도구는 파일당 최대 100 MB의 PDF와 이미지를 지원합니다(PDF 합치기 및 JPG/PNG를 PDF로는 최대 50개 파일, 합계 100 MB). Office 변환 서버는 .docx, .xlsx, .pptx, .odt, .rtf 파일을 비로그인 기준 최대 25 MB, 300페이지, 60초까지 처리하며, XLAB 계정 로그인 또는 Android 보상형 티켓 사용 시 최대 100 MB, 1,000페이지, 120초까지 지원합니다. 매크로 포함 파일, 암호 보호 Office 파일, 구형 .doc/.xls/.ppt 형식은 거부됩니다.</p>
+</article>
+<article class="faq-item" id="incremental-save-signatures">
+  <h2>Robindocs는 기존 디지털 서명을 어떻게 처리하나요?</h2>
+  <p>Android 및 iOS 네이티브 앱에서는 원본 EOF 마커 뒤에 수정 내용을 추가하는 pdfcore 증분 추가 모드로 저장하므로, 표준 PDF 검증기에서 이전 암호화 서명을 계속 검증할 수 있으며 서명 이후 문서가 수정되었음을 명확히 표시합니다. 반면 단독 웹 도구와 전체 재작성 작업(합치기, 분할, 압축, 가리기 등)에서는 새 PDF를 기록하므로 이전 서명이 무효화됩니다.</p>
+</article>
+<article class="faq-item" id="android-permissions">
+  <h2>Android 앱이 저장공간이나 카메라 권한을 전혀 요청하지 않는 이유는 무엇인가요?</h2>
+  <p>Android용 Robindocs는 서명이나 페이지 이미지를 삽입할 때도 Android 시스템 파일 선택기(Storage Access Framework), Android 공유 시트 인텐트, Android 사진 선택기만 전적으로 사용합니다. 광범위한 외부 저장공간 접근, 카메라, 마이크, 위치, 연락처 또는 광고 ID 권한을 절대 요청하지 않습니다.</p>
+</article>
+<article class="faq-item" id="why-five-server-tools">
+  <h2>PDF를 Word로 변환은 로컬인데 왜 5개 Office 도구만 서버를 쓰나요?</h2>
+  <p>PDF 레이아웃 블록을 Word(.docx)로 파싱하는 작업은 외부 종속성 없이 pdfcore 내부에서 직접 처리됩니다. 반면 복잡한 Word, Excel, PowerPoint, ODT, RTF 서식을 충실히 PDF로 바꾸려면 전체 오피스 레이아웃 엔진(Gotenberg 내부 LibreOffice)이 필요해 모바일 네트워크에서 수백 메가바이트 브라우저 다운로드를 유발하게 됩니다. 격리된 RAM 전용 서버에서 처리함으로써 디스크 영구 저장 없이 웹 클라이언트를 가볍게 유지합니다.</p>
+</article>
+<article class="faq-item" id="bot-integrity-checks">
+  <h2>변환 서버는 자동화된 악용 요청을 어떻게 검증하나요?</h2>
+  <p>Office 문서를 업로드하기 전에 웹 클라이언트는 Cloudflare Turnstile 검사를 통과하고, Android 클라이언트는 Google Play Integrity 기반 Firebase App Check 토큰을 제출하며, iOS 클라이언트는 Apple App Attest 또는 DeviceCheck를 사용합니다. 검증된 클라이언트에는 15분 수명의 단기 세션 토큰이 발급되며, 서버 요청 빈도 제한 역시 운영 로그에 IP 주소나 파일 이름을 기록하지 않고 메모리 내에서만 동작합니다.</p>
+</article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p class="foot-note">© 2026 XLAB Technology and Solutions Company Limited. Robindocs 공개 기술 문서입니다.</p>
+    <nav class="foot-nav" aria-label="바닥글 메뉴">
+      <a href="../../ko/architecture/">아키텍처</a>
+      <a href="../../ko/changelog/">변경 내역</a>
+      <a href="../../ko/licenses/">라이선스</a>
+      <a href="../../ko/faq/">FAQ</a>
+      <a href="https://github.com/XLABCOMPANY/robindocs">GitHub 저장소</a>
+      <a href="https://xlabcompany.com/">XLAB CO.,LTD</a>
+    </nav>
+  </div>
+</footer>
+<script>(function(){
+  var btn=document.querySelector('[data-theme-toggle]');
+  if(btn){
+    var sync=function(){
+      var cur=document.documentElement.getAttribute('data-theme');
+      var dark=cur==='dark'||(!cur&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+      btn.setAttribute('aria-pressed',dark?'true':'false');
+      var lbl=btn.querySelector('[data-theme-text]');
+      if(lbl)lbl.textContent=dark?btn.getAttribute('data-dark-label'):btn.getAttribute('data-light-label');
+    };
+    sync();
+    btn.addEventListener('click',function(){
+      var cur=document.documentElement.getAttribute('data-theme');
+      var dark=cur==='dark'||(!cur&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next=dark?'light':'dark';
+      document.documentElement.classList.add('no-trans');
+      document.documentElement.setAttribute('data-theme',next);
+      void document.documentElement.offsetHeight;
+      document.documentElement.classList.remove('no-trans');
+      try{localStorage.setItem('robindocs-gh-theme',next);}catch(e){}
+      sync();
+    });
+  }
+  var langMenu=document.querySelector('.lang-menu');
+  if(langMenu){
+    document.addEventListener('click',function(e){if(!langMenu.contains(e.target))langMenu.removeAttribute('open');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')langMenu.removeAttribute('open');});
+  }
+  var tocLinks=[].slice.call(document.querySelectorAll('.toc a'));
+  if(tocLinks.length&&'IntersectionObserver' in window){
+    var map={};tocLinks.forEach(function(a){map[a.hash.slice(1)]=a;});
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          tocLinks.forEach(function(a){a.classList.remove('active');});
+          var link=map[e.target.id];
+          if(link)link.classList.add('active');
+        }
+      });
+    },{rootMargin:'-18% 0px -70% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  }
+})();</script>
+</body>
+</html>

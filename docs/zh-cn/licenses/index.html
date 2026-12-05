@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robindocs 开源许可：全宽松许可软件栈</title>
+<meta name="description" content="Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、SIL OFL 字体、Material Symbols 与前端 npm 依赖包。">
+<link rel="canonical" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/">
+<link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/">
+<link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/">
+<link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/">
+<link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/">
+<link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/">
+<link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/">
+<link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/">
+<link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/">
+<link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/">
+<link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/">
+<link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="author" content="XLAB Technology and Solutions Company Limited">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Robindocs 开发者文档">
+<meta property="og:title" content="Robindocs 开源许可：全宽松许可软件栈">
+<meta property="og:description" content="Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、SIL OFL 字体、Material Symbols 与前端 npm 依赖包。">
+<meta property="og:url" content="https://xlabcompany.github.io/robindocs/zh-cn/licenses/">
+<meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Robindocs 开源许可：全宽松许可软件栈">
+<meta name="twitter:description" content="Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、SIL OFL 字体、Material Symbols 与前端 npm 依赖包。">
+<meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icon-180.png">
+<style>@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url('../../assets/fonts/be-vietnam-pro-400.woff2') format('woff2')}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url('../../assets/fonts/be-vietnam-pro-500.woff2') format('woff2')}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url('../../assets/fonts/be-vietnam-pro-600.woff2') format('woff2')}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url('../../assets/fonts/bricolage-grotesque-700.woff2') format('woff2')}:root{color-scheme:light dark;--accent:#0D5C55;--on-accent:#FFFFFF;--accent-soft:#E3F0EC;--on-accent-soft:#0A3F3A;--bg:#FFFFFF;--surface:#F5F7F6;--sunken:#EEF1F0;--hairline:#E3E7E5;--line:#858F8C;--text:#141817;--text-muted:#5C6563;--danger:#B3261E;--font-display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--radius-sm:8px;--radius-md:12px;--max-width:1080px;--measure:68ch;--gutter:clamp(16px,3vw,28px);--duration-fast:150ms;--ease-standard:cubic-bezier(0.2,0,0,1);--shadow-overlay:0 8px 28px rgba(16,24,22,0.14),0 1px 3px rgba(16,24,22,0.08)}@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--accent:#7FD3C6;--on-accent:#00302B;--accent-soft:#16332F;--on-accent-soft:#B9EFE6;--bg:#0E1110;--surface:#161A19;--sunken:#1D2220;--hairline:#262C2A;--line:#6B7572;--text:#E8ECEA;--text-muted:#9AA4A1;--danger:#F2B8B5}}:root[data-theme='dark']{color-scheme:dark;--accent:#7FD3C6;--on-accent:#00302B;--accent-soft:#16332F;--on-accent-soft:#B9EFE6;--bg:#0E1110;--surface:#161A19;--sunken:#1D2220;--hairline:#262C2A;--line:#6B7572;--text:#E8ECEA;--text-muted:#9AA4A1;--danger:#F2B8B5}:root[data-theme='light']{color-scheme:light}@media (prefers-reduced-motion:reduce){:root{--duration-fast:0ms}html{scroll-behavior:auto}}.no-trans *,.no-trans *::before,.no-trans *::after{transition:none !important}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--bg);color:var(--text);scroll-padding-top:76px;scrollbar-color:var(--line) var(--bg);overflow-x:clip}body{margin:0;font-family:var(--font-body);font-size:1rem;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}::selection{background:var(--accent-soft);color:var(--on-accent-soft)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}a{color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:0.2em;transition:color var(--duration-fast) var(--ease-standard)}a:hover{color:var(--text)}img,svg{display:block;max-width:100%;height:auto}.num{font-variant-numeric:tabular-nums}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:var(--radius-sm);font-weight:600;text-decoration:none}.skip:focus{left:16px;top:12px}.wrap{width:min(100% - 2 * var(--gutter),var(--max-width));margin-inline:auto}.site-head{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--hairline)}.head-row{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:60px;padding-block:8px}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex-shrink:0;order:1}.nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;order:2;margin-left:auto}.head-controls{display:flex;align-items:center;gap:6px;flex-shrink:0;order:3}.nav a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:var(--radius-sm);font-size:0.9375rem;font-weight:500;color:var(--text-muted);text-decoration:none;white-space:nowrap}.nav a:hover{color:var(--text);background:var(--surface)}.nav a[aria-current='page']{color:var(--on-accent-soft);background:var(--accent-soft);font-weight:600}.nav svg{width:16px;height:16px;flex-shrink:0}.brand-icon{width:32px;height:32px;flex-shrink:0}.brand-text{display:flex;flex-direction:column;line-height:1.15}.brand-text strong{font-family:var(--font-display);font-size:1.125rem;font-weight:700;letter-spacing:-0.02em;color:var(--text)}.brand-text span{font-size:0.75rem;color:var(--text-muted)}.ctrl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;padding:0 10px;border:1px solid var(--hairline);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:inherit;font-size:0.875rem;font-weight:500;cursor:pointer;transition:background var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard)}.ctrl-btn:hover{background:var(--surface);border-color:var(--line)}.ctrl-btn svg{width:18px;height:18px;flex-shrink:0}.lang-menu{position:relative}.lang-menu summary{list-style:none}.lang-menu summary::-webkit-details-marker{display:none}.lang-list{position:absolute;right:0;top:calc(100% + 6px);min-width:200px;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--hairline);border-radius:var(--radius-md);box-shadow:var(--shadow-overlay);z-index:70}.lang-list a{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:6px 12px;border-radius:var(--radius-sm);color:var(--text);text-decoration:none;font-size:0.875rem}.lang-list a:hover{background:var(--surface)}.lang-list a[aria-current='true']{background:var(--accent-soft);color:var(--on-accent-soft);font-weight:600}.lang-code{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted)}@media (max-width:900px){.head-row{flex-wrap:wrap}.head-controls{order:2;margin-left:auto}.nav{order:3;width:100%;margin-left:0;border-top:1px solid var(--hairline);padding-top:6px;flex-wrap:wrap;gap:4px 6px;overflow-x:visible}.nav a{padding:0 8px;font-size:0.875rem}.theme-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}:lang(ja) h1,:lang(ja) h2,:lang(ja) .btn{word-break:keep-all;word-break:auto-phrase;overflow-wrap:break-word}h1,h2,h3{font-family:var(--font-display);color:var(--text);text-wrap:balance;overflow-wrap:break-word}h1{font-size:clamp(2.125rem,1.55rem + 1.8vw,2.75rem);font-weight:700;line-height:1.12;letter-spacing:-0.025em;margin:0}h2{font-size:clamp(1.375rem,1.15rem + 0.7vw,1.625rem);font-weight:700;line-height:1.25;letter-spacing:-0.015em;margin:0 0 12px}h3{font-size:1.0625rem;font-weight:700;line-height:1.35;letter-spacing:-0.005em;margin:0 0 8px}p,li{max-width:var(--measure)}.crumbs ol{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;padding:0;margin:0 0 14px;font-size:0.875rem;color:var(--text-muted)}.crumbs li + li::before{content:'/';margin-right:10px;color:var(--line)}.crumbs a{color:var(--text-muted);text-decoration:none}.crumbs a:hover{color:var(--accent);text-decoration:underline}.page-hero{padding-block:clamp(32px,5vw,56px) clamp(24px,4vw,40px);border-bottom:1px solid var(--hairline)}.lead{margin:16px 0 0;font-size:1.0625rem;line-height:1.65;color:var(--text-muted);max-width:66ch}.action-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius-sm);font-size:0.9375rem;font-weight:600;text-decoration:none;border:1px solid transparent;transition:background var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard)}.btn-primary{background:var(--accent);color:var(--on-accent)}.btn-primary:hover{color:var(--on-accent);filter:brightness(1.06)}.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--hairline)}.btn-secondary:hover{background:var(--sunken);border-color:var(--line);color:var(--text)}.btn svg{width:18px;height:18px;flex-shrink:0}.spec-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--hairline)}.spec-cell{padding:20px 18px;border-right:1px solid var(--hairline);min-width:0}.spec-cell:last-child{border-right:0}.spec-val{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--accent);line-height:1.15;margin:0 0 6px;font-variant-numeric:tabular-nums}.spec-lbl{font-weight:600;font-size:0.9375rem;color:var(--text);margin:0 0 4px}.spec-detail{font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.45}@media (max-width:820px){.spec-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.spec-cell:nth-child(2n){border-right:0}.spec-cell:nth-child(-n+2){border-bottom:1px solid var(--hairline)}}@media (max-width:480px){.spec-strip{grid-template-columns:minmax(0,1fr)}.spec-cell{border-right:0;border-bottom:1px solid var(--hairline);padding:16px 0}.spec-cell:last-child{border-bottom:0}}.doc-section{padding-block:clamp(28px,4.5vw,44px);border-bottom:1px solid var(--hairline)}.doc-section:last-of-type{border-bottom:0}.section-intro{margin:0 0 20px;color:var(--text-muted)}.release-panel{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:20px 32px;padding:24px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-md)}.release-meta-ver{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--text);margin:0 0 6px}.release-meta-date{font-size:0.875rem;color:var(--text-muted);margin:0 0 16px;font-variant-numeric:tabular-nums}.release-panel ul{margin:12px 0 0;padding-left:20px}.release-panel li + li{margin-top:8px}@media (max-width:720px){.release-panel{grid-template-columns:minmax(0,1fr);padding:18px}}.doc-links-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.doc-link-item{display:flex;flex-direction:column;justify-content:space-between;padding:20px;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--bg)}.doc-link-item p{margin:0 0 14px;color:var(--text-muted);font-size:0.9375rem}.doc-link-cta{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:0.9375rem;text-decoration:none}.doc-link-cta svg{width:16px;height:16px}@media (max-width:680px){.doc-links-grid{grid-template-columns:minmax(0,1fr)}}.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--bg)}table{width:100%;border-collapse:collapse;font-size:0.9375rem;text-align:left}caption{padding:12px 16px;font-weight:600;font-size:0.875rem;color:var(--text-muted);text-align:left;background:var(--surface);border-bottom:1px solid var(--hairline)}th,td{padding:12px 16px;border-bottom:1px solid var(--hairline);vertical-align:top}th{font-weight:600;color:var(--text);background:var(--surface);white-space:nowrap}tbody tr:last-child td{border-bottom:0}.art-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding-block:clamp(28px,4vw,44px)}.toc{position:sticky;top:80px;align-self:start}.toc-title{font-size:0.8125rem;font-weight:600;color:var(--text-muted);margin:0 0 10px}.toc ol{margin:0;padding:0;list-style:none}.toc li a{display:block;padding:7px 12px;border-radius:var(--radius-sm);font-size:0.875rem;line-height:1.4;color:var(--text-muted);text-decoration:none}.toc li a:hover{color:var(--text);background:var(--surface)}.toc li a.active{color:var(--on-accent-soft);background:var(--accent-soft);font-weight:600}.prose{min-width:0}.prose > section + section{margin-top:36px;padding-top:32px;border-top:1px solid var(--hairline)}.prose ul,.prose ol{margin:14px 0 0;padding-left:22px}.prose li + li{margin-top:8px}@media (max-width:860px){.art-layout{grid-template-columns:minmax(0,1fr);gap:24px}.toc{position:static;padding:14px 16px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-md)}}.diagram-figure{margin:0;padding:20px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-md)}.diagram-figure figcaption{margin-top:12px;font-size:0.875rem;color:var(--text-muted)}.release-list{display:grid;gap:20px}.release-entry{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:16px 28px;padding:22px;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--bg)}.release-side{display:flex;flex-direction:column;gap:4px}.release-platform{font-size:0.875rem;font-weight:600;color:var(--accent)}.release-date{font-size:0.875rem;color:var(--text-muted);font-variant-numeric:tabular-nums}.release-status{display:inline-block;align-self:flex-start;margin-top:6px;padding:3px 10px;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--on-accent-soft);font-size:0.75rem;font-weight:600}.release-entry ul{margin:10px 0 0;padding-left:20px}.release-entry li + li{margin-top:8px}@media (max-width:720px){.release-entry{grid-template-columns:minmax(0,1fr);padding:18px}}.faq-list{display:grid;gap:0;border-top:1px solid var(--hairline)}.faq-item{padding-block:22px;border-bottom:1px solid var(--hairline)}.faq-item h2{font-size:1.125rem;margin:0 0 8px}.faq-item p{margin:0;color:var(--text-muted)}.notice-box{padding:20px 22px;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--surface)}.notice-box h2{font-size:1.0625rem;margin:0 0 6px}.notice-box p{margin:0;font-size:0.9375rem;color:var(--text-muted)}.site-foot{margin-top:32px;padding-block:28px 36px;border-top:1px solid var(--hairline);background:var(--surface)}.foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}.foot-note{margin:0;font-size:0.875rem;color:var(--text-muted)}.foot-nav{display:flex;flex-wrap:wrap;gap:8px 18px}.foot-nav a{font-size:0.875rem;color:var(--text-muted);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}.foot-nav a:hover{color:var(--accent);text-decoration:underline}</style>
+<link rel="sitemap" type="application/xml" href="https://xlabcompany.github.io/robindocs/sitemap.xml">
+<script>(function(){try{var t=localStorage.getItem('robindocs-gh-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://robindocs.com/#org",
+      "name": "XLAB Technology and Solutions Company Limited",
+      "alternateName": "XLAB CO.,LTD",
+      "url": "https://xlabcompany.com",
+      "email": "contact@xlabcompany.com",
+      "sameAs": [
+        "https://xlabcompany.com/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://xlabcompany.github.io/robindocs/#website",
+      "name": "Robindocs Developer Docs",
+      "url": "https://xlabcompany.github.io/robindocs/",
+      "inLanguage": [
+        "en",
+        "vi",
+        "id",
+        "pt-BR",
+        "es",
+        "de",
+        "fr",
+        "ja",
+        "ko",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://robindocs.com/#org"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://robindocs.com/#android-app",
+      "name": "Robindocs: PDF Editor",
+      "operatingSystem": "Android 7.0+",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "PDF Software",
+      "url": "https://robindocs.com/download",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.xlab.robindocs",
+      "image": "https://xlabcompany.github.io/robindocs/assets/icon-512.png",
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.xlab.robindocs",
+        "https://github.com/XLABCOMPANY/robindocs"
+      ],
+      "author": {
+        "@id": "https://robindocs.com/#org"
+      },
+      "publisher": {
+        "@id": "https://robindocs.com/#org"
+      },
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://xlabcompany.github.io/robindocs/zh-cn/licenses/#webpage",
+      "url": "https://xlabcompany.github.io/robindocs/zh-cn/licenses/",
+      "name": "Robindocs 开源许可：全宽松许可软件栈",
+      "description": "Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、SIL OFL 字体、Material Symbols 与前端 npm 依赖包。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-05",
+      "isPartOf": {
+        "@id": "https://xlabcompany.github.io/robindocs/#website"
+      },
+      "about": {
+        "@id": "https://robindocs.com/#android-app"
+      },
+      "publisher": {
+        "@id": "https://robindocs.com/#org"
+      },
+      "breadcrumb": {
+        "@id": "https://xlabcompany.github.io/robindocs/zh-cn/licenses/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://xlabcompany.github.io/robindocs/zh-cn/licenses/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概览",
+          "item": "https://xlabcompany.github.io/robindocs/zh-cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "开源许可",
+          "item": "https://xlabcompany.github.io/robindocs/zh-cn/licenses/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文内容</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="../../zh-cn/">
+      <img class="brand-icon" src="../../assets/icon.svg" width="32" height="32" alt="">
+      <span class="brand-text"><strong>Robindocs</strong><span>开发者文档</span></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../../zh-cn/">概览</a><a href="../../zh-cn/architecture/">系统架构</a><a href="../../zh-cn/changelog/">更新日志</a><a href="../../zh-cn/licenses/" aria-current="page">开源许可</a><a href="../../zh-cn/faq/">常见问题</a>
+      <a href="https://github.com/XLABCOMPANY/robindocs"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a>
+    </nav>
+    <div class="head-controls">
+      <button class="ctrl-btn" type="button" data-theme-toggle aria-pressed="false" data-light-label="浅色" data-dark-label="深色">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span class="sr-only">切换颜色主题: </span><span class="theme-label" data-theme-text>浅色</span>
+      </button>
+      <details class="lang-menu">
+        <summary class="ctrl-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg><span class="sr-only">语言: </span><span>ZH-CN</span></summary>
+        <ul class="lang-list"><li><a href="../../licenses/" hreflang="en"><span>English</span><span class="lang-code">en</span></a></li><li><a href="../../vi/licenses/" hreflang="vi"><span>Tiếng Việt</span><span class="lang-code">vi</span></a></li><li><a href="../../id/licenses/" hreflang="id"><span>Bahasa Indonesia</span><span class="lang-code">id</span></a></li><li><a href="../../pt-br/licenses/" hreflang="pt-BR"><span>Português (Brasil)</span><span class="lang-code">pt-br</span></a></li><li><a href="../../es/licenses/" hreflang="es"><span>Español</span><span class="lang-code">es</span></a></li><li><a href="../../de/licenses/" hreflang="de"><span>Deutsch</span><span class="lang-code">de</span></a></li><li><a href="../../fr/licenses/" hreflang="fr"><span>Français</span><span class="lang-code">fr</span></a></li><li><a href="../../ja/licenses/" hreflang="ja"><span>日本語</span><span class="lang-code">ja</span></a></li><li><a href="../../ko/licenses/" hreflang="ko"><span>한국어</span><span class="lang-code">ko</span></a></li><li><a href="../../zh-cn/licenses/" hreflang="zh-CN" aria-current="true"><span>简体中文</span><span class="lang-code">zh-cn</span></a></li></ul>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="导航路径">
+  <ol>
+    <li><a href="../../zh-cn/">概览</a></li>
+    <li aria-current="page">开源许可</li>
+  </ol>
+</nav>
+    <h1>开源许可协议与第三方依赖</h1>
+    <p class="lead">Robindocs 仅分发遵循 BSD、MIT、Apache-2.0、zlib、Unicode 与 SIL Open Font License 1.1 条款的宽松许可开源软件。无论是 pdfcore、移动端应用还是网页端生产构建，均未链接任何 GPL、LGPL 或 AGPL 库。</p>
+  </div>
+</section>
+
+<section class="doc-section" aria-labelledby="policy-h">
+  <div class="wrap">
+    <div class="notice-box">
+      <h2 id="policy-h">纯宽松许可分发原则</h2>
+      <p>pdfcore、Android、iOS 与网页端构建中包含的所有第三方依赖均通过提交哈希与校验和锁定版本，并严格限制为宽松开源许可。Ghostscript 等离线基准测试工具不包含在发布二进制包内。运营主体的法定信息公布于 <a href="https://robindocs.com/zh-cn/about">XLAB 公司及法定运营主体信息</a> 页面。</p>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="engine-core" aria-labelledby="engine-core-h">
+  <div class="wrap">
+    <h2 id="engine-core-h">pdfcore 引擎与原生基础库</h2>
+    <p class="section-intro">编译为原生移动端动态库和 WebAssembly 的核心 C++20 渲染、编辑、压缩与文本排版组件。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>组件名称</th><th>许可协议</th><th>在 Robindocs 中的作用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>PDFium</strong></td><td>BSD-3-Clause</td><td>PDF 解析、瓦片式渲染、批注、表单与文本提取</td></tr><tr><td><strong>qpdf (v12.4.2)</strong></td><td>Apache-2.0</td><td>PDF 线性化、AES-128/AES-256 加密与紧凑加密保存</td></tr><tr><td><strong>HarfBuzz (14.5.0)</strong></td><td>MIT (Old MIT)</td><td>复杂文字及越南语、中日韩字符字形排版</td></tr><tr><td><strong>FreeType</strong></td><td>FreeType Project License (FTL)</td><td>字形光栅化与字体度量读取（依据 FTL 许可而非 GPLv2 使用）</td></tr><tr><td><strong>libjpeg-turbo</strong></td><td>IJG / BSD-3-Clause / zlib</td><td>PDFium 内部的 JPEG 解码与重压缩</td></tr><tr><td><strong>OpenJPEG</strong></td><td>BSD-2-Clause</td><td>JPEG 2000 图像解码</td></tr><tr><td><strong>lcms2, simdutf</strong></td><td>MIT</td><td>ICC 色彩配置文件管理与高速 UTF-8/UTF-16 转码</td></tr><tr><td><strong>libpng, zlib</strong></td><td>libpng / zlib License</td><td>PNG 解码与 DEFLATE 流压缩</td></tr><tr><td><strong>Abseil, Highway</strong></td><td>Apache-2.0</td><td>C++ 标准工具库与可移植 SIMD 内核</td></tr><tr><td><strong>ICU</strong></td><td>Unicode License</td><td>Unicode 规范化与双向文本处理</td></tr><tr><td><strong>AGG 2.3</strong></td><td>AGG Permissive License</td><td>抗锯齿 2D 矢量路径光栅化</td></tr><tr><td><strong>fast_float, dragonbox</strong></td><td>MIT / Apache-2.0 (LLVM exception)</td><td>高速十进制与浮点数解析及格式化</td></tr><tr><td><strong>jbig2enc (0.32)</strong></td><td>Apache-2.0</td><td>通用区域 MQ 算术编码器（仅使用 src/jbig2arith.cc，排除 Leptonica）</td></tr><tr><td><strong>Zopfli (1.0.3)</strong></td><td>Apache-2.0</td><td>启用强力压缩模式时的高压缩比 DEFLATE 编码</td></tr><tr><td><strong>mozilla/pdf.js 字体表 (v5.4.149)</strong></td><td>Apache-2.0</td><td>Adobe Core14 标准字体字宽与编码度量表</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="doc-section" id="fonts-icons" aria-labelledby="fonts-icons-h">
+  <div class="wrap">
+    <h2 id="fonts-icons-h">内置字体与图标库</h2>
+    <p class="section-intro">随网页应用、文档站点及引擎字体包自托管分发的字体与矢量图标。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>组件名称</th><th>许可协议</th><th>在 Robindocs 中的作用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Be Vietnam Pro</strong></td><td>SIL OFL 1.1</td><td>支持完整越南语变音符号的主界面与正文字体</td></tr><tr><td><strong>Bricolage Grotesque</strong></td><td>SIL OFL 1.1</td><td>用于网页标题与 Open Graph 分享图的展示字体</td></tr><tr><td><strong>Noto Sans, Noto Serif, Noto Sans Devanagari</strong></td><td>SIL OFL 1.1</td><td>供 PDF 表单填写与批注使用的引擎回退字体包</td></tr><tr><td><strong>Liberation Sans, Serif, Mono (v2.1.5)</strong></td><td>SIL OFL 1.1</td><td>度量兼容的标准字体家族（仅使用 2.x 系列）</td></tr><tr><td><strong>Material Symbols Rounded</strong></td><td>Apache-2.0</td><td>用于 Android 与网页端的 20 px 和 24 px 界面图标</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="doc-section" id="web-packages" aria-labelledby="web-packages-h">
+  <div class="wrap">
+    <h2 id="web-packages-h">网页应用依赖包</h2>
+    <p class="section-intro">随 robindocs.com 前端页面及浏览器 Worker 一同分发的宽松许可 JavaScript 与 TypeScript 软件包。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>组件名称</th><th>许可协议</th><th>在 Robindocs 中的作用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Astro &amp; @astrojs/react</strong></td><td>MIT</td><td>静态站点生成与 React 局部交互水合</td></tr><tr><td><strong>React &amp; React DOM</strong></td><td>MIT</td><td>浏览器内交互式 PDF 工作区与工具控件</td></tr><tr><td><strong>fflate</strong></td><td>MIT</td><td>用于拆分 PDF 与图片导出的浏览器端高速 ZIP 打包</td></tr><tr><td><strong>jsPDF &amp; svg2pdf.js</strong></td><td>MIT</td><td>客户端 SVG 与画布转 PDF 工具库</td></tr><tr><td><strong>marked</strong></td><td>MIT</td><td>用于 Markdown 转 PDF 的 Markdown 语法解析</td></tr><tr><td><strong>diff</strong></td><td>BSD-3-Clause</td><td>用于对比 PDF 的逐行与文本差异计算</td></tr><tr><td><strong>UTIF2</strong></td><td>MIT</td><td>用于 TIFF 转 PDF 的多页 TIFF 解码</td></tr><tr><td><strong>onnxruntime-web</strong></td><td>MIT</td><td>客户端 WebAssembly 神经网络 OCR 推理运行时</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p class="foot-note">© 2026 XLAB Technology and Solutions Company Limited. Robindocs 公开技术文档。</p>
+    <nav class="foot-nav" aria-label="页脚导航">
+      <a href="../../zh-cn/architecture/">系统架构</a>
+      <a href="../../zh-cn/changelog/">更新日志</a>
+      <a href="../../zh-cn/licenses/">开源许可</a>
+      <a href="../../zh-cn/faq/">常见问题</a>
+      <a href="https://github.com/XLABCOMPANY/robindocs">GitHub 仓库</a>
+      <a href="https://xlabcompany.com/">XLAB CO.,LTD</a>
+    </nav>
+  </div>
+</footer>
+<script>(function(){
+  var btn=document.querySelector('[data-theme-toggle]');
+  if(btn){
+    var sync=function(){
+      var cur=document.documentElement.getAttribute('data-theme');
+      var dark=cur==='dark'||(!cur&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+      btn.setAttribute('aria-pressed',dark?'true':'false');
+      var lbl=btn.querySelector('[data-theme-text]');
+      if(lbl)lbl.textContent=dark?btn.getAttribute('data-dark-label'):btn.getAttribute('data-light-label');
+    };
+    sync();
+    btn.addEventListener('click',function(){
+      var cur=document.documentElement.getAttribute('data-theme');
+      var dark=cur==='dark'||(!cur&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next=dark?'light':'dark';
+      document.documentElement.classList.add('no-trans');
+      document.documentElement.setAttribute('data-theme',next);
+      void document.documentElement.offsetHeight;
+      document.documentElement.classList.remove('no-trans');
+      try{localStorage.setItem('robindocs-gh-theme',next);}catch(e){}
+      sync();
+    });
+  }
+  var langMenu=document.querySelector('.lang-menu');
+  if(langMenu){
+    document.addEventListener('click',function(e){if(!langMenu.contains(e.target))langMenu.removeAttribute('open');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')langMenu.removeAttribute('open');});
+  }
+  var tocLinks=[].slice.call(document.querySelectorAll('.toc a'));
+  if(tocLinks.length&&'IntersectionObserver' in window){
+    var map={};tocLinks.forEach(function(a){map[a.hash.slice(1)]=a;});
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          tocLinks.forEach(function(a){a.classList.remove('active');});
+          var link=map[e.target.id];
+          if(link)link.classList.add('active');
+        }
+      });
+    },{rootMargin:'-18% 0px -70% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  }
+})();</script>
+</body>
+</html>

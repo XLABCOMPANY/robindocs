@@ -1,0 +1,753 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/architecture/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/changelog/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/licenses/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/faq/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/vi/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/vi/architecture/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/vi/changelog/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/vi/licenses/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/vi/faq/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/id/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/id/architecture/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/id/changelog/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/id/licenses/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/id/faq/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/pt-br/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/pt-br/architecture/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/pt-br/changelog/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/pt-br/licenses/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/pt-br/faq/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/es/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/es/architecture/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/es/changelog/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/es/licenses/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/es/faq/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/de/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/de/architecture/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/de/changelog/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/de/licenses/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/de/faq/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/fr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/fr/architecture/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/fr/changelog/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/fr/licenses/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/fr/faq/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/ja/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/ja/architecture/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/ja/changelog/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/ja/licenses/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/ja/faq/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/ko/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/ko/architecture/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/ko/changelog/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/ko/licenses/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/ko/faq/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/zh-cn/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/zh-cn/architecture/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/zh-cn/changelog/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/changelog/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/zh-cn/licenses/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/licenses/"/>
+  </url>
+  <url>
+    <loc>https://xlabcompany.github.io/robindocs/zh-cn/faq/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://xlabcompany.github.io/robindocs/id/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xlabcompany.github.io/robindocs/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xlabcompany.github.io/robindocs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xlabcompany.github.io/robindocs/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xlabcompany.github.io/robindocs/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xlabcompany.github.io/robindocs/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xlabcompany.github.io/robindocs/ko/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xlabcompany.github.io/robindocs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xlabcompany.github.io/robindocs/faq/"/>
+  </url>
+</urlset>
