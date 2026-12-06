@@ -54,6 +54,7 @@ export default {
     privacy: 'https://robindocs.com/de/datenschutz',
     faq: 'https://robindocs.com/de/faq',
     about: 'https://robindocs.com/de/ueber-uns',
+    organize: 'https://robindocs.com/de/pdf-seiten-sortieren',
     guide: 'https://robindocs.pages.dev/de/',
   },
 
@@ -280,6 +281,25 @@ export default {
     introLinkSuffix: '.',
     releases: [
       {
+        id: 'web-2026-12-06-organize-og',
+        platform: 'Web (robindocs.com)',
+        version: 'Umbenennung zu Organize PDF, animierte Illustrationen & illustrierte OG-Karten',
+        date: '2026-12-06',
+        status: 'Produktion · Live',
+        items: [
+          'Umbenennung von "Reorder PDF pages" zu Organize PDF (auf Deutsch weiterhin PDF-Seiten sortieren unter /de/pdf-seiten-sortieren; englische Haupt-URL /organize-pdf sowie neue Slugs /id/atur-pdf und /fr/organiser-pdf bei Erhalt von /vi/sap-xep-trang-pdf, /pt-br/organizar-pdf und /es/organizar-pdf) mit direkten 301-Weiterleitungen in einem Sprung von alten URLs.',
+          'Neue animierte SVG-Illustrationen für sämtliche Web-PDF-Werkzeuge ergänzt.',
+          'Open-Graph-Vorschaubilder (og:image) in allen 10 Sprachen mit eingebetteten Tool-Illustrationen aktualisiert.',
+          'Eigene Abschnitte zu optimize PDF auf der Komprimieren-Seite sowie zu secure PDF / PDF security auf der Schützen-Seite in allen 10 Sprachen ergänzt.',
+        ],
+        link: {
+          prefix: 'Öffne direkt das ',
+          key: 'organize',
+          text: 'Werkzeug PDF-Seiten sortieren auf robindocs.com',
+          suffix: ' im Browser.',
+        },
+      },
+      {
         id: 'web-2026-12-06-dot6',
         platform: 'Web (robindocs.com)',
         version: '65-Tool-Suite & Mobil-UX-Überarbeitung',
@@ -288,7 +308,7 @@ export default {
         items: [
           'Auslieferung von 3 neuen lokalen Browser-Tools in 10 Sprachen (insgesamt 65 Tools: 58 Browser-/KI-Tools + 7 reine RAM-Office-Konverter + 1 Konverter-Hub auf 33 Konverter erweitert [20 in-PDF, 13 aus-PDF] = 66 Live-Webseiten): scan-to-pdf (Kamerazugriff strikt erst auf Klick, nie beim Mounten, Stopp bei Schließen oder Tab-Wechsel, mit lokalem Foto-Upload-Fallback bis 50 Seiten / 100 MB, 4-Ecken-Perspektivkorrektur und Filtern), pdf-inspector (Nur-Lese-Prüfung über 6 Tabs: Übersicht, Seiten, Schriften, Farben, Struktur und Größe mit Limits von 500 Seiten und 8.000 Objekten sowie JSON- und formelsicherem UTF-8-BOM-CSV-Export) und pdf-to-pdfa (Standard PDF/A-2b ISO 19005-2 und PDF/A-3b ISO 19005-3; PDF/A-1b nicht aktiviert).',
           'Strikte Garantie gegen falsche Konformitätslabels in pdf-to-pdfa mit Export-Sperre bei conforms !== true; am 2026-12-06 mit veraPDF 1.30.4 anhand von 533 Testdateien mit 97,0 % Konformität und 0 falschen Labels verifiziert (einschließlich Hinweis zu >50 MB Smartphone-RAM und ungültigen Altsignaturen).',
-          'Ergänzung von 11 integrierten Modi über 7 Host-Tools mit ?mode=-Deep-Links: Seitenreihenfolge umkehren (?mode=reverse) & Seite duplizieren (reorder-pdf-pages); Passwort ändern & Berechtigungen einschränken (?mode=permissions, protect-pdf); Ungerade Seiten teilen (?mode=odd) & Gerade Seiten teilen (?mode=even, split-pdf); GIF & BMP in PDF (jpg-to-pdf); PDF annotieren & Heutiges Datum einfügen (?mode=date, edit-pdf); Präsentationsmodus (?mode=present, pdf-reader); sowie PNG-PDF-Screenshot mit 300 DPI (?mode=screenshot, pdf-to-png).',
+          'Ergänzung von 11 integrierten Modi über 7 Host-Tools mit ?mode=-Deep-Links: Seitenreihenfolge umkehren (?mode=reverse) & Seite duplizieren (organize-pdf); Passwort ändern & Berechtigungen einschränken (?mode=permissions, protect-pdf); Ungerade Seiten teilen (?mode=odd) & Gerade Seiten teilen (?mode=even, split-pdf); GIF & BMP in PDF (jpg-to-pdf); PDF annotieren & Heutiges Datum einfügen (?mode=date, edit-pdf); Präsentationsmodus (?mode=present, pdf-reader); sowie PNG-PDF-Screenshot mit 300 DPI (?mode=screenshot, pdf-to-png).',
           'Neugestaltung der Arbeitsbereich-Navigation mit einer 7-Gruppen-Desktop-Leiste (3-spaltiges Konvertieren-Flyout und filterbares 5-spaltiges Alle-Tools-Mega-Flyout), einer 5-Tab-Mobil-Leiste, 58 Mobil- und Barrierefreiheits-Korrekturen sowie einer in 10 Sprachen aktualisierten Datenschutzerklärung zur klickbasierten Browser-Kamera bei weiterhin null Kameraberechtigungen unter Android und iOS.',
         ],
       },

@@ -54,6 +54,7 @@ export default {
     privacy: 'https://robindocs.com/ko/privacy',
     faq: 'https://robindocs.com/ko/faq',
     about: 'https://robindocs.com/ko/about',
+    organize: 'https://robindocs.com/ko/organize-pdf',
     guide: 'https://robindocs.pages.dev/ko/',
   },
 
@@ -280,6 +281,25 @@ export default {
     introLinkSuffix: ' 페이지에서 유지 관리됩니다.',
     releases: [
       {
+        id: 'web-2026-12-06-organize-og',
+        platform: 'Web (robindocs.com)',
+        version: 'PDF 정리로 명칭 변경, 애니메이션 일러스트 및 일러스트 포함 OG 카드',
+        date: '2026-12-06',
+        status: '정식 운영 중 · 라이브',
+        items: [
+          '"Reorder PDF pages"를 Organize PDF(한국어 표기: PDF 정리)로 변경하고 URL을 /organize-pdf 및 /ko/organize-pdf로 전환했습니다(/id/atur-pdf·/fr/organiser-pdf 신규 슬러그 적용, /vi/sap-xep-trang-pdf·/de/pdf-seiten-sortieren·/pt-br/organizar-pdf·/es/organizar-pdf 유지, 기존 URL은 단일 301 리디렉션 연결).',
+          '모든 웹 PDF 도구 페이지에 새로운 애니메이션 SVG 일러스트를 추가했습니다.',
+          '10개 언어 전체의 소셜 공유(Open Graph og:image) 이미지에 각 도구 일러스트를 포함하도록 업데이트했습니다.',
+          '10개 언어의 PDF 압축 페이지에 optimize PDF 안내 섹션을, PDF 보호 페이지에 secure PDF / PDF security 섹션을 추가했습니다.',
+        ],
+        link: {
+          prefix: '업데이트된 ',
+          key: 'organize',
+          text: 'robindocs.com의 PDF 정리 도구',
+          suffix: '를 브라우저에서 바로 여세요.',
+        },
+      },
+      {
         id: 'web-2026-12-06-dot6',
         platform: 'Web (robindocs.com)',
         version: '65개 도구 제품군 및 모바일 UX 전면 개편',
@@ -288,7 +308,7 @@ export default {
         items: [
           '10개 언어로 브라우저 로컬 도구 3종을 새로 출시했습니다(총 65개 도구: 브라우저/AI 58종 + RAM 전용 Office 변환 7종, 33개 변환기[PDF로 변환 20종, PDF에서 변환 13종]로 확장된 변환 허브 1페이지 포함 총 66개 라이브 웹 페이지). scan-to-pdf(클릭 시에만 카메라 요청, 마운트 시 미요청, 닫기·탭 숨김 시 중지, 최대 50페이지/100 MB 로컬 사진 업로드 대체·4모서리 원근 보정·필터 지원), pdf-inspector(개요·페이지·글꼴·색상·구조·용량 구성 6개 탭 읽기 전용 검사, 500페이지 및 8,000개체 한도, JSON 및 수식 안전 UTF-8 BOM CSV 내보내기), pdf-to-pdfa(기본 PDF/A-2b ISO 19005-2 및 PDF/A-3b ISO 19005-3, PDF/A-1b 비활성)를 포함합니다.',
           'pdf-to-pdfa에 conforms !== true일 때 다운로드를 차단하는 엄격한 허위 라벨 방지 보증을 적용했으며, 2026-12-06 veraPDF 1.30.4로 533개 표본 파일을 검사해 97.0% 적합률과 허위 라벨 0건을 검증했습니다(50 MB 초과 모바일 RAM 제한 및 기존 디지털 서명 무효화 유의 사항 포함).',
-          '7개 호스트 도구에 ?mode= 딥 링크를 지원하는 11개 통합 모드를 추가했습니다: 페이지 순서 뒤집기(?mode=reverse) 및 페이지 복제(reorder-pdf-pages), 비밀번호 변경 및 권한 제한(?mode=permissions, protect-pdf), 홀수 페이지 분할(?mode=odd) 및 짝수 페이지 분할(?mode=even, split-pdf), GIF·BMP를 PDF로(jpg-to-pdf), PDF 주석 및 오늘 날짜 삽입(?mode=date, edit-pdf), 프레젠테이션 모드(?mode=present, pdf-reader), 300 DPI PNG PDF 스크린샷(?mode=screenshot, pdf-to-png).',
+          '7개 호스트 도구에 ?mode= 딥 링크를 지원하는 11개 통합 모드를 추가했습니다: 페이지 순서 뒤집기(?mode=reverse) 및 페이지 복제(organize-pdf), 비밀번호 변경 및 권한 제한(?mode=permissions, protect-pdf), 홀수 페이지 분할(?mode=odd) 및 짝수 페이지 분할(?mode=even, split-pdf), GIF·BMP를 PDF로(jpg-to-pdf), PDF 주석 및 오늘 날짜 삽입(?mode=date, edit-pdf), 프레젠테이션 모드(?mode=present, pdf-reader), 300 DPI PNG PDF 스크린샷(?mode=screenshot, pdf-to-png).',
           '7개 그룹 데스크톱 레일(3열 변환 플라이아웃 및 검색 필터 가능한 5열 전체 도구 메가 플라이아웃)과 5개 탭 모바일 바로 작업 공간 탐색을 전면 개편하고, 모바일·접근성 UX 58건 수정 및 웹 클릭 기반 카메라 사용과 Android·iOS 무카메라 권한 정책을 명확히 한 10개 언어 개인정보 처리방침을 업데이트했습니다.',
         ],
       },

@@ -193,7 +193,19 @@
 <section class="doc-section">
   <div class="wrap">
     <div class="release-list">
-      <section class="release-entry" id="web-2026-12-06-dot6" aria-labelledby="web-2026-12-06-dot6-h">
+      <section class="release-entry" id="web-2026-12-06-organize-og" aria-labelledby="web-2026-12-06-organize-og-h">
+  <div class="release-side">
+    <span class="release-platform">Web (robindocs.com)</span>
+    <span class="release-date"><time datetime="2026-12-06">2026-12-06</time></span>
+    <span class="release-status">Production · Live</span>
+  </div>
+  <div>
+    <h2 id="web-2026-12-06-organize-og-h">Organize PDF rename, animated illustrations &amp; illustrated OG cards</h2>
+    <ul><li>Renamed &quot;Reorder PDF pages&quot; (reorder-pdf-pages) to Organize PDF at /organize-pdf (with new localized slugs /id/atur-pdf and /fr/organiser-pdf, while keeping /vi/sap-xep-trang-pdf, /de/pdf-seiten-sortieren, /pt-br/organizar-pdf, and /es/organizar-pdf), keeping single-hop 301 redirects from retired URLs and legacy browser storage compatibility.</li><li>Added new animated SVG illustrations for all web PDF tools.</li><li>Updated Open Graph (og:image) social sharing previews across all 10 languages to include each tool illustration.</li><li>Added dedicated optimize PDF documentation on /compress-pdf and secure PDF / PDF security sections on /protect-pdf across all 10 languages.</li></ul>
+    <p style="margin-top:12px">Open the updated <a href="https://robindocs.com/organize-pdf">Organize PDF workspace on robindocs.com</a> directly in your browser.</p>
+  </div>
+</section>
+<section class="release-entry" id="web-2026-12-06-dot6" aria-labelledby="web-2026-12-06-dot6-h">
   <div class="release-side">
     <span class="release-platform">Web (robindocs.com)</span>
     <span class="release-date"><time datetime="2026-12-06">2026-12-06</time></span>
@@ -201,7 +213,7 @@
   </div>
   <div>
     <h2 id="web-2026-12-06-dot6-h">65-tool suite &amp; mobile UX overhaul</h2>
-    <ul><li>Shipped 3 new browser-local tools across 10 languages (65 total tools: 58 browser/AI + 7 RAM-only Office converters, plus 1 converter hub expanded to 33 converters [20 to-PDF, 13 from-PDF] = 66 live web pages): scan-to-pdf (camera requested strictly on click, never on mount, stopping on close/tab hide, with local photo upload fallback up to 50 pages / 100 MB, 4-corner perspective warp, and filters), pdf-inspector (read-only 6-tab inspection across Overview, Pages, Fonts, Colors, Structure, and Size breakdown with 500-page and 8,000-object caps plus JSON and formula-safe UTF-8 BOM CSV export), and pdf-to-pdfa (PDF/A-2b default ISO 19005-2 and PDF/A-3b ISO 19005-3; PDF/A-1b not enabled).</li><li>Enforced a strict no-false-label guarantee in pdf-to-pdfa blocking download whenever conforms !== true; verified via veraPDF 1.30.4 on 2026-12-06 across 533 sample files at 97.0% conformance and 0 false labels (noting &gt;50 MB phone RAM and digital signature invalidation caveats).</li><li>Added 11 merged modes across 7 host tools with ?mode= deep links: Reverse page order (?mode=reverse) &amp; Duplicate page (reorder-pdf-pages); Change password &amp; Restrict permissions (?mode=permissions, protect-pdf); Split odd (?mode=odd) &amp; Split even (?mode=even, split-pdf); GIF &amp; BMP to PDF (jpg-to-pdf); Annotate PDF &amp; Insert today's date (?mode=date, edit-pdf); Presentation mode (?mode=present, pdf-reader); and 300 DPI PNG PDF screenshot (?mode=screenshot, pdf-to-png).</li><li>Overhauled workspace navigation with a 7-group desktop rail (3-column Convert flyout and 5-column filterable All tools mega-flyout), a 5-tab mobile bar, 58 mobile and accessibility UX fixes, and an updated 10-locale privacy policy clarifying click-gated browser camera use while Android and iOS remain zero-camera-permission.</li></ul>
+    <ul><li>Shipped 3 new browser-local tools across 10 languages (65 total tools: 58 browser/AI + 7 RAM-only Office converters, plus 1 converter hub expanded to 33 converters [20 to-PDF, 13 from-PDF] = 66 live web pages): scan-to-pdf (camera requested strictly on click, never on mount, stopping on close/tab hide, with local photo upload fallback up to 50 pages / 100 MB, 4-corner perspective warp, and filters), pdf-inspector (read-only 6-tab inspection across Overview, Pages, Fonts, Colors, Structure, and Size breakdown with 500-page and 8,000-object caps plus JSON and formula-safe UTF-8 BOM CSV export), and pdf-to-pdfa (PDF/A-2b default ISO 19005-2 and PDF/A-3b ISO 19005-3; PDF/A-1b not enabled).</li><li>Enforced a strict no-false-label guarantee in pdf-to-pdfa blocking download whenever conforms !== true; verified via veraPDF 1.30.4 on 2026-12-06 across 533 sample files at 97.0% conformance and 0 false labels (noting &gt;50 MB phone RAM and digital signature invalidation caveats).</li><li>Added 11 merged modes across 7 host tools with ?mode= deep links: Reverse page order (?mode=reverse) &amp; Duplicate page (organize-pdf); Change password &amp; Restrict permissions (?mode=permissions, protect-pdf); Split odd (?mode=odd) &amp; Split even (?mode=even, split-pdf); GIF &amp; BMP to PDF (jpg-to-pdf); Annotate PDF &amp; Insert today's date (?mode=date, edit-pdf); Presentation mode (?mode=present, pdf-reader); and 300 DPI PNG PDF screenshot (?mode=screenshot, pdf-to-png).</li><li>Overhauled workspace navigation with a 7-group desktop rail (3-column Convert flyout and 5-column filterable All tools mega-flyout), a 5-tab mobile bar, 58 mobile and accessibility UX fixes, and an updated 10-locale privacy policy clarifying click-gated browser camera use while Android and iOS remain zero-camera-permission.</li></ul>
   </div>
 </section>
 <section class="release-entry" id="web-2026-12-06" aria-labelledby="web-2026-12-06-h">

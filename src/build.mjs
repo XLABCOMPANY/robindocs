@@ -630,7 +630,7 @@ function renderChangelogBody({ spec, copy, rel }) {
   </div>
   <div>
     <h2 id="${esc(r.id)}-h">${esc(r.version)}</h2>
-    <ul>${r.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
+    <ul>${r.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>${r.link ? `\n    <p style="margin-top:12px">${esc(r.link.prefix)}<a href="${esc(u[r.link.key])}">${esc(r.link.text)}</a>${esc(r.link.suffix)}</p>` : ''}
   </div>
 </section>`
     )

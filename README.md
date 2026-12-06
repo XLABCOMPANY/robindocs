@@ -37,10 +37,17 @@ Full architecture diagram and lifecycle details: [Robindocs engine and server ar
 
 ## Latest release
 
+**Web (`robindocs.com`) Organize PDF rename, animated illustrations & illustrated OG cards · 2026-12-06**
+
+- Renamed `reorder-pdf-pages` ("Reorder PDF pages") to **Organize PDF** (`/organize-pdf`, plus updated localized slugs `/id/atur-pdf` and `/fr/organiser-pdf`; kept `/vi/sap-xep-trang-pdf`, `/de/pdf-seiten-sortieren`, `/pt-br/organizar-pdf`, and `/es/organizar-pdf`) with single-hop 301 redirects from retired URLs and backward-compatible browser storage aliases.
+- Added new animated SVG illustrations across all web tool pages.
+- Updated Open Graph (`og:image`) social preview cards across 10 languages to embed tool illustrations.
+- Added dedicated optimize PDF guidance on `/compress-pdf` and secure PDF / PDF security guidance on `/protect-pdf` across all 10 languages.
+
 **Web (`robindocs.com`) 65-tool suite & mobile UX overhaul · 2026-12-06**
 
 - Added `scan-to-pdf` (camera requested only on user click, stopping on close/tab hide, plus local photo upload fallback up to 50 pages / 100 MB, 4-corner warp & filters), `pdf-inspector` (6 read-only tabs, 500-page / 8,000-object caps, JSON & formula-safe UTF-8 BOM CSV export), and `pdf-to-pdfa` (PDF/A-2b default ISO 19005-2 & PDF/A-3b ISO 19005-3 via `fynepdf-pdfa` in `pdfcore` WASM; PDF/A-1b not enabled; strict `conforms !== true` block verified on 533 sample files with veraPDF 1.30.4 at 97.0% conformance and 0 false labels).
-- Added 11 `?mode=` merged modes across 7 host tools (`reorder-pdf-pages`, `protect-pdf`, `split-pdf`, `jpg-to-pdf`, `edit-pdf`, `pdf-reader`, `pdf-to-png`), expanded the `pdf-converter` hub to `33` converters (`20` to-PDF + `13` from-PDF = `66` live pages), shipped a 7-group desktop rail + 5-tab mobile bar + 58 UX fixes, and updated the 10-locale privacy policy for click-gated web camera access.
+- Added 11 `?mode=` merged modes across 7 host tools (`organize-pdf`, `protect-pdf`, `split-pdf`, `jpg-to-pdf`, `edit-pdf`, `pdf-reader`, `pdf-to-png`), expanded the `pdf-converter` hub to `33` converters (`20` to-PDF + `13` from-PDF = `66` live pages), shipped a 7-group desktop rail + 5-tab mobile bar + 58 UX fixes, and updated the 10-locale privacy policy for click-gated web camera access.
 
 **Web (`robindocs.com`) 62-tool suite · 2026-12-06**
 

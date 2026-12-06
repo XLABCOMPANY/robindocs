@@ -191,7 +191,19 @@
 <section class="doc-section">
   <div class="wrap">
     <div class="release-list">
-      <section class="release-entry" id="web-2026-12-06-dot6" aria-labelledby="web-2026-12-06-dot6-h">
+      <section class="release-entry" id="web-2026-12-06-organize-og" aria-labelledby="web-2026-12-06-organize-og-h">
+  <div class="release-side">
+    <span class="release-platform">Web (robindocs.com)</span>
+    <span class="release-date"><time datetime="2026-12-06">2026-12-06</time></span>
+    <span class="release-status">生产环境 · 已上线</span>
+  </div>
+  <div>
+    <h2 id="web-2026-12-06-organize-og-h">更名为整理 PDF、全套动态插图与带插图的 OG 分享图</h2>
+    <ul><li>将“Reorder PDF pages”更名为 Organize PDF（简体中文界面为整理 PDF），并将路由更新为 /organize-pdf 与 /zh-cn/organize-pdf（同步更新 /id/atur-pdf 与 /fr/organiser-pdf，保留 /vi/sap-xep-trang-pdf、/de/pdf-seiten-sortieren、/pt-br/organizar-pdf 与 /es/organizar-pdf，旧链接均通过单跳 301 重定向并兼容本地存储状态）。</li><li>为所有网页版 PDF 工具页面新增动态 SVG 插图。</li><li>为全部 10 种语言的社交分享预览图（Open Graph og:image）嵌入对应工具插图。</li><li>在全部 10 种语言的压缩 PDF 页面补充 optimize PDF 说明，并在保护 PDF 页面新增 secure PDF / PDF security 章节。</li></ul>
+    <p style="margin-top:12px">直接在浏览器中打开新版 <a href="https://robindocs.com/zh-cn/organize-pdf">robindocs.com 上的整理 PDF 工具</a>。</p>
+  </div>
+</section>
+<section class="release-entry" id="web-2026-12-06-dot6" aria-labelledby="web-2026-12-06-dot6-h">
   <div class="release-side">
     <span class="release-platform">Web (robindocs.com)</span>
     <span class="release-date"><time datetime="2026-12-06">2026-12-06</time></span>
@@ -199,7 +211,7 @@
   </div>
   <div>
     <h2 id="web-2026-12-06-dot6-h">65 工具套件与移动端体验全面升级</h2>
-    <ul><li>在 10 种语言中上线 3 个全新浏览器本地工具（共计 65 个工具：58 个浏览器/AI 工具 + 7 个纯内存 Office 转换器，外加扩展至 33 种转换 [20 种转 PDF、13 种从 PDF 导出] 的 1 个转换中心 = 66 个实时网页）：scan-to-pdf（严格仅在点击时请求相机，绝不在挂载时调用，关闭或隐藏标签页时停止，含最多 50 页 / 100 MB 本地照片上传回退、四角透视矫正与滤镜）、pdf-inspector（覆盖概览、页面、字体、色彩、结构、体积构成 6 个标签页的只读检查，上限 500 页与 8,000 个对象，支持 JSON 与防公式注入 UTF-8 BOM CSV 导出）和 pdf-to-pdfa（默认 PDF/A-2b ISO 19005-2 与 PDF/A-3b ISO 19005-3；未启用 PDF/A-1b）。</li><li>在 pdf-to-pdfa 中实施严格的零误标保证，当 conforms !== true 时直接阻止下载；2026-12-06 经 veraPDF 1.30.4 对 533 个样本文件验证达到 97.0% 合规率与 0 例误标（并注明超过 50 MB 手机内存限制及原有数字签名失效说明）。</li><li>在 7 个宿主工具中新增 11 个带 ?mode= 直达参数的集成模式：反转页面顺序 (?mode=reverse) 与复制页面 (reorder-pdf-pages)；修改密码与限制权限 (?mode=permissions, protect-pdf)；按奇数页拆分 (?mode=odd) 与偶数页拆分 (?mode=even, split-pdf)；GIF 与 BMP 转 PDF (jpg-to-pdf)；批注 PDF 与插入今日日期 (?mode=date, edit-pdf)；演示模式 (?mode=present, pdf-reader)；以及 300 DPI PNG PDF 截图 (?mode=screenshot, pdf-to-png)。</li><li>重塑工作区导航为 7 组桌面端导航栏（3 栏转换浮层与可筛选 5 栏全部工具巨型浮层）与 5 标签移动端底栏，完成 58 项移动端及无障碍 UX 修复，并更新 10 种语言的隐私政策，明确网页端按点击触发相机而 Android 与 iOS 保持零相机权限。</li></ul>
+    <ul><li>在 10 种语言中上线 3 个全新浏览器本地工具（共计 65 个工具：58 个浏览器/AI 工具 + 7 个纯内存 Office 转换器，外加扩展至 33 种转换 [20 种转 PDF、13 种从 PDF 导出] 的 1 个转换中心 = 66 个实时网页）：scan-to-pdf（严格仅在点击时请求相机，绝不在挂载时调用，关闭或隐藏标签页时停止，含最多 50 页 / 100 MB 本地照片上传回退、四角透视矫正与滤镜）、pdf-inspector（覆盖概览、页面、字体、色彩、结构、体积构成 6 个标签页的只读检查，上限 500 页与 8,000 个对象，支持 JSON 与防公式注入 UTF-8 BOM CSV 导出）和 pdf-to-pdfa（默认 PDF/A-2b ISO 19005-2 与 PDF/A-3b ISO 19005-3；未启用 PDF/A-1b）。</li><li>在 pdf-to-pdfa 中实施严格的零误标保证，当 conforms !== true 时直接阻止下载；2026-12-06 经 veraPDF 1.30.4 对 533 个样本文件验证达到 97.0% 合规率与 0 例误标（并注明超过 50 MB 手机内存限制及原有数字签名失效说明）。</li><li>在 7 个宿主工具中新增 11 个带 ?mode= 直达参数的集成模式：反转页面顺序 (?mode=reverse) 与复制页面 (organize-pdf)；修改密码与限制权限 (?mode=permissions, protect-pdf)；按奇数页拆分 (?mode=odd) 与偶数页拆分 (?mode=even, split-pdf)；GIF 与 BMP 转 PDF (jpg-to-pdf)；批注 PDF 与插入今日日期 (?mode=date, edit-pdf)；演示模式 (?mode=present, pdf-reader)；以及 300 DPI PNG PDF 截图 (?mode=screenshot, pdf-to-png)。</li><li>重塑工作区导航为 7 组桌面端导航栏（3 栏转换浮层与可筛选 5 栏全部工具巨型浮层）与 5 标签移动端底栏，完成 58 项移动端及无障碍 UX 修复，并更新 10 种语言的隐私政策，明确网页端按点击触发相机而 Android 与 iOS 保持零相机权限。</li></ul>
   </div>
 </section>
 <section class="release-entry" id="web-2026-12-06" aria-labelledby="web-2026-12-06-h">

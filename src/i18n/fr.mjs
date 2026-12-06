@@ -54,6 +54,7 @@ export default {
     privacy: 'https://robindocs.com/fr/politique-de-confidentialite',
     faq: 'https://robindocs.com/fr/faq',
     about: 'https://robindocs.com/fr/a-propos',
+    organize: 'https://robindocs.com/fr/organiser-pdf',
     guide: 'https://robindocs.pages.dev/fr/',
   },
 
@@ -280,6 +281,25 @@ export default {
     introLinkSuffix: '.',
     releases: [
       {
+        id: 'web-2026-12-06-organize-og',
+        platform: 'Web (robindocs.com)',
+        version: 'Renommage en Organiser PDF, illustrations animées et cartes OG illustrées',
+        date: '2026-12-06',
+        status: 'Production · En ligne',
+        items: [
+          'Renommage de « Reorder PDF pages » en Organize PDF (Organiser PDF en français sous /fr/organiser-pdf), avec route principale /organize-pdf et nouveau slug /id/atur-pdf tout en conservant /vi/sap-xep-trang-pdf, /de/pdf-seiten-sortieren, /pt-br/organizar-pdf et /es/organizar-pdf, accompagné de redirections 301 directes depuis les anciennes URL.',
+          'Ajout de nouvelles illustrations SVG animées pour l’ensemble des outils PDF web.',
+          'Mise à jour des aperçus Open Graph (og:image) dans les 10 langues afin d’intégrer l’illustration dédiée de chaque outil.',
+          'Ajout de sections sur l’optimisation PDF (optimize PDF) sur la page de compression et sur la sécurisation PDF (secure PDF / PDF security) sur la page de protection dans les 10 langues.',
+        ],
+        link: {
+          prefix: 'Ouvrez directement l’',
+          key: 'organize',
+          text: 'outil Organiser PDF sur robindocs.com',
+          suffix: ' dans votre navigateur.',
+        },
+      },
+      {
         id: 'web-2026-12-06-dot6',
         platform: 'Web (robindocs.com)',
         version: 'Suite de 65 outils & refonte UX mobile',
@@ -288,7 +308,7 @@ export default {
         items: [
           'Mise en ligne de 3 nouveaux outils locaux dans le navigateur en 10 langues (65 outils au total : 58 navigateur/IA + 7 convertisseurs Office en RAM, plus 1 pôle convertisseur étendu à 33 convertisseurs [20 vers PDF, 13 depuis PDF] = 66 pages actives) : scan-to-pdf (caméra demandée uniquement au clic, jamais au montage, arrêtée à la fermeture ou au masquage d’onglet, avec import photo local jusqu’à 50 pages / 100 Mo, redressement à 4 coins et filtres), pdf-inspector (inspection en lecture seule sur 6 onglets Aperçu, Pages, Polices, Couleurs, Structure et Taille avec plafonds de 500 pages et 8 000 objets et export JSON + CSV UTF-8 BOM anti-formule) et pdf-to-pdfa (PDF/A-2b par défaut ISO 19005-2 et PDF/A-3b ISO 19005-3 ; PDF/A-1b non activé).',
           'Application d’une garantie stricte sans fausse étiquette dans pdf-to-pdfa bloquant le téléchargement dès que conforms !== true ; vérifiée via veraPDF 1.30.4 le 2026-12-06 sur 533 fichiers échantillons avec 97,0 % de conformité et 0 fausse étiquette (en précisant les limites RAM >50 Mo sur téléphone et l’invalidation des signatures existantes).',
-          'Ajout de 11 modes fusionnés dans 7 outils hôtes via liens directs ?mode= : Inverser l’ordre des pages (?mode=reverse) & Dupliquer une page (reorder-pdf-pages) ; Changer le mot de passe & Restreindre les droits (?mode=permissions, protect-pdf) ; Diviser pages impaires (?mode=odd) & paires (?mode=even, split-pdf) ; GIF & BMP en PDF (jpg-to-pdf) ; Annoter PDF & Insérer la date du jour (?mode=date, edit-pdf) ; Mode présentation (?mode=present, pdf-reader) ; et capture PNG 300 DPI de PDF (?mode=screenshot, pdf-to-png).',
+          'Ajout de 11 modes fusionnés dans 7 outils hôtes via liens directs ?mode= : Inverser l’ordre des pages (?mode=reverse) & Dupliquer une page (organize-pdf) ; Changer le mot de passe & Restreindre les droits (?mode=permissions, protect-pdf) ; Diviser pages impaires (?mode=odd) & paires (?mode=even, split-pdf) ; GIF & BMP en PDF (jpg-to-pdf) ; Annoter PDF & Insérer la date du jour (?mode=date, edit-pdf) ; Mode présentation (?mode=present, pdf-reader) ; et capture PNG 300 DPI de PDF (?mode=screenshot, pdf-to-png).',
           'Refonte de la navigation avec barre bureau à 7 groupes (menu Convertir à 3 colonnes et méga-menu filtrable Tous les outils à 5 colonnes), barre mobile à 5 onglets, 58 correctifs UX mobile et accessibilité, et politique de confidentialité mise à jour en 10 langues clarifiant la caméra au clic sur le web tandis qu’Android et iOS restent sans permission caméra.',
         ],
       },

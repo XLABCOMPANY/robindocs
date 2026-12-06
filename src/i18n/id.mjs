@@ -57,6 +57,7 @@ export default {
     privacy: 'https://robindocs.com/id/kebijakan-privasi',
     faq: 'https://robindocs.com/id/faq',
     about: 'https://robindocs.com/id/tentang',
+    organize: 'https://robindocs.com/id/atur-pdf',
     guide: 'https://robindocs.pages.dev/id/',
   },
 
@@ -289,6 +290,25 @@ export default {
     introLinkSuffix: '.',
     releases: [
       {
+        id: 'web-2026-12-06-organize-og',
+        platform: 'Web (robindocs.com)',
+        version: 'Pembaruan nama Atur PDF, ilustrasi animasi & gambar OG berilustrasi',
+        date: '2026-12-06',
+        status: 'Produksi · Aktif',
+        items: [
+          'Mengubah nama "Reorder PDF pages" menjadi Organize PDF (Atur PDF di bahasa Indonesia) dengan URL baru /organize-pdf serta slug /id/atur-pdf dan /fr/organiser-pdf (mempertahankan /vi/sap-xep-trang-pdf, /de/pdf-seiten-sortieren, /pt-br/organizar-pdf, dan /es/organizar-pdf), disertai pengalihan 301 satu langkah dari URL lama.',
+          'Menghadirkan ilustrasi SVG animasi baru untuk seluruh alat PDF web.',
+          'Memperbarui gambar pratinjau Open Graph (og:image) di 10 bahasa dengan menyertakan ilustrasi tiap alat.',
+          'Menambahkan bagian panduan optimize PDF pada halaman kompresi PDF dan bagian secure PDF / keamanan PDF pada halaman proteksi PDF di seluruh 10 bahasa.',
+        ],
+        link: {
+          prefix: 'Buka langsung ',
+          key: 'organize',
+          text: 'halaman Atur PDF di robindocs.com',
+          suffix: ' di browser Anda.',
+        },
+      },
+      {
         id: 'web-2026-12-06-dot6',
         platform: 'Web (robindocs.com)',
         version: 'Paket 65 alat & pembaruan UX seluler',
@@ -297,7 +317,7 @@ export default {
         items: [
           'Meluncurkan 3 alat baru lokal di browser dalam 10 bahasa (total 65 alat: 58 browser/AI + 7 konverter Office khusus RAM, ditambah 1 pusat konverter yang diperluas menjadi 33 konverter [20 ke PDF, 13 dari PDF] = 66 halaman web aktif): scan-to-pdf (kamera diminta ketat saat diklik, tidak pernah saat muat, berhenti saat ditutup/tab tersembunyi, dengan cadangan unggah foto lokal hingga 50 halaman / 100 MB, pelurusan perspektif 4 sudut, dan filter), pdf-inspector (inspeksi baca-saja 6 tab di Ringkasan, Halaman, Font, Warna, Struktur, dan Rincian ukuran dengan batas 500 halaman dan 8.000 objek plus ekspor JSON dan CSV UTF-8 BOM aman rumus), serta pdf-to-pdfa (PDF/A-2b default ISO 19005-2 dan PDF/A-3b ISO 19005-3; PDF/A-1b tidak diaktifkan).',
           'Menerapkan jaminan ketat tanpa label palsu di pdf-to-pdfa dengan memblokir unduhan kapan pun conforms !== true; diverifikasi lewat veraPDF 1.30.4 pada 2026-12-06 terhadap 533 file sampel dengan tingkat konformitas 97,0% dan 0 label palsu (mencatat batasan RAM ponsel >50 MB dan pembatalan tanda tangan digital).',
-          'Menambahkan 11 mode tergabung di 7 alat induk dengan tautan dalam ?mode=: Balik urutan halaman (?mode=reverse) & Duplikat halaman (reorder-pdf-pages); Ubah kata sandi & Batasi izin (?mode=permissions, protect-pdf); Pisah ganjil (?mode=odd) & Pisah genap (?mode=even, split-pdf); GIF & BMP ke PDF (jpg-to-pdf); Anotasi PDF & Sisipkan tanggal hari ini (?mode=date, edit-pdf); Mode presentasi (?mode=present, pdf-reader); serta Cuplikan PDF PNG 300 DPI (?mode=screenshot, pdf-to-png).',
+          'Menambahkan 11 mode tergabung di 7 alat induk dengan tautan dalam ?mode=: Balik urutan halaman (?mode=reverse) & Duplikat halaman (organize-pdf); Ubah kata sandi & Batasi izin (?mode=permissions, protect-pdf); Pisah ganjil (?mode=odd) & Pisah genap (?mode=even, split-pdf); GIF & BMP ke PDF (jpg-to-pdf); Anotasi PDF & Sisipkan tanggal hari ini (?mode=date, edit-pdf); Mode presentasi (?mode=present, pdf-reader); serta Cuplikan PDF PNG 300 DPI (?mode=screenshot, pdf-to-png).',
           'Merombak navigasi ruang kerja dengan rel desktop 7 grup (flyout Konversi 3 kolom dan mega-flyout Semua alat 5 kolom yang dapat difilter), bilah seluler 5 tab, 58 perbaikan UX seluler serta aksesibilitas, dan pembaruan kebijakan privasi 10 bahasa yang menjelaskan penggunaan kamera browser berbasis klik sementara Android dan iOS tetap nol izin kamera.',
         ],
       },

@@ -54,6 +54,7 @@ export default {
     privacy: 'https://robindocs.com/ja/privacy',
     faq: 'https://robindocs.com/ja/faq',
     about: 'https://robindocs.com/ja/about',
+    organize: 'https://robindocs.com/ja/organize-pdf',
     guide: 'https://robindocs.pages.dev/ja/',
   },
 
@@ -280,6 +281,25 @@ export default {
     introLinkSuffix: ' を参照してください。',
     releases: [
       {
+        id: 'web-2026-12-06-organize-og',
+        platform: 'Web (robindocs.com)',
+        version: 'PDF ページ整理への改称、アニメーション図解と図解付き OG 画像',
+        date: '2026-12-06',
+        status: '本番公開中・稼働中',
+        items: [
+          '「Reorder PDF pages」を Organize PDF（日本語では PDF ページ整理）へ改称し、URL を /organize-pdf および /ja/organize-pdf へ更新しました（/id/atur-pdf・/fr/organiser-pdf を新設、/vi/sap-xep-trang-pdf・/de/pdf-seiten-sortieren・/pt-br/organizar-pdf・/es/organizar-pdf は維持し、旧 URL からは 1 段階の 301 リダイレクトを設定）。',
+          'すべての Web PDF ツールに新しいアニメーション付き SVG イラストを追加しました。',
+          '10 言語すべての Open Graph 共有画像（og:image）に各ツールのイラストを組み込みました。',
+          '10 言語の PDF 圧縮ページに optimize PDF 解説セクションを、PDF 保護ページに secure PDF / PDF security 解説セクションを追加しました。',
+        ],
+        link: {
+          prefix: '更新された ',
+          key: 'organize',
+          text: 'robindocs.com の PDF ページ整理ツール',
+          suffix: 'をブラウザで直接開けます。',
+        },
+      },
+      {
         id: 'web-2026-12-06-dot6',
         platform: 'Web (robindocs.com)',
         version: '65 ツール構成およびモバイル UX 刷新',
@@ -288,7 +308,7 @@ export default {
         items: [
           '10 言語でブラウザローカル実行の 3 ツールを追加公開しました（計 65 ツール：ブラウザ/AI 58 ツール + RAM 専用 Office 変換 7 ツール、変換ハブ 1 ページも 33 変換 [PDF へ 20 種・PDF から 13 種] へ拡張し計 66 ページ）。scan-to-pdf（クリック時のみカメラ要求、マウント時起動なし、終了・タブ非表示で停止、ローカル写真アップロード最大 50 ページ / 100 MB・4 点透視補正・フィルター対応）、pdf-inspector（概要・ページ・フォント・色空間・構造・容量内訳の 6 タブ読み取り専用検査、上限 500 ページ / 8,000 オブジェクト、JSON および数式安全な UTF-8 BOM CSV 出力）、pdf-to-pdfa（既定 PDF/A-2b ISO 19005-2 および PDF/A-3b ISO 19005-3、PDF/A-1b 無効）を収録しています。',
           'pdf-to-pdfa で conforms !== true の場合にダウンロードを遮断する厳格な誤ラベル防止を実装し、2026-12-06 に veraPDF 1.30.4 で 533 件を検証して適合率 97.0%・誤ラベル 0 件を確認しました（50 MB 超のスマホ RAM 制限および既存電子署名無効化の注意書きを併記）。',
-          '7 つのホストツールに ?mode= ディープリンク付きで 11 の統合モードを追加しました：ページ順反転 (?mode=reverse) とページ複製 (reorder-pdf-pages)、パスワード変更と権限制限 (?mode=permissions, protect-pdf)、奇数ページ分割 (?mode=odd) と偶数ページ分割 (?mode=even, split-pdf)、GIF・BMP から PDF (jpg-to-pdf)、PDF 注釈と今日の日付挿入 (?mode=date, edit-pdf)、プレゼンテーションモード (?mode=present, pdf-reader)、300 DPI PNG スクリーンショット (?mode=screenshot, pdf-to-png)。',
+          '7 つのホストツールに ?mode= ディープリンク付きで 11 の統合モードを追加しました：ページ順反転 (?mode=reverse) とページ複製 (organize-pdf)、パスワード変更と権限制限 (?mode=permissions, protect-pdf)、奇数ページ分割 (?mode=odd) と偶数ページ分割 (?mode=even, split-pdf)、GIF・BMP から PDF (jpg-to-pdf)、PDF 注釈と今日の日付挿入 (?mode=date, edit-pdf)、プレゼンテーションモード (?mode=present, pdf-reader)、300 DPI PNG スクリーンショット (?mode=screenshot, pdf-to-png)。',
           'ワークスペースのナビゲーションを 7 グループ構成のデスクトップレール（3 列の変換フライアウトと絞り込み可能な 5 列の「すべてのツール」メガフライアウト）と 5 タブのモバイルバーへ刷新し、モバイル・アクセシビリティ UX 改善 58 件と、Web 版のクリック限定カメラ利用および Android/iOS のカメラ権限ゼロ方針を明記した 10 言語プライバシーポリシー更新を反映しました。',
         ],
       },

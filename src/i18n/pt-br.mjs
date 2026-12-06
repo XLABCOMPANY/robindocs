@@ -57,6 +57,7 @@ export default {
     privacy: 'https://robindocs.com/pt-br/politica-de-privacidade',
     faq: 'https://robindocs.com/pt-br/perguntas-frequentes',
     about: 'https://robindocs.com/pt-br/sobre',
+    organize: 'https://robindocs.com/pt-br/organizar-pdf',
     guide: 'https://robindocs.pages.dev/pt-br/',
   },
 
@@ -289,6 +290,25 @@ export default {
     introLinkSuffix: '.',
     releases: [
       {
+        id: 'web-2026-12-06-organize-og',
+        platform: 'Web (robindocs.com)',
+        version: 'Renomeação para Organizar PDF, ilustrações animadas e cartões OG ilustrados',
+        date: '2026-12-06',
+        status: 'Produção · No ar',
+        items: [
+          'Renomeou "Reorder PDF pages" para Organize PDF (Organizar PDF em português) com URL /organize-pdf e novos slugs /id/atur-pdf e /fr/organiser-pdf (mantendo /vi/sap-xep-trang-pdf, /de/pdf-seiten-sortieren, /pt-br/organizar-pdf e /es/organizar-pdf), com redirecionamentos 301 em um único salto das URLs antigas.',
+          'Adicionou novas ilustrações SVG animadas para todas as ferramentas PDF na web.',
+          'Atualizou as imagens de compartilhamento Open Graph (og:image) nos 10 idiomas com a ilustração correspondente de cada página.',
+          'Adicionou seções dedicadas sobre otimização de PDF (optimize PDF) na página de compressão e segurança de PDF (secure PDF / PDF security) na página de proteção nos 10 idiomas.',
+        ],
+        link: {
+          prefix: 'Acesse diretamente a ',
+          key: 'organize',
+          text: 'ferramenta Organizar PDF no robindocs.com',
+          suffix: ' pelo navegador.',
+        },
+      },
+      {
         id: 'web-2026-12-06-dot6',
         platform: 'Web (robindocs.com)',
         version: 'Pacote de 65 ferramentas e renovação de UX móvel',
@@ -297,7 +317,7 @@ export default {
         items: [
           'Lançou 3 novas ferramentas locais no navegador em 10 idiomas (total de 65 ferramentas: 58 no navegador/IA + 7 conversores Office somente em RAM, mais 1 central de conversão ampliada para 33 conversores [20 para PDF, 13 a partir de PDF] = 66 páginas web ativas): scan-to-pdf (câmera solicitada estritamente ao clicar, nunca ao carregar, parando ao fechar/ocultar a aba, com envio alternativo de fotos locais até 50 páginas / 100 MB, ajuste de perspectiva de 4 cantos e filtros), pdf-inspector (inspeção somente leitura em 6 abas entre Visão geral, Páginas, Fontes, Cores, Estrutura e Tamanho com limites de 500 páginas e 8.000 objetos mais exportação JSON e CSV UTF-8 BOM seguro contra fórmulas) e pdf-to-pdfa (PDF/A-2b padrão ISO 19005-2 e PDF/A-3b ISO 19005-3; PDF/A-1b não habilitado).',
           'Aplicou garantia estrita sem rótulos falsos no pdf-to-pdfa bloqueando o download sempre que conforms !== true; validado no veraPDF 1.30.4 em 2026-12-06 em 533 arquivos de amostra com 97,0% de conformidade e 0 rótulos falsos (registrando ressalvas de RAM em celulares >50 MB e invalidação de assinaturas digitais).',
-          'Adicionou 11 modos mesclados em 7 ferramentas principais com links diretos ?mode=: Inverter ordem das páginas (?mode=reverse) e Duplicar página (reorder-pdf-pages); Alterar senha e Restringir permissões (?mode=permissions, protect-pdf); Dividir ímpares (?mode=odd) e Dividir pares (?mode=even, split-pdf); GIF e BMP para PDF (jpg-to-pdf); Anotar PDF e Inserir data de hoje (?mode=date, edit-pdf); Modo apresentação (?mode=present, pdf-reader); e Captura de PDF em PNG 300 DPI (?mode=screenshot, pdf-to-png).',
+          'Adicionou 11 modos mesclados em 7 ferramentas principais com links diretos ?mode=: Inverter ordem das páginas (?mode=reverse) e Duplicar página (organize-pdf); Alterar senha e Restringir permissões (?mode=permissions, protect-pdf); Dividir ímpares (?mode=odd) e Dividir pares (?mode=even, split-pdf); GIF e BMP para PDF (jpg-to-pdf); Anotar PDF e Inserir data de hoje (?mode=date, edit-pdf); Modo apresentação (?mode=present, pdf-reader); e Captura de PDF em PNG 300 DPI (?mode=screenshot, pdf-to-png).',
           'Renovou a navegação do espaço de trabalho com barra lateral desktop em 7 grupos (submenu Converter em 3 colunas e megamenu filtrável Todas as ferramentas em 5 colunas), barra móvel de 5 abas, 58 correções de UX móvel e acessibilidade, além de atualização da política de privacidade em 10 idiomas esclarecendo o uso de câmera no navegador mediante clique enquanto Android e iOS permanecem com zero permissões de câmera.',
         ],
       },

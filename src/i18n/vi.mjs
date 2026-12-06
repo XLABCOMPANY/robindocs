@@ -57,6 +57,7 @@ export default {
     privacy: 'https://robindocs.com/vi/chinh-sach-quyen-rieng-tu',
     faq: 'https://robindocs.com/vi/cau-hoi-thuong-gap',
     about: 'https://robindocs.com/vi/gioi-thieu',
+    organize: 'https://robindocs.com/vi/sap-xep-trang-pdf',
     guide: 'https://robindocs.pages.dev/vi/',
   },
 
@@ -289,6 +290,25 @@ export default {
     introLinkSuffix: '.',
     releases: [
       {
+        id: 'web-2026-12-06-organize-og',
+        platform: 'Web (robindocs.com)',
+        version: 'Đổi tên Organize PDF, ảnh minh hoạ động và ảnh OG có minh hoạ',
+        date: '2026-12-06',
+        status: 'Chính thức · Đang chạy',
+        items: [
+          'Đổi tên công cụ "Reorder PDF pages" thành Organize PDF (hiển thị Sắp xếp trang PDF ở tiếng Việt), chuyển URL gốc sang /organize-pdf và cập nhật slug /id/atur-pdf, /fr/organiser-pdf (giữ nguyên /vi/sap-xep-trang-pdf, /de/pdf-seiten-sortieren, /pt-br/organizar-pdf, /es/organizar-pdf), các đường dẫn cũ chuyển hướng 301 một bước và giữ tương thích dữ liệu cục bộ.',
+          'Bổ sung ảnh minh hoạ SVG động mới cho mọi công cụ PDF trên web.',
+          'Cập nhật ảnh chia sẻ mạng xã hội (Open Graph) có nhúng ảnh minh hoạ tương ứng trên cả 10 ngôn ngữ.',
+          'Bổ sung mục hướng dẫn tối ưu PDF (optimize PDF) trên trang nén PDF và phần bảo mật PDF (secure PDF / PDF security) trên trang đặt mật khẩu bảo vệ PDF cho đủ 10 ngôn ngữ.',
+        ],
+        link: {
+          prefix: 'Mở trực tiếp ',
+          key: 'organize',
+          text: 'công cụ Sắp xếp trang PDF trên robindocs.com',
+          suffix: ' ngay trên trình duyệt.',
+        },
+      },
+      {
         id: 'web-2026-12-06-dot6',
         platform: 'Web (robindocs.com)',
         version: 'Bộ 65 công cụ & đại tu UX di động',
@@ -297,7 +317,7 @@ export default {
         items: [
           'Ra mắt 3 công cụ mới chạy cục bộ trên trình duyệt qua 10 ngôn ngữ (tổng 65 công cụ: 58 trình duyệt/AI + 7 trình chuyển Office chỉ chạy trong RAM, cộng 1 hub chuyển đổi mở rộng lên 33 bộ chuyển đổi [20 sang PDF, 13 từ PDF] = 66 trang web hoạt động): scan-to-pdf (chỉ xin camera khi bấm nút, không xin lúc tải trang, tắt khi đóng hoặc ẩn tab, kèm tải ảnh từ máy tối đa 50 trang / 100 MB, chỉnh 4 góc phối cảnh và bộ lọc), pdf-inspector (kiểm tra chỉ đọc qua 6 tab Tổng quan, Trang, Font chữ, Màu sắc, Cấu trúc, Dung lượng với trần 500 trang và 8.000 đối tượng cùng xuất JSON và CSV UTF-8 BOM an toàn công thức), và pdf-to-pdfa (mặc định PDF/A-2b ISO 19005-2 và PDF/A-3b ISO 19005-3; không bật PDF/A-1b).',
           'Áp dụng cam kết không gắn nhãn sai tuyệt đối trong pdf-to-pdfa khi chặn tải xuống nếu conforms !== true; kiểm chứng bằng veraPDF 1.30.4 ngày 2026-12-06 trên 533 tệp mẫu đạt 97,0% tuân thủ và 0 nhãn sai (kèm cảnh báo RAM điện thoại với tệp >50 MB và mất hiệu lực chữ ký số).',
-          'Bổ sung 11 chế độ gộp qua 7 công cụ gốc với liên kết sâu ?mode=: Đảo ngược thứ tự trang (?mode=reverse) & Nhân bản trang (reorder-pdf-pages); Đổi mật khẩu & Giới hạn quyền (?mode=permissions, protect-pdf); Tách trang lẻ (?mode=odd) & Tách trang chẵn (?mode=even, split-pdf); GIF & BMP sang PDF (jpg-to-pdf); Chú thích PDF & Chèn ngày hôm nay (?mode=date, edit-pdf); Chế độ trình chiếu (?mode=present, pdf-reader); và Chụp ảnh PDF PNG 300 DPI (?mode=screenshot, pdf-to-png).',
+          'Bổ sung 11 chế độ gộp qua 7 công cụ gốc với liên kết sâu ?mode=: Đảo ngược thứ tự trang (?mode=reverse) & Nhân bản trang (organize-pdf); Đổi mật khẩu & Giới hạn quyền (?mode=permissions, protect-pdf); Tách trang lẻ (?mode=odd) & Tách trang chẵn (?mode=even, split-pdf); GIF & BMP sang PDF (jpg-to-pdf); Chú thích PDF & Chèn ngày hôm nay (?mode=date, edit-pdf); Chế độ trình chiếu (?mode=present, pdf-reader); và Chụp ảnh PDF PNG 300 DPI (?mode=screenshot, pdf-to-png).',
           'Nâng cấp điều hướng không gian làm việc với thanh 7 nhóm trên máy tính (menu Chuyển đổi 3 cột và mega-menu Tất cả công cụ 5 cột có lọc), thanh 5 tab trên di động, 58 sửa lỗi UX di động và trợ năng, cùng bản cập nhật chính sách quyền riêng tư 10 ngôn ngữ làm rõ việc dùng camera theo thao tác bấm trên web trong khi Android và iOS vẫn giữ nguyên không xin quyền camera.',
         ],
       },
