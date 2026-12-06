@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: 'Brotkrümelnavigation',
     onThisPage: 'Auf dieser Seite',
     lastUpdatedLabel: 'Aktualisiert',
-    lastUpdatedDate: '2026-12-06',
+    lastUpdatedDate: '2026-12-07',
   },
 
   nav: {
@@ -280,6 +280,21 @@ export default {
     introLinkText: 'der offiziellen Robindocs Android-Downloadseite',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-07-desktop-workspace',
+        platform: 'Web (robindocs.com)',
+        version: 'Desktop-Arbeitsbereich überarbeitet: Mehrseiten-Zoom, Rasteransicht & Verlassen-Schutz',
+        date: '2026-12-07',
+        status: 'Produktion · Live',
+        items: [
+          'Einzeldatei-Werkzeuge (PDF komprimieren, PDF in Word, PDF schützen, PDF-Texterkennung, PDF reparieren usw.) sowie die PDF-Ergebnisansicht zeigen nun alle Seiten mit Zoomleiste (- / % / +, An Breite anpassen, Ganze Seite), Seitensprung und einklappbarer Miniaturleiste links.',
+          'Tastatur- und Maus-Zoomkürzel (Strg/Cmd + = / - / 0 sowie Strg + Mausrad oder Trackpad-Geste) für Dokumentansichten und Vorschauen ergänzt.',
+          'PDF zusammenfügen, JPG in PDF, PNG in PDF, WebP in PDF, TIFF in PDF, SVG in PDF, HEIC in PDF und Bates-Nummerierung bieten nun Raster- und Liste-Ansicht, Mehrfachauswahl, Sammel-Drehen/-Löschen, +-Schaltflächen zwischen Einträgen und eine Ablagekachel; PDF zusammenfügen dreht einzelne Dateien und Bates-Nummerierung zeigt eine Stempelvorschau der ersten Seite.',
+          'PDF teilen, PDF drehen, PDF-Seiten löschen und PDF-Seiten sortieren erhalten Shift+Klick-Bereichsauswahl, eine Auswahl-Zählleiste und eine Lupenansicht für Einzelseiten; PDF teilen ergänzt Scheren-Trennmarken (✂) zwischen Seiten; PDF-Seiten sortieren ergänzt Mehrfachauswahl sowie +-Tasten zum Einfügen leerer Seiten oder von Seiten aus PDFs und Bildern.',
+          'Vorschau-Zoom für PDF zuschneiden, Seitenzahlen einfügen, Wasserzeichen einfügen, PDF-Seitengröße ändern, PDF-Ränder hinzufügen, PDF vergleichen (inklusive Pfeiltasten-Seitenwechsel und synchronem Zoom/Scrollen) sowie PDF-Broschüre ergänzt; Textgrößen-Vorschau (90% bis 150%) für TXT in PDF, Markdown in PDF, HTML in PDF, CSV in PDF, EPUB in PDF und ZIP in PDF.',
+          '/edit-pdf#w und /fill-pdf-form#w (PDF bearbeiten, PDF-Formulare ausfüllen) öffnen den Editor direkt mit Umbenennen in der oberen Leiste; beim Verlassen wird nur dann nachgefragt, wenn ungespeicherte Änderungen oder nicht geladene Ergebnisse verloren gingen.',
+        ],
+      },
       {
         id: 'android-1-1-0',
         platform: 'Android',

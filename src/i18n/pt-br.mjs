@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: 'Navegação estrutural',
     onThisPage: 'Nesta página',
     lastUpdatedLabel: 'Atualizado',
-    lastUpdatedDate: '2026-12-06',
+    lastUpdatedDate: '2026-12-07',
   },
 
   nav: {
@@ -289,6 +289,21 @@ export default {
     introLinkText: 'página de download e detalhes do app Android no robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-07-desktop-workspace',
+        platform: 'Web (robindocs.com)',
+        version: 'Atualização da área de trabalho no desktop: zoom multipágina, grade e aviso ao sair',
+        date: '2026-12-07',
+        status: 'Produção · No ar',
+        items: [
+          'Ferramentas de arquivo único (Comprimir PDF, PDF para Word, Proteger PDF, OCR PDF, Reparar PDF e outras) e o painel de resultado PDF agora exibem todas as páginas com barra de zoom (- / % / +, Ajustar à largura, Ajustar à página), salto de página e faixa lateral recolhível de miniaturas.',
+          'Adicionados atalhos de zoom no teclado e mouse/trackpad (Ctrl/Cmd + = / - / 0 e Ctrl + roda de rolagem ou gesto de pinça) nos visualizadores e prévias.',
+          'Juntar PDF, JPG para PDF, PNG para PDF, WebP para PDF, TIFF para PDF, SVG para PDF, HEIC para PDF e Numeração Bates PDF ganharam modos Grade e Lista, seleção múltipla, rotação/exclusão em lote, botões + para inserir entre itens e cartão para soltar arquivos; Juntar PDF gira cada arquivo individualmente e Numeração Bates PDF mostra prévia da primeira página.',
+          'Dividir PDF, Girar PDF, Excluir páginas de PDF e Organizar PDF adicionaram seleção de intervalo com Shift+clique, barra de contagem selecionada e lupa para ampliar páginas; Dividir PDF trouxe botões de tesoura (✂) entre páginas; Organizar PDF ganhou seleção múltipla e botões + para inserir página em branco ou de outro PDF/imagem.',
+          'Adicionado zoom de visualização em Recortar PDF, Numerar PDF, Marca d’água em PDF, Redimensionar PDF, Adicionar margens PDF, Comparar PDF (com setas de teclado para trocar página e rolagem/zoom sincronizados) e Livreto PDF, além de controle de tamanho da prévia (90% a 150%) em TXT para PDF, Markdown para PDF, HTML para PDF, CSV para PDF, EPUB para PDF e ZIP para PDF.',
+          '/edit-pdf#w e /fill-pdf-form#w (Editar PDF, Preencher formulário PDF) agora abrem o editor diretamente com renomeação na barra superior; sair da área de trabalho pede confirmação quando há alterações não salvas ou resultado não baixado, saindo na hora se nada mudou.',
+        ],
+      },
       {
         id: 'android-1-1-0',
         platform: 'Android',

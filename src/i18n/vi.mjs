@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: 'Đường dẫn',
     onThisPage: 'Trên trang này',
     lastUpdatedLabel: 'Cập nhật',
-    lastUpdatedDate: '2026-12-06',
+    lastUpdatedDate: '2026-12-07',
   },
 
   nav: {
@@ -289,6 +289,21 @@ export default {
     introLinkText: 'trang tải ứng dụng Android chính thức trên robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-07-desktop-workspace',
+        platform: 'Web (robindocs.com)',
+        version: 'Nâng cấp cửa sổ làm việc desktop: xem mọi trang, zoom, dạng lưới & hỏi khi thoát',
+        date: '2026-12-07',
+        status: 'Chính thức · Đang chạy',
+        items: [
+          'Các công cụ một tệp (Nén PDF, Chuyển PDF sang Word, Đặt mật khẩu PDF, Nhận dạng chữ OCR, Sửa file PDF...) và màn hình kết quả PDF hiển thị đủ mọi trang kèm thanh thu phóng (- / % / +, Vừa chiều rộng, Vừa trang), nhảy trang và dải ảnh nhỏ bên trái.',
+          'Hỗ trợ phím tắt thu phóng Ctrl/Cmd + = / - / 0 và giữ Ctrl + cuộn chuột hoặc chụm trackpad trên các khung xem tài liệu và xem trước.',
+          'Ghép PDF, Chuyển ảnh sang PDF, Chuyển PNG sang PDF, WebP sang PDF, TIFF sang PDF, SVG sang PDF, HEIC sang PDF và Đánh số Bates PDF bổ sung chế độ Lưới / Danh sách, chọn nhiều, xoay/xoá hàng loạt, nút + chèn tệp vào giữa và thẻ thả tệp; Ghép PDF xoay được từng tệp và Đánh số Bates PDF xem trước tem trang đầu.',
+          'Tách PDF, Xoay PDF, Xoá trang PDF và Sắp xếp trang PDF bổ sung Shift+bấm để chọn dải trang, thanh đếm số trang đã chọn và kính lúp phóng to từng trang; Tách PDF thêm nút cắt ✂ giữa các trang; Sắp xếp trang PDF chọn nhiều trang và có nút + chèn trang trắng hoặc trang từ PDF/ảnh khác.',
+          'Thêm thu phóng xem trước cho Crop PDF, Đánh số trang PDF, Chèn watermark, Đổi kích thước PDF, Thêm lề PDF, So sánh PDF (kèm phím mũi tên đổi trang và cuộn/thu phóng đồng bộ) và Tạo sách gấp PDF; các công cụ TXT sang PDF, Markdown sang PDF, HTML sang PDF, CSV sang PDF, EPUB sang PDF và ZIP sang PDF thêm nút chỉnh cỡ xem trước (90% đến 150%).',
+          '/edit-pdf#w và /fill-pdf-form#w (Chỉnh sửa PDF, Điền biểu mẫu PDF) mở thẳng trình chỉnh sửa kèm đổi tên tệp trên thanh trên; thoát cửa sổ làm việc sẽ hỏi xác nhận khi có kết quả chưa tải hoặc sửa đổi chưa lưu, và thoát ngay nếu chưa thay đổi gì.',
+        ],
+      },
       {
         id: 'android-1-1-0',
         platform: 'Android',

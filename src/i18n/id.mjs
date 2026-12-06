@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: 'Navigasi',
     onThisPage: 'Di halaman ini',
     lastUpdatedLabel: 'Diperbarui',
-    lastUpdatedDate: '2026-12-06',
+    lastUpdatedDate: '2026-12-07',
   },
 
   nav: {
@@ -289,6 +289,21 @@ export default {
     introLinkText: 'halaman unduhan dan rincian rilis Android robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-07-desktop-workspace',
+        platform: 'Web (robindocs.com)',
+        version: 'Pembaruan ruang kerja desktop: pratinjau semua halaman, zoom, kisi & konfirmasi keluar',
+        date: '2026-12-07',
+        status: 'Produksi · Aktif',
+        items: [
+          'Alat satu file (Kompres PDF, PDF ke Word, Kunci PDF, OCR PDF, Perbaiki PDF, dan lainnya) serta panel hasil PDF kini menampilkan semua halaman dengan bilah zoom (- / % / +, Sesuaikan lebar, Pas halaman), lompat halaman, dan panel gambar kecil halaman di kiri.',
+          'Menambahkan pintasan zoom papan ketik dan penunjuk (Ctrl/Cmd + = / - / 0 dan Ctrl + gulir tetikus atau cubit trackpad) di penampil dokumen dan pratinjau.',
+          'Gabung PDF, JPG ke PDF, PNG ke PDF, WebP ke PDF, TIFF ke PDF, SVG ke PDF, HEIC ke PDF, dan Penomoran Bates PDF menambahkan tampilan Kisi dan Daftar, pilih banyak, putar/hapus massal, tombol + untuk menyisipkan di antara item, serta kartu seret file; Gabung PDF mendukung putar per file dan Penomoran Bates PDF menampilkan pratinjau stempel halaman pertama.',
+          'Pisah PDF, Putar PDF, Hapus halaman PDF, dan Atur PDF menambahkan pemilihan rentang Shift+Klik, bilah jumlah terpilih, dan pratinjau pembesaran halaman; Pisah PDF menambahkan tombol gunting (✂) di antara halaman; Atur PDF menambahkan pilih banyak serta tombol + untuk menyisipkan halaman kosong atau halaman dari PDF/gambar lain.',
+          'Menambahkan zoom pratinjau pada Crop PDF, Nomor halaman PDF, Watermark PDF, Ubah ukuran PDF, Tambah margin PDF, Bandingkan PDF (dengan tombol panah pindah halaman dan gulir/zoom tersinkron), dan Buklet PDF, serta pengatur ukuran teks pratinjau (90% sampai 150%) untuk TXT ke PDF, Markdown ke PDF, HTML ke PDF, CSV ke PDF, EPUB ke PDF, dan ZIP ke PDF.',
+          '/edit-pdf#w dan /fill-pdf-form#w (Edit PDF, Isi formulir PDF) kini membuka editor langsung dengan ubah nama file di bilah atas; keluar dari ruang kerja akan meminta konfirmasi bila ada suntingan belum disimpan atau hasil belum diunduh, dan langsung keluar bila belum ada perubahan.',
+        ],
+      },
       {
         id: 'android-1-1-0',
         platform: 'Android',

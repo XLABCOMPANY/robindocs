@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: 'Ruta de navegación',
     onThisPage: 'En esta página',
     lastUpdatedLabel: 'Actualizado',
-    lastUpdatedDate: '2026-12-06',
+    lastUpdatedDate: '2026-12-07',
   },
 
   nav: {
@@ -280,6 +280,21 @@ export default {
     introLinkText: 'la página de descarga de Robindocs para Android en Google Play',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-07-desktop-workspace',
+        platform: 'Web (robindocs.com)',
+        version: 'Mejora del espacio de trabajo en escritorio: zoom multipágina, cuadrícula y aviso al salir',
+        date: '2026-12-07',
+        status: 'Producción · Activo',
+        items: [
+          'Las herramientas de un archivo (Comprimir PDF, PDF a Word, Proteger PDF, OCR PDF, Reparar PDF y más) y la vista de resultado PDF ahora muestran todas las páginas con barra de zoom (- / % / +, Ajustar al ancho, Ajustar a la página), salto de página y panel lateral de miniaturas.',
+          'Se añadieron atajos de zoom por teclado y ratón (Ctrl/Cmd + = / - / 0 y Ctrl + rueda o pellizco en trackpad) en visores y vistas previas.',
+          'Unir PDF, JPG a PDF, PNG a PDF, WebP a PDF, TIFF a PDF, SVG a PDF, HEIC a PDF y Numeración Bates PDF incorporan vistas de Cuadrícula y Lista, selección múltiple, rotación/eliminación en lote, botones + entre elementos y tarjeta para soltar archivos; Unir PDF rota archivos individuales y Numeración Bates PDF muestra la vista previa del sello en la primera página.',
+          'Dividir PDF, Rotar PDF, Eliminar páginas de PDF y Organizar PDF añaden selección de rango con Shift+clic, barra de seleccionados y lupa para ampliar páginas; Dividir PDF incorpora botones de tijeras (✂) entre páginas; Organizar PDF añade selección múltiple y botones + para insertar páginas en blanco o desde otro PDF o imagen.',
+          'Se añadió zoom de vista previa en Recortar PDF, Numerar páginas PDF, Marca de agua en PDF, Cambiar tamaño PDF, Añadir márgenes PDF, Comparar PDF (con flechas para cambiar de página y zoom/desplazamiento sincronizados) y Folleto PDF, además de ajuste de tamaño de vista previa (90% a 150%) para TXT a PDF, Markdown a PDF, HTML a PDF, CSV a PDF, EPUB a PDF y ZIP a PDF.',
+          '/edit-pdf#w y /fill-pdf-form#w (Editar PDF, Rellenar formularios PDF) ahora abren el editor directamente con cambio de nombre en la barra superior; al salir se pide confirmación solo si hay cambios sin guardar o resultados sin descargar, saliendo al instante si no hubo cambios.',
+        ],
+      },
       {
         id: 'android-1-1-0',
         platform: 'Android',

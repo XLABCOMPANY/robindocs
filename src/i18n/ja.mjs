@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: 'パンくずリスト',
     onThisPage: 'このページの内容',
     lastUpdatedLabel: '更新日',
-    lastUpdatedDate: '2026-12-06',
+    lastUpdatedDate: '2026-12-07',
   },
 
   nav: {
@@ -280,6 +280,21 @@ export default {
     introLinkText: 'robindocs.com の Google Play リリース案内',
     introLinkSuffix: ' を参照してください。',
     releases: [
+      {
+        id: 'web-2026-12-07-desktop-workspace',
+        platform: 'Web (robindocs.com)',
+        version: 'デスクトップ作業画面の刷新: 全ページズーム、グリッド表示、終了確認',
+        date: '2026-12-07',
+        status: '本番公開中・稼働中',
+        items: [
+          '単一ファイル向けツール（PDF 圧縮、PDF を Word に変換、PDF にパスワードを設定、PDF の OCR、PDF 修復など）とPDF結果画面で全ページ表示に対応し、ズームバー（- / % / +、幅に合わせる、ページ全体）、ページ移動、折りたたみ可能な左側サムネイル帯を追加しました。',
+          'ドキュメント表示とプレビュー全体で、キーボードおよびポインターのズーム操作（Ctrl/Cmd + = / - / 0、Ctrl + マウスホイールまたはトラックパッドのピンチ操作）に対応しました。',
+          'PDF 結合、JPG を PDF に変換、PNG を PDF に変換、WebP を PDF に変換、TIFF を PDF に変換、SVG を PDF に変換、HEIC を PDF に変換、PDF ベイツ番号にグリッド・リスト切り替え、複数選択、一括回転・削除、項目間の + 挿入ボタン、ファイルドロップ枠を追加し、PDF 結合の個別回転とPDF ベイツ番号の1ページ目スタンププレビューに対応しました。',
+          'PDF 分割、PDF 回転、PDF ページの削除、PDF ページ整理でShift+クリックの範囲選択、選択数バー、ページ拡大プレビューを追加し、PDF 分割はページ間のはさみボタン（✂）、PDF ページ整理は複数選択と + ボタンによる空白ページや別PDF・画像の挿入に対応しました。',
+          'PDF トリミング、PDF ページ番号、PDF 透かし、PDF サイズ変更、PDF 余白追加、PDF 比較（左右キーでのページ切替と同期ズーム・スクロール対応）、PDF ブックレットにプレビューズームを追加し、TXT を PDF に変換、Markdown を PDF に変換、HTML を PDF に変換、CSV を PDF に変換、EPUB を PDF に変換、ZIP を PDF に変換にプレビュー文字サイズ調整（90%〜150%）を追加しました。',
+          '/edit-pdf#w と /fill-pdf-form#w（PDF 編集、PDF フォーム入力）から直接エディターを開けるようにし、上部バーでのファイル名変更に対応しました。未保存の編集や未ダウンロードの結果があるときのみ終了前に確認し、変更がなければすぐ閉じます。',
+        ],
+      },
       {
         id: 'android-1-1-0',
         platform: 'Android',

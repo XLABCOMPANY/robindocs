@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: 'Fil d’Ariane',
     onThisPage: 'Sur cette page',
     lastUpdatedLabel: 'Mis à jour',
-    lastUpdatedDate: '2026-12-06',
+    lastUpdatedDate: '2026-12-07',
   },
 
   nav: {
@@ -280,6 +280,21 @@ export default {
     introLinkText: 'la fiche de téléchargement Android de Robindocs sur Google Play',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-07-desktop-workspace',
+        platform: 'Web (robindocs.com)',
+        version: 'Refonte de l’espace de travail bureau : zoom multipage, grille et alerte de sortie',
+        date: '2026-12-07',
+        status: 'Production · En ligne',
+        items: [
+          'Les outils sur fichier unique (Compresser un PDF, PDF en Word, Protéger un PDF, OCR PDF, Réparer un PDF, etc.) et l’écran de résultat PDF affichent désormais toutes les pages avec barre de zoom (- / % / +, Ajuster à la largeur, Page entière), accès direct par page et panneau latéral de miniatures.',
+          'Ajout des raccourcis de zoom clavier et pointeur (Ctrl/Cmd + = / - / 0 et Ctrl + molette ou pincement sur pavé tactile) dans les visionneuses et aperçus.',
+          'Fusionner des PDF, JPG en PDF, PNG en PDF, WebP en PDF, TIFF en PDF, SVG en PDF, HEIC en PDF et Numérotation Bates PDF ajoutent les vues Grille et Liste, la sélection multiple, la rotation/suppression groupée, des boutons + d’insertion entre éléments et une carte de dépôt ; Fusionner des PDF pivote chaque fichier et Numérotation Bates PDF prévisualise le tampon sur la première page.',
+          'Diviser un PDF, Faire pivoter un PDF, Supprimer des pages et Organiser PDF ajoutent la sélection par plage Maj+clic, une barre de sélection et une loupe d’aperçu par page ; Diviser un PDF ajoute des ciseaux (✂) entre les pages ; Organiser PDF ajoute la sélection multiple et des boutons + pour insérer des pages blanches ou issues d’un autre PDF ou image.',
+          'Ajout du zoom d’aperçu sur Rogner un PDF, Numéroter un PDF, Ajouter un filigrane, Redimensionner un PDF, Ajouter des marges PDF, Comparer des PDF (avec changement de page par flèches et défilement/zoom synchronisés) et Livret PDF, plus réglage de taille d’aperçu (90% à 150%) pour TXT en PDF, Markdown en PDF, HTML en PDF, CSV en PDF, EPUB en PDF et ZIP en PDF.',
+          '/edit-pdf#w et /fill-pdf-form#w (Modifier un PDF, Remplir un formulaire PDF) ouvrent directement l’éditeur avec renommage du fichier dans la barre supérieure ; la sortie demande confirmation uniquement s’il existe des modifications non enregistrées ou un résultat non téléchargé.',
+        ],
+      },
       {
         id: 'android-1-1-0',
         platform: 'Android',

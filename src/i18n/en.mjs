@@ -22,7 +22,7 @@ export default {
     breadcrumbLabel: 'Breadcrumb',
     onThisPage: 'On this page',
     lastUpdatedLabel: 'Updated',
-    lastUpdatedDate: '2026-12-06',
+    lastUpdatedDate: '2026-12-07',
   },
 
   nav: {
@@ -294,6 +294,21 @@ export default {
     introLinkText: 'Google Play release details on robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-07-desktop-workspace',
+        platform: 'Web (robindocs.com)',
+        version: 'Desktop workspace overhaul: multi-page zoom, grid view & exit guard',
+        date: '2026-12-07',
+        status: 'Production · Live',
+        items: [
+          'Single-file tools (Compress PDF, PDF to Word, Protect PDF, OCR PDF, Repair PDF, and more) and the PDF result panel now render every page with a zoom bar (- / % / +, Fit width, Fit page), page jump, and collapsible left page thumbnails.',
+          'Added keyboard and pointer zoom shortcuts (Ctrl/Cmd + = / - / 0 and Ctrl + scroll wheel or trackpad pinch) across document viewers and previews.',
+          'Merge PDF, JPG to PDF, PNG to PDF, WebP to PDF, TIFF to PDF, SVG to PDF, HEIC to PDF, and Bates numbering add Grid and List views, multi-select, bulk rotate/delete, + insert buttons between items, and a drop tile; Merge PDF supports per-file rotation and Bates numbering previews the first-page stamp.',
+          'Split PDF, Rotate PDF, Delete PDF pages, and Organize PDF add Shift+Click range selection, a selected-count bar, and a page zoom preview modal; Split PDF adds scissors (✂) cut buttons between pages; Organize PDF adds multi-select and + buttons to insert blank pages or pages from another PDF or image.',
+          'Added preview zoom for Crop PDF, Add page numbers, Watermark PDF, Resize PDF, Add PDF margins, Compare PDF (with arrow-key page switching and synced scroll/zoom), and PDF booklet, plus preview text size controls (90% to 150%) for TXT to PDF, Markdown to PDF, HTML to PDF, CSV to PDF, EPUB to PDF, and ZIP to PDF.',
+          '/edit-pdf#w and /fill-pdf-form#w (Edit PDF, Fill PDF forms) now open the editor directly with inline file renaming on the top bar; exiting a workspace prompts before discarding unsaved edits or undownloaded results and closes immediately when nothing changed.',
+        ],
+      },
       {
         id: 'android-1-1-0',
         platform: 'Android',

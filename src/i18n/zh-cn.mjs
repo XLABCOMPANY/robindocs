@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: '导航路径',
     onThisPage: '本页目录',
     lastUpdatedLabel: '更新于',
-    lastUpdatedDate: '2026-12-06',
+    lastUpdatedDate: '2026-12-07',
   },
 
   nav: {
@@ -280,6 +280,21 @@ export default {
     introLinkText: 'robindocs.com 的 Google Play 发布详情页',
     introLinkSuffix: '。',
     releases: [
+      {
+        id: 'web-2026-12-07-desktop-workspace',
+        platform: 'Web (robindocs.com)',
+        version: '桌面端工作区升级：多页缩放、网格视图与退出确认',
+        date: '2026-12-07',
+        status: '生产环境 · 已上线',
+        items: [
+          '单文件工具（压缩 PDF、PDF 转 Word、PDF 加密、PDF 文字识别、修复 PDF 等）和 PDF 结果页现支持浏览全部页面，并提供缩放栏（- / % / +、适合宽度、适合页面）、页码跳转以及可折叠的左侧缩略图栏。',
+          '在文档查看器和预览区域新增键盘与指针缩放快捷键（Ctrl/Cmd + = / - / 0 及 Ctrl + 鼠标滚轮或触控板双指缩放）。',
+          '合并 PDF、JPG 转 PDF、PNG 转 PDF、WebP 转 PDF、TIFF 转 PDF、SVG 转 PDF、HEIC 转 PDF 与 PDF 贝茨编号 新增网格与列表视图、多选、批量旋转或删除、项间 + 插入按钮及拖放卡片；合并 PDF 支持单文件旋转，PDF 贝茨编号 支持首页印章预览。',
+          '拆分 PDF、旋转 PDF、删除 PDF 页面 与 整理 PDF 新增 Shift+点击连续范围选择、已选数量栏和单页放大预览；拆分 PDF 在页面之间新增剪刀（✂）拆分按钮；整理 PDF 支持多选及通过 + 按钮插入空白页或其他 PDF/图片页面。',
+          '为 裁剪 PDF、PDF 添加页码、PDF 添加水印、调整 PDF 大小、PDF 添加页边距、对比 PDF（支持左右方向键翻页与同步滚动缩放）及 PDF 小册子 新增预览缩放，并为 TXT 转 PDF、Markdown 转 PDF、HTML 转 PDF、CSV 转 PDF、EPUB 转 PDF、ZIP 转 PDF 新增预览字号调节（90% 至 150%）。',
+          '/edit-pdf#w 和 /fill-pdf-form#w（编辑 PDF、填写 PDF 表单）现可直接打开编辑器并支持在顶部栏重命名文件；仅当存在未保存修改或未下载结果时才在退出前提示确认，未改动时直接退出。',
+        ],
+      },
       {
         id: 'android-1-1-0',
         platform: 'Android',

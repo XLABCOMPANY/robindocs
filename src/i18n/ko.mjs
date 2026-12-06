@@ -20,7 +20,7 @@ export default {
     breadcrumbLabel: '현재 위치',
     onThisPage: '이 페이지 목차',
     lastUpdatedLabel: '업데이트',
-    lastUpdatedDate: '2026-12-06',
+    lastUpdatedDate: '2026-12-07',
   },
 
   nav: {
@@ -280,6 +280,21 @@ export default {
     introLinkText: 'robindocs.com의 Google Play 출시 안내',
     introLinkSuffix: ' 페이지에서 유지 관리됩니다.',
     releases: [
+      {
+        id: 'web-2026-12-07-desktop-workspace',
+        platform: 'Web (robindocs.com)',
+        version: '데스크톱 작업 창 개편: 전체 페이지 확대, 격자 보기 및 나가기 확인',
+        date: '2026-12-07',
+        status: '정식 운영 중 · 라이브',
+        items: [
+          '단일 파일 도구(PDF 압축, PDF를 Word로, PDF 암호 설정, PDF OCR, PDF 복구 등)와 PDF 결과 화면에서 모든 페이지를 볼 수 있으며 확대/축소 막대(- / % / +, 너비에 맞춤, 페이지 맞춤), 페이지 이동, 접이식 왼쪽 썸네일 패널을 추가했습니다.',
+          '문서 뷰어와 미리보기 전반에서 키보드 및 마우스 확대/축소 단축키(Ctrl/Cmd + = / - / 0, Ctrl + 마우스 휠 또는 트랙패드 핀치)를 지원합니다.',
+          'PDF 합치기, JPG를 PDF로, PNG를 PDF로, WebP를 PDF로, TIFF를 PDF로, SVG를 PDF로, HEIC를 PDF로, PDF 베이츠 번호에 격자/목록 전환, 다중 선택, 일괄 회전/삭제, 항목 사이 + 삽입 버튼, 파일 드롭 카드를 추가했고 PDF 합치기 개별 파일 회전과 PDF 베이츠 번호 첫 페이지 미리보기를 지원합니다.',
+          'PDF 분할, PDF 회전, PDF 페이지 삭제, PDF 정리에 Shift+클릭 범위 선택, 선택 개수 막대, 페이지 확대 미리보기를 추가했고 PDF 분할에는 페이지 사이 가위(✂) 분할 버튼을, PDF 정리에는 다중 선택과 + 버튼(빈 페이지 또는 다른 PDF/이미지 삽입)을 추가했습니다.',
+          'PDF 자르기, PDF 페이지 번호, PDF 워터마크, PDF 크기 조절, PDF 여백 추가, PDF 비교(화살표 키 페이지 전환 및 동기화 스크롤/확대 포함), PDF 소책자에 미리보기 확대를 추가하고 TXT를 PDF로, Markdown을 PDF로, HTML을 PDF로, CSV를 PDF로, EPUB를 PDF로, ZIP을 PDF로에 미리보기 글자 크기 조절(90%~150%)을 추가했습니다.',
+          '/edit-pdf#w 및 /fill-pdf-form#w(PDF 편집, PDF 양식 작성)가 편집기를 바로 열며 상단 막대에서 파일 이름 변경을 지원합니다. 저장하지 않은 편집이나 내려받지 않은 결과가 있을 때만 나가기 전에 확인하고 변경 사항이 없으면 즉시 닫힙니다.',
+        ],
+      },
       {
         id: 'android-1-1-0',
         platform: 'Android',

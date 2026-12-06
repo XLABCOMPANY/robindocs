@@ -37,6 +37,13 @@ Full architecture diagram and lifecycle details: [Robindocs engine and server ar
 
 ## Latest release
 
+**Web (`robindocs.com`) Desktop workspace overhaul · 2026-12-07**
+
+- Added multi-page document viewing, zoom bar (`- / % / +`, Fit width, Fit page), page jump, collapsible left page thumbnails, and keyboard/pointer zoom shortcuts (`Ctrl/Cmd + = / - / 0`, `Ctrl` + scroll wheel / trackpad pinch) across single-file tools and PDF result previews.
+- Upgraded `merge-pdf`, `jpg-to-pdf`, `png-to-pdf`, `webp-to-pdf`, `tiff-to-pdf`, `svg-to-pdf`, `heic-to-pdf`, and `bates-numbering-pdf` with Grid/List views, multi-select, bulk rotate/delete, `+` insert slots, a file drop tile, per-file rotation in Merge PDF, and first-page stamp preview in Bates numbering.
+- Added `Shift+Click` range selection, selected-count bars, page zoom modals, scissors (`✂`) cut buttons between pages in `split-pdf`, and multi-select plus `+` page/file insertion in `organize-pdf`.
+- Added preview zoom in `crop-pdf`, `add-page-numbers-to-pdf`, `watermark-pdf`, `resize-pdf`, `add-margins-pdf`, `compare-pdf` (plus arrow-key paging and synced zoom/scroll), and `pdf-booklet`, preview text size controls (`90%–150%`) for text/markup-to-PDF tools, direct `/edit-pdf#w` and `/fill-pdf-form#w` editor launch with top-bar file renaming, and unsaved/undownloaded exit confirmation.
+
 **Web (`robindocs.com`) Organize PDF rename, animated illustrations & illustrated OG cards · 2026-12-06**
 
 - Renamed `reorder-pdf-pages` ("Reorder PDF pages") to **Organize PDF** (`/organize-pdf`, plus updated localized slugs `/id/atur-pdf` and `/fr/organiser-pdf`; kept `/vi/sap-xep-trang-pdf`, `/de/pdf-seiten-sortieren`, `/pt-br/organizar-pdf`, and `/es/organizar-pdf`) with single-hop 301 redirects from retired URLs and backward-compatible browser storage aliases.
