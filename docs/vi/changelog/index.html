@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nhật ký phát hành Robindocs: Android, Web và iOS</title>
-<meta name="description" content="Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 62 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.">
+<meta name="description" content="Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 65 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/vi/changelog/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tài liệu kỹ thuật Robindocs">
 <meta property="og:title" content="Nhật ký phát hành Robindocs: Android, Web và iOS">
-<meta property="og:description" content="Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 62 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.">
+<meta property="og:description" content="Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 65 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/vi/changelog/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nhật ký phát hành Robindocs: Android, Web và iOS">
-<meta name="twitter:description" content="Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 62 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.">
+<meta name="twitter:description" content="Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 65 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/vi/changelog/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/vi/changelog/",
       "name": "Nhật ký phát hành Robindocs: Android, Web và iOS",
-      "description": "Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 62 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.",
+      "description": "Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 65 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.",
       "inLanguage": "vi",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -193,7 +193,18 @@
 <section class="doc-section">
   <div class="wrap">
     <div class="release-list">
-      <section class="release-entry" id="web-2026-12-06" aria-labelledby="web-2026-12-06-h">
+      <section class="release-entry" id="web-2026-12-06-dot6" aria-labelledby="web-2026-12-06-dot6-h">
+  <div class="release-side">
+    <span class="release-platform">Web (robindocs.com)</span>
+    <span class="release-date"><time datetime="2026-12-06">2026-12-06</time></span>
+    <span class="release-status">Chính thức · Đang chạy</span>
+  </div>
+  <div>
+    <h2 id="web-2026-12-06-dot6-h">Bộ 65 công cụ &amp; đại tu UX di động</h2>
+    <ul><li>Ra mắt 3 công cụ mới chạy cục bộ trên trình duyệt qua 10 ngôn ngữ (tổng 65 công cụ: 58 trình duyệt/AI + 7 trình chuyển Office chỉ chạy trong RAM, cộng 1 hub chuyển đổi mở rộng lên 33 bộ chuyển đổi [20 sang PDF, 13 từ PDF] = 66 trang web hoạt động): scan-to-pdf (chỉ xin camera khi bấm nút, không xin lúc tải trang, tắt khi đóng hoặc ẩn tab, kèm tải ảnh từ máy tối đa 50 trang / 100 MB, chỉnh 4 góc phối cảnh và bộ lọc), pdf-inspector (kiểm tra chỉ đọc qua 6 tab Tổng quan, Trang, Font chữ, Màu sắc, Cấu trúc, Dung lượng với trần 500 trang và 8.000 đối tượng cùng xuất JSON và CSV UTF-8 BOM an toàn công thức), và pdf-to-pdfa (mặc định PDF/A-2b ISO 19005-2 và PDF/A-3b ISO 19005-3; không bật PDF/A-1b).</li><li>Áp dụng cam kết không gắn nhãn sai tuyệt đối trong pdf-to-pdfa khi chặn tải xuống nếu conforms !== true; kiểm chứng bằng veraPDF 1.30.4 ngày 2026-12-06 trên 533 tệp mẫu đạt 97,0% tuân thủ và 0 nhãn sai (kèm cảnh báo RAM điện thoại với tệp &gt;50 MB và mất hiệu lực chữ ký số).</li><li>Bổ sung 11 chế độ gộp qua 7 công cụ gốc với liên kết sâu ?mode=: Đảo ngược thứ tự trang (?mode=reverse) &amp; Nhân bản trang (reorder-pdf-pages); Đổi mật khẩu &amp; Giới hạn quyền (?mode=permissions, protect-pdf); Tách trang lẻ (?mode=odd) &amp; Tách trang chẵn (?mode=even, split-pdf); GIF &amp; BMP sang PDF (jpg-to-pdf); Chú thích PDF &amp; Chèn ngày hôm nay (?mode=date, edit-pdf); Chế độ trình chiếu (?mode=present, pdf-reader); và Chụp ảnh PDF PNG 300 DPI (?mode=screenshot, pdf-to-png).</li><li>Nâng cấp điều hướng không gian làm việc với thanh 7 nhóm trên máy tính (menu Chuyển đổi 3 cột và mega-menu Tất cả công cụ 5 cột có lọc), thanh 5 tab trên di động, 58 sửa lỗi UX di động và trợ năng, cùng bản cập nhật chính sách quyền riêng tư 10 ngôn ngữ làm rõ việc dùng camera theo thao tác bấm trên web trong khi Android và iOS vẫn giữ nguyên không xin quyền camera.</li></ul>
+  </div>
+</section>
+<section class="release-entry" id="web-2026-12-06" aria-labelledby="web-2026-12-06-h">
   <div class="release-side">
     <span class="release-platform">Web (robindocs.com)</span>
     <span class="release-date"><time datetime="2026-12-06">2026-12-06</time></span>

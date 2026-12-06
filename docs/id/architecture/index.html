@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arsitektur Robindocs: pdfcore WASM &amp; RAM Server</title>
-<meta name="description" content="Pelajari cara Robindocs menjalankan 55 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.">
+<meta name="description" content="Pelajari cara Robindocs menjalankan 58 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/id/architecture/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dokumentasi Pengembang Robindocs">
 <meta property="og:title" content="Arsitektur Robindocs: pdfcore WASM &amp; RAM Server">
-<meta property="og:description" content="Pelajari cara Robindocs menjalankan 55 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.">
+<meta property="og:description" content="Pelajari cara Robindocs menjalankan 58 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/id/architecture/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Arsitektur Robindocs: pdfcore WASM &amp; RAM Server">
-<meta name="twitter:description" content="Pelajari cara Robindocs menjalankan 55 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.">
+<meta name="twitter:description" content="Pelajari cara Robindocs menjalankan 58 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/id/architecture/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/id/architecture/",
       "name": "Arsitektur Robindocs: pdfcore WASM & RAM Server",
-      "description": "Pelajari cara Robindocs menjalankan 55 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.",
+      "description": "Pelajari cara Robindocs menjalankan 58 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.",
       "inLanguage": "id",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -187,7 +187,7 @@
   </ol>
 </nav>
     <h1>Arsitektur sistem Robindocs</h1>
-    <p class="lead">Robindocs membagi pemrosesan dokumen menjadi dua jalur deterministik berdasarkan kebutuhan format. Seluruh 55 alat PDF dan Chrome AI browser serta 16 alat aplikasi Android berjalan lokal di perangkat tanpa mengunggah file, sedangkan 7 konverter Office ke PDF memproses file lewat RAM server terisolasi dan langsung menghapusnya setelah selesai.</p>
+    <p class="lead">Robindocs membagi pemrosesan dokumen menjadi dua jalur deterministik berdasarkan kebutuhan format. Seluruh 58 alat PDF dan Chrome AI browser serta 16 alat aplikasi Android berjalan lokal di perangkat tanpa mengunggah file, sedangkan 7 konverter Office ke PDF memproses file lewat RAM server terisolasi dan langsung menghapusnya setelah selesai.</p>
   </div>
 </section>
 
@@ -224,7 +224,7 @@
 
     <!-- Left Path: Local Device & Browser -->
     <rect x="16" y="16" width="408" height="378" rx="12" class="svg-panel-local"/>
-    <text x="36" y="48" class="svg-title">Jalur A · Perangkat &amp; Browser (55 Web + 16 Android)</text>
+    <text x="36" y="48" class="svg-title">Jalur A · Perangkat &amp; Browser (58 Web + 16 Android)</text>
     <text x="36" y="70" class="svg-sub">Nol unggahan file · Luring setelah dimuat</text>
 
     <rect x="36" y="96" width="368" height="68" rx="8" class="svg-card"/>
@@ -271,7 +271,7 @@
     <section id="pdfcore-local">
       <h2>Cara pdfcore menjalankan operasi PDF secara lokal</h2>
       <p>pdfcore adalah mesin C++20 dengan API C stabil yang dibangun di atas fork PDFium yang ditambal (BSD-3-Clause) dan qpdf (Apache-2.0). Di web ia dikompilasi ke WebAssembly dalam memori browser; di Android dan iOS ia dikompilasi menjadi pustaka arm64 asli.</p>
-      <ul><li>Perenderan berubin, pencarian teks, pengisian kolom formulir, pembentukan huruf Vietnam dan CJK, penyensoran permanen, serta enkripsi AES-256 seluruhnya berjalan di dalam proses klien.</li><li>Ekstraksi PDF ke Word juga berjalan secara lokal di pdfcore alih-alih memanggil server konversi.</li><li>Di web, 55 alat menerima file hingga 100 MB per dokumen (hingga 50 file dan total 100 MB untuk Gabung PDF dan gambar ke PDF), hanya dibatasi oleh memori tab.</li><li>HEIC ke PDF mendekode secara lokal lewat jalur 3 tingkat: createImageBitmap asli Safari, pengurai ISOBMFF bersama WebCodecs VideoDecoder (mengonversi Display P3 ke sRGB), serta cadangan WebAssembly hpvcd (v0.3.6) vendored muat tunda saat HEIC asli maupun WebCodecs HEVC tidak tersedia.</li><li>Terjemahkan PDF dan Ringkas PDF AI berjalan di perangkat pada Chrome 138+ desktop melalui API bawaan Translator, LanguageDetector, dan Summarizer (mengunduh bobot model hanya saat diklik pengguna, tanpa unggahan teks eksternal) dan beralih ke pdf-to-text atau ocr-pdf lokal di browser lain.</li><li>Di aplikasi Android, seluruh 16 alat rilis bekerja luring; hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh pada pemakaian pertama.</li></ul>
+      <ul><li>Perenderan berubin, pencarian teks, pengisian kolom formulir, pembentukan huruf Vietnam dan CJK, penyensoran permanen, serta enkripsi AES-256 seluruhnya berjalan di dalam proses klien.</li><li>Ekstraksi PDF ke Word juga berjalan secara lokal di pdfcore alih-alih memanggil server konversi.</li><li>Di web, 58 alat menerima file hingga 100 MB per dokumen (hingga 50 file dan total 100 MB untuk Gabung PDF dan gambar ke PDF), hanya dibatasi oleh memori tab.</li><li>PDF ke PDF/A (pdf-to-pdfa) mengompilasi fynepdf-pdfa (MIT) langsung ke dalam pdfcore WASM (9,14 MB mentah, +230 KiB brotli), memanfaatkan kembali qpdf, PDFium, lcms2, dan OpenJPEG untuk PDF/A-2b (ISO 19005-2, default) serta PDF/A-3b (ISO 19005-3; PDF/A-1b tidak diaktifkan). Alat ini memuat paket 37 aset font pengganti secara tunda (0 KB diunduh bila font PDF sudah tertanam) dan memblokir unduhan secara ketat setiap kali conforms !== true (diuji dengan veraPDF 1.30.4 pada 2026-12-06 terhadap 533 file sampel: 97,0% konformitas, 0 label palsu; disertai catatan batas RAM ponsel &gt;50 MB).</li><li>Pindai ke PDF hanya meminta akses kamera saat pengguna mengeklik (tidak pernah saat halaman dimuat, dan berhenti saat ditutup atau tab disembunyikan), dilengkapi cadangan unggah foto lokal (hingga 50 halaman / 100 MB) dengan pelurusan perspektif 4 sudut dan filter, sedangkan PDF Inspector berjalan baca-saja di 6 tab dengan batas 500 halaman dan 8.000 objek serta ekspor JSON dan CSV UTF-8 BOM yang aman terhadap rumus.</li><li>HEIC ke PDF mendekode secara lokal lewat jalur 3 tingkat: createImageBitmap asli Safari, pengurai ISOBMFF bersama WebCodecs VideoDecoder (mengonversi Display P3 ke sRGB), serta cadangan WebAssembly hpvcd (v0.3.6) vendored muat tunda saat HEIC asli maupun WebCodecs HEVC tidak tersedia.</li><li>Terjemahkan PDF dan Ringkas PDF AI berjalan di perangkat pada Chrome 138+ desktop melalui API bawaan Translator, LanguageDetector, dan Summarizer (mengunduh bobot model hanya saat diklik pengguna, tanpa unggahan teks eksternal) dan beralih ke pdf-to-text atau ocr-pdf lokal di browser lain.</li><li>Di aplikasi Android, seluruh 16 alat rilis bekerja luring; hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh pada pemakaian pertama.</li></ul>
     </section>
 
     <section id="incremental-save">
@@ -284,7 +284,7 @@
             <tr><th>Mode</th><th>Tempat dipakai</th><th>Cara byte ditulis</th><th>Dampak pada tanda tangan</th></tr>
           </thead>
           <tbody>
-            <tr><td>Simpan tambah inkremental</td><td>Pembaca &amp; editor Android dan iOS</td><td>Menambahkan objek yang berubah dan pembaruan referensi silang setelah penanda EOF asli</td><td>Tanda tangan yang ada tetap terverifikasi; validator melaporkan adanya editan pascatanda tangan</td></tr><tr><td>Tulis ulang PDF penuh</td><td>Unduh editor web, gabung, pisah, kompres, sensor</td><td>Menyerialisasi aliran PDF baru yang bersih, terlinearisasi, atau terkompres ulang</td><td>Tanda tangan sebelumnya tidak lagi valid karena rentang byte dan pohon objek berubah</td></tr>
+            <tr><td>Simpan tambah inkremental</td><td>Pembaca &amp; editor Android dan iOS</td><td>Menambahkan objek yang berubah dan pembaruan referensi silang setelah penanda EOF asli</td><td>Tanda tangan yang ada tetap terverifikasi; validator melaporkan adanya editan pascatanda tangan</td></tr><tr><td>Tulis ulang PDF penuh</td><td>Unduh editor web, gabung, pisah, kompres, sensor, PDF/A</td><td>Menyerialisasi aliran PDF baru yang bersih, terlinearisasi, atau sesuai standar PDF/A</td><td>Tanda tangan sebelumnya tidak lagi valid karena rentang byte dan pohon objek berubah</td></tr>
           </tbody>
         </table>
       </div>
@@ -294,7 +294,7 @@
       <h2>Siklus penyimpanan browser dan status klien</h2>
       <p>Alat browser menghindari penyimpanan jarak jauh dengan hanya menyimpan file terpilih di penyimpanan lokal browser selama serah terima antara halaman alat dan ruang kerja web. Begitu ruang kerja membuka dokumen ke memori, rekaman serah terima sementara langsung dihapus.</p>
       <ul>
-        <li>Pilihan tema, bahasa antarmuka, dan status persetujuan analitik EEA/UK/Swiss tersimpan secara lokal di penyimpanan browser.</li><li>Salinan pemulihan crash di Android tetap berada di penyimpanan pribadi aplikasi dan dikecualikan dari pencadangan cloud perangkat.</li>
+        <li>Pilihan tema, bahasa antarmuka, dan status persetujuan analitik EEA/UK/Swiss tersimpan secara lokal di penyimpanan browser.</li><li>Salinan pemulihan crash di Android tetap berada di penyimpanan pribadi aplikasi dan dikecualikan dari pencadangan cloud perangkat.</li><li>Pindai ke PDF hanya meminta akses kamera browser saat pengguna mengeklik Buka kamera dan menyimpan frame tangkapan di memori tab lokal; aplikasi Android dan iOS tetap meminta nol izin kamera.</li>
         <li>Untuk membaca bahasa kebijakan lengkap bagi pengguna akhir, silakan tinjau <a href="https://robindocs.com/id/kebijakan-privasi">pemberitahuan resmi kebijakan privasi data Robindocs</a>.</li>
       </ul>
     </section>

@@ -74,16 +74,16 @@ export default {
 
   home: {
     title: 'Robindocs 开发者文档：架构设计与发布记录',
-    description: 'Robindocs 技术概览：基于 pdfcore WebAssembly 的 62 个网页 PDF 工具（55 个浏览器端、7 个服务端）、16 个离线 Android 工具、系统架构、发布历史与开源许可清单。',
+    description: 'Robindocs 技术概览：基于 pdfcore WebAssembly 的 65 个网页 PDF 工具（58 个浏览器端、7 个服务端）、16 个离线 Android 工具、系统架构、发布历史与开源许可清单。',
     h1: 'Robindocs 开发者文档',
-    lead: 'Robindocs 是由 XLAB 基于自研 C++20 引擎 pdfcore（构建于 PDFium 与 qpdf 之上）开发的 PDF 阅读、编辑与转换平台。生产环境网页端面向 10 种语言提供 62 个在线 PDF 工具与 1 个格式转换中心（63 个页面，31 个转换器），Android 版已在 Google Play 上线 16 个离线工具，iOS 版本正在筹备发布。',
+    lead: 'Robindocs 是由 XLAB 基于自研 C++20 引擎 pdfcore（构建于 PDFium 与 qpdf 之上）开发的 PDF 阅读、编辑与转换平台。生产环境网页端面向 10 种语言提供 65 个在线 PDF 工具与 1 个格式转换中心（66 个页面，33 个转换器），Android 版已在 Google Play 上线 16 个离线工具，iOS 版本正在筹备发布。',
     actions: {
       architecture: '系统架构',
       changelog: '发布更新日志',
     },
     metricsAriaLabel: '技术规格',
     metrics: [
-      { value: '62 + 1', label: '网页工具 + 格式转换中心', detail: '55 个在浏览器 WASM/AI 本地运行，7 个 Office 转换在服务端内存处理' },
+      { value: '65 + 1', label: '网页工具 + 格式转换中心', detail: '58 个在浏览器 WASM/AI 本地运行，7 个 Office 转换在服务端内存处理' },
       { value: '16', label: '离线 Android 工具', detail: 'Android 7.0+ (arm64-v8a)，版本 1.0.3 (build 7)' },
       { value: '10', label: '支持语言', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: '全宽松许可技术栈', detail: '仅采用 BSD、MIT、Apache-2.0、zlib 与 SIL OFL 1.1' },
@@ -113,8 +113,8 @@ export default {
         {
           surface: 'Web (robindocs.com)',
           stack: 'Astro、React 19、pdfcore WebAssembly、Chrome AI',
-          execution: '55 个工具在浏览器本地内存或 Chrome AI 运行（单文件上限 100 MB）；7 个 Office 工具在服务端内存转换',
-          status: '已上线（10 种语言，共 63 个页面）',
+          execution: '58 个工具在浏览器本地内存或 Chrome AI 运行（单文件上限 100 MB）；7 个 Office 工具在服务端内存转换',
+          status: '已上线（10 种语言，共 66 个页面）',
         },
         {
           surface: 'Android (com.xlab.robindocs)',
@@ -156,7 +156,7 @@ export default {
         {
           key: 'licenses',
           title: '开源许可协议',
-          summary: '列出 pdfcore（PDFium、qpdf、HarfBuzz、Zopfli）、内置 hpvcd WASM、DOMPurify、网页前端包、OFL 字体与 Material Symbols 的完整宽松许可组件清单。',
+          summary: '列出 pdfcore（PDFium、qpdf、fynepdf-pdfa、HarfBuzz、Zopfli）、内置 hpvcd WASM、DOMPurify、网页前端包、OFL/Apache/BSD 字体与 Material Symbols 的完整宽松许可组件清单。',
           href: 'licenses/',
           cta: '查看许可清单',
         },
@@ -177,14 +177,14 @@ export default {
 
   architecture: {
     title: 'Robindocs 架构：WASM 与纯内存转换',
-    description: '深入了解 Robindocs 如何通过 pdfcore 在本地运行 55 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。',
+    description: '深入了解 Robindocs 如何通过 pdfcore 在本地运行 58 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。',
     h1: 'Robindocs 系统架构',
-    lead: 'Robindocs 根据文档格式的处理需求将执行路径划分为两条确定性管线。全部 55 个浏览器 PDF 与 Chrome AI 工具及已发布的 16 个 Android 应用工具均在设备本地运行且零文件上传；仅 7 个 Office 转 PDF 工具通过隔离的服务端内存流式转换并在完成后立即清除。',
+    lead: 'Robindocs 根据文档格式的处理需求将执行路径划分为两条确定性管线。全部 58 个浏览器 PDF 与 Chrome AI 工具及已发布的 16 个 Android 应用工具均在设备本地运行且零文件上传；仅 7 个 Office 转 PDF 工具通过隔离的服务端内存流式转换并在完成后立即清除。',
     diagram: {
       heading: '文档处理流程',
       caption: '图 1：本地 pdfcore 执行路径与隔离的纯内存 Office 转换管道对比。',
       ariaLabel: '展示浏览器或 Android 本地 pdfcore 处理流程以及基于 Go 和 Gotenberg 的隔离 Office 转 PDF 纯内存管道的架构流程图',
-      localTitle: '路径 A · 设备与浏览器（55 网页 + 16 Android）',
+      localTitle: '路径 A · 设备与浏览器（58 网页 + 16 Android）',
       localSub: '零文件上传 · 加载后支持离线运行',
       localStep1: '1. 文件输入',
       localStep1Detail: '系统选择器 / 浏览器拖放 (<= 100 MB)',
@@ -209,7 +209,9 @@ export default {
         bullets: [
           '瓦片式渲染、文本搜索、表单域写入、越南语及中日韩字形排版、永久涂黑以及 AES-256 加密均在客户端进程内完成。',
           'PDF 转 Word 解析同样在 pdfcore 本地执行，无需调用转换服务器。',
-          '在网页端，55 个工具支持单文件最高 100 MB（合并 PDF 与图片转 PDF 支持最多 50 个文件且总计 100 MB），仅受限于标签页内存。',
+          '在网页端，58 个工具支持单文件最高 100 MB（合并 PDF 与图片转 PDF 支持最多 50 个文件且总计 100 MB），仅受限于标签页内存。',
+          'PDF 转 PDF/A（pdf-to-pdfa）将 fynepdf-pdfa（MIT）直接编译进 pdfcore WASM（未压缩 9.14 MB，Brotli 增量 +230 KiB），复用 qpdf、PDFium、lcms2 与 OpenJPEG 生成 PDF/A-2b（ISO 19005-2，默认）与 PDF/A-3b（ISO 19005-3；未启用 PDF/A-1b）。37 个资源的替代字体包按需懒加载（文档已嵌入字体时下载 0 KB），且只要 conforms !== true 即严格阻止下载（2026-12-06 经 veraPDF 1.30.4 测试 533 个样本文件：合规率 97.0%、误标 0 例；超过 50 MB 附带手机内存提醒）。',
+          '扫描转 PDF 仅在用户点击时请求相机权限（绝不在页面挂载时调用，关闭或隐藏标签页即停止），提供本地照片上传回退（最多 50 页 / 100 MB）、四角透视矫正与滤镜；PDF 检查器支持只读 6 标签页检测，上限 500 页与 8,000 个对象，并可导出 JSON 及防公式注入的 UTF-8 BOM CSV。',
           'HEIC 转 PDF 通过三层本地管线解码：Safari 原生 createImageBitmap、ISOBMFF 解析器配合 WebCodecs VideoDecoder（执行 Display P3 到 sRGB 转换），以及当原生 HEIC 与 WebCodecs HEVC 均不可用时按需加载的内嵌 hpvcd (v0.3.6) WASM 回退方案。',
           '翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中通过内置 Translator、LanguageDetector 与 Summarizer API 于设备本地运行（仅在用户点击时下载模型权重，绝不向外部上传文本），其他浏览器回退至本地 pdf-to-text 或 ocr-pdf。',
           '在 Android 应用中，已上线的 16 个工具全部可离线使用，仅可选的越南语 OCR 语言包和额外中日韩表单字体会在首次使用时按需下载。',
@@ -223,7 +225,7 @@ export default {
         tableHead: ['保存模式', '适用范围', '字节写入方式', '签名验证表现'],
         tableRows: [
           ['增量追加保存', 'Android 与 iOS 阅读编辑器', '在原始 EOF 标记之后追加改动对象及交叉引用表更新', '原有签名依然可被验证，验证器会提示签名后有过修改'],
-          ['完整 PDF 重写', '网页编辑器的下载、合并、拆分、压缩、涂黑', '序列化输出经过清理、线性化或重新压缩的完整 PDF 流', '因字节范围和对象树发生变化，先前签名将无法通过验证'],
+          ['完整 PDF 重写', '网页编辑器的下载、合并、拆分、压缩、涂黑、PDF/A 归档', '序列化输出经过清理、线性化或符合 PDF/A 规范的完整 PDF 流', '因字节范围和对象树发生变化，先前签名将无法通过验证'],
         ],
       },
       {
@@ -233,6 +235,7 @@ export default {
         bullets: [
           '界面主题偏好、语言选择以及面向 EEA、英国和瑞士的分析同意状态保存在本地浏览器存储中。',
           'Android 上的崩溃恢复副本保存在应用私有存储空间内，并已排除在设备云端备份之外。',
+          '扫描转 PDF 仅在用户点击“打开相机”时才请求浏览器相机访问权限，并将拍摄帧保留在当前标签页本地内存中；Android 与 iOS 应用仍保持零相机权限需求。',
           '面向终端用户的完整政策文本，请查阅 ',
         ],
         linkAfterBullet: {
@@ -268,7 +271,7 @@ export default {
 
   changelog: {
     title: 'Robindocs 更新日志：Android、网页与 iOS 发布',
-    description: '涵盖 Google Play 上 Android 1.0.0 至 1.0.3 版本、robindocs.com 62 个网页工具以及 iOS TestFlight 内部构建的已验证发布历史。',
+    description: '涵盖 Google Play 上 Android 1.0.0 至 1.0.3 版本、robindocs.com 65 个网页工具以及 iOS TestFlight 内部构建的已验证发布历史。',
     h1: 'Robindocs 发布更新日志',
     lead: '本更新日志记录已在 Google Play 正式发布的 Android 版本、robindocs.com 网页端重要里程碑以及 iOS 内部 TestFlight 构建。所有日期均按 GMT+7 时区记录并对应真实代码仓库标签与提交。',
     introLinkPrefix: '安装包说明与受支持的 Android 设备要求维护在 ',
@@ -276,6 +279,19 @@ export default {
     introLinkText: 'robindocs.com 的 Google Play 发布详情页',
     introLinkSuffix: '。',
     releases: [
+      {
+        id: 'web-2026-12-06-dot6',
+        platform: 'Web (robindocs.com)',
+        version: '65 工具套件与移动端体验全面升级',
+        date: '2026-12-06',
+        status: '生产环境 · 已上线',
+        items: [
+          '在 10 种语言中上线 3 个全新浏览器本地工具（共计 65 个工具：58 个浏览器/AI 工具 + 7 个纯内存 Office 转换器，外加扩展至 33 种转换 [20 种转 PDF、13 种从 PDF 导出] 的 1 个转换中心 = 66 个实时网页）：scan-to-pdf（严格仅在点击时请求相机，绝不在挂载时调用，关闭或隐藏标签页时停止，含最多 50 页 / 100 MB 本地照片上传回退、四角透视矫正与滤镜）、pdf-inspector（覆盖概览、页面、字体、色彩、结构、体积构成 6 个标签页的只读检查，上限 500 页与 8,000 个对象，支持 JSON 与防公式注入 UTF-8 BOM CSV 导出）和 pdf-to-pdfa（默认 PDF/A-2b ISO 19005-2 与 PDF/A-3b ISO 19005-3；未启用 PDF/A-1b）。',
+          '在 pdf-to-pdfa 中实施严格的零误标保证，当 conforms !== true 时直接阻止下载；2026-12-06 经 veraPDF 1.30.4 对 533 个样本文件验证达到 97.0% 合规率与 0 例误标（并注明超过 50 MB 手机内存限制及原有数字签名失效说明）。',
+          '在 7 个宿主工具中新增 11 个带 ?mode= 直达参数的集成模式：反转页面顺序 (?mode=reverse) 与复制页面 (reorder-pdf-pages)；修改密码与限制权限 (?mode=permissions, protect-pdf)；按奇数页拆分 (?mode=odd) 与偶数页拆分 (?mode=even, split-pdf)；GIF 与 BMP 转 PDF (jpg-to-pdf)；批注 PDF 与插入今日日期 (?mode=date, edit-pdf)；演示模式 (?mode=present, pdf-reader)；以及 300 DPI PNG PDF 截图 (?mode=screenshot, pdf-to-png)。',
+          '重塑工作区导航为 7 组桌面端导航栏（3 栏转换浮层与可筛选 5 栏全部工具巨型浮层）与 5 标签移动端底栏，完成 58 项移动端及无障碍 UX 修复，并更新 10 种语言的隐私政策，明确网页端按点击触发相机而 Android 与 iOS 保持零相机权限。',
+        ],
+      },
       {
         id: 'web-2026-12-06',
         platform: 'Web (robindocs.com)',
@@ -350,7 +366,7 @@ export default {
 
   licenses: {
     title: 'Robindocs 开源许可：全宽松许可软件栈',
-    description: 'Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、hpvcd、DOMPurify、SIL OFL 字体、Material Symbols 与网页前端依赖包。',
+    description: 'Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、fynepdf-pdfa、hpvcd、DOMPurify、SIL OFL 字体与网页前端依赖包。',
     h1: '开源许可协议与第三方依赖',
     lead: 'Robindocs 仅分发遵循 BSD、MIT、Apache-2.0、zlib、Unicode 与 SIL Open Font License 1.1 条款的宽松许可开源软件。无论是 pdfcore、移动端应用还是网页端生产构建，均未链接任何 GPL、LGPL 或 AGPL 库。',
     policyHeading: '纯宽松许可分发原则',
@@ -380,6 +396,7 @@ export default {
           ['jbig2enc (0.32)', 'Apache-2.0', '通用区域 MQ 算术编码器（仅使用 src/jbig2arith.cc，排除 Leptonica）'],
           ['Zopfli (1.0.3)', 'Apache-2.0', '启用强力压缩模式时的高压缩比 DEFLATE 编码'],
           ['mozilla/pdf.js 字体表 (v5.4.149)', 'Apache-2.0', 'Adobe Core14 标准字体字宽与编码度量表'],
+          ['fynepdf-pdfa (commit e6e5976)', 'MIT / Apache-2.0', '编译进 pdfcore WASM 的就地 PDF/A-2b 与 PDF/A-3b 转换器，包含 Apache-2.0 字形/编码表与程序生成 MIT sRGB ICC 配置文件，并复用 qpdf、PDFium、lcms2 与 OpenJPEG'],
         ],
       },
       {
@@ -389,9 +406,12 @@ export default {
         rows: [
           ['Be Vietnam Pro', 'SIL OFL 1.1', '支持完整越南语变音符号的主界面与正文字体'],
           ['Bricolage Grotesque', 'SIL OFL 1.1', '用于网页标题与 Open Graph 分享图的展示字体'],
-          ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', '供 PDF 表单填写与批注使用的引擎回退字体包'],
+          ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', '供 PDF 表单填写、批注及按需 PDF/A 字体替换使用的引擎回退字体包（Noto Sans、Noto Serif）'],
           ['Noto Sans JP, Noto Sans KR, Noto Sans SC', 'SIL OFL 1.1', '用于日文、韩文与简体中文 Open Graph 分享卡片的子集化 CJK 字体'],
           ['Liberation Sans, Serif, Mono (v2.1.5)', 'SIL OFL 1.1', '度量兼容的标准字体家族（仅使用 2.x 系列）'],
+          ['Arimo, Tinos, Cousine, Carlito, Caladea', 'SIL OFL 1.1', '按需懒加载的 37 资源 PDF/A 替代字体包（文档字体已嵌入时下载 0 KB；已排除 DejaVu）'],
+          ['DroidSansFallbackFull.ttf', 'Apache-2.0', '37 资源替代包中用于按需 PDF/A 中日韩及广域文字的回退字体'],
+          ['Adobe CMap Resources (Uni*-UCS2-[HV])', 'BSD-3-Clause', '37 资源替代包中用于按需 PDF/A 中日韩 Unicode 转 CID 的 CMap 映射表'],
           ['Material Symbols Rounded', 'Apache-2.0', '用于 Android 与网页端的 20 px 和 24 px 界面图标'],
         ],
       },
@@ -417,7 +437,7 @@ export default {
 
   faq: {
     title: 'Robindocs 开发者常见问题：离线、限制与安全',
-    description: '详细解答 Robindocs 62 个网页工具与 16 个 Android 工具的离线运行范围、浏览器本地存储、文件大小与页数上限、增量数字签名、零权限架构以及请求完整性校验等技术疑问。',
+    description: '详细解答 Robindocs 的离线运行范围、浏览器本地存储、PDF/A 合规验证、文件大小与页数上限、增量数字签名、相机权限边界与系统权限架构等技术疑问。',
     h1: '开发者与 IT 管理员常见问题',
     lead: '面向工程师、安全评估人员与 IT 管理员的技术解答，说明 Robindocs 如何处理本地文件、浏览器内存、Office 转换服务器隔离、数字签名与移动应用权限。',
     morePrefix: '终端用户的操作问答请参阅 ',
@@ -431,27 +451,32 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Robindocs 哪些工具支持离线运行？',
-        a: '已发布的 Android 应用中的全部 16 个工具均通过原生 pdfcore C++ 引擎完全离线运行，包含内置拉丁字符 OCR。只有可选的越南语 OCR 包和额外中日韩表单字体会在首次使用时按需下载一次。在网页端，页面加载完成后 55 个浏览器工具都在本地执行：pdfcore WebAssembly 本地运行，HEIC 转 PDF 通过三层路径（Safari 原生 createImageBitmap、ISOBMFF + WebCodecs VideoDecoder 或按需加载的内嵌 hpvcd WASM）在本地解码，翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中由用户点击下载模型权重后在设备本地运行（其他环境可回退至本地 pdf-to-text 或 ocr-pdf）。仅 7 个 Office 转 PDF 工具需要联网连接转换服务器。',
+        a: '已发布的 Android 应用中的全部 16 个工具均通过原生 pdfcore C++ 引擎完全离线运行，包含内置拉丁字符 OCR。只有可选的越南语 OCR 包和额外中日韩表单字体会在首次使用时按需下载一次。在网页端，页面加载完成后 58 个浏览器工具都在本地执行：pdfcore WebAssembly 本地运行（PDF 转 PDF/A 在字体已嵌入时下载 0 KB 额外字体，否则仅从 37 个资源的替代包按需获取所需项），HEIC 转 PDF 通过三层路径（Safari 原生 createImageBitmap、ISOBMFF + WebCodecs VideoDecoder 或按需加载的内嵌 hpvcd WASM）在本地解码，翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中由用户点击下载模型权重后在设备本地运行（其他环境可回退至本地 pdf-to-text 或 ocr-pdf）。仅 7 个 Office 转 PDF 工具需要联网连接转换服务器。',
       },
       {
         id: 'where-files-go',
         q: '文件在处理过程中会存放在哪里？',
-        a: '对于 55 个网页本地工具和全部 16 个 Android 应用工具，PDF 字节数据与提取出的文本永远不会离开用户设备。用户在网页工具落地页选择文件后，文件仅会在跳转进入编辑器工作区的一瞬间暂存在本地浏览器存储中，工作区打开文档后即刻删除；Chrome 138+ 翻译与摘要 AI API 同样严格在设备端执行且绝不外传文本，HEIC 转 PDF 全部三层均在当前标签页内完成解码。7 个 Office 转换工具（Word、Excel、PowerPoint、ODT、RTF、ODS 与 ODP 转 PDF）会经 HTTPS 上传至位于越南的服务器，全程仅驻留于内存而绝不写入磁盘，并在断网隔离容器中请求完成或失败后立即清除。',
+        a: '对于 58 个网页本地工具和全部 16 个 Android 应用工具，PDF 字节数据、相机扫描画面与提取出的文本永远不会离开用户设备。用户在网页工具落地页选择文件后，文件仅会在跳转进入编辑器工作区的一瞬间暂存在本地浏览器存储中，工作区打开文档后即刻删除；扫描转 PDF 将相机帧保留在当前标签页内存中，Chrome 138+ 翻译与摘要 AI API 同样严格在设备端执行且绝不外传文本，HEIC 转 PDF 全部三层均在当前标签页内完成解码。7 个 Office 转换工具（Word、Excel、PowerPoint、ODT、RTF、ODS 与 ODP 转 PDF）会经 HTTPS 上传至位于越南的服务器，全程仅驻留于内存而绝不写入磁盘，并在断网隔离容器中请求完成或失败后立即清除。',
       },
       {
         id: 'formats-and-limits',
         q: '支持哪些文件格式，大小和页数上限是多少？',
-        a: '浏览器 WASM 工具支持单文件最大 100 MB 的 PDF、电子书、标记文本、压缩包与图片（合并 PDF 和图片转 PDF 最多支持 50 个文件且总计 100 MB）。Office 转换服务器支持 .docx、.xlsx、.pptx、.odt、.rtf、.ods 和 .odp 文件，匿名请求上限为 25 MB、300 页、60 秒；使用 XLAB 账号登录或在 Android 上使用激励凭证后上限提升至 100 MB、1,000 页、120 秒。带有宏的文件、加密的 Office 文档以及旧版 .doc、.xls、.ppt 格式一律拒绝接收。',
+        a: '浏览器 WASM 工具支持单文件最大 100 MB 的 PDF、电子书、标记文本、压缩包与图片（含 jpg-to-pdf 中的 GIF 与 BMP；合并 PDF、图片转 PDF 与扫描转 PDF 的照片上传回退最多支持 50 个文件/页且总计 100 MB）。PDF 检查器将只读分析限制为 500 页和 8,000 个对象，支持 JSON 与防公式注入 UTF-8 BOM CSV 导出；PDF 转 PDF/A 带有超过 50 MB 的手机内存提醒。Office 转换服务器支持 .docx、.xlsx、.pptx、.odt、.rtf、.ods 和 .odp 文件，匿名请求上限为 25 MB、300 页、60 秒；使用 XLAB 账号登录或在 Android 上使用激励凭证后上限提升至 100 MB、1,000 页、120 秒。带有宏的文件、加密的 Office 文档以及旧版 .doc、.xls、.ppt 格式一律拒绝接收。',
       },
       {
         id: 'incremental-save-signatures',
         q: 'Robindocs 如何处理文档中原有的数字签名？',
-        a: '在 Android 和 iOS 原生应用中，保存编辑会调用 pdfcore 的增量追加模式，把改动写入原文件 EOF 标记之后。这样标准的 PDF 验证器依然可以验证先前的加密数字签名，并明确提示文档在签名之后曾被修改。在独立网页工具以及完整重写操作（例如合并、拆分、压缩或涂黑）中，写入全新的 PDF 结构会使原有签名失效。',
+        a: '在 Android 和 iOS 原生应用中，保存编辑会调用 pdfcore 的增量追加模式，把改动写入原文件 EOF 标记之后。这样标准的 PDF 验证器依然可以验证先前的加密数字签名，并明确提示文档在签名之后曾被修改。在独立网页工具以及完整重写操作（例如合并、拆分、压缩、涂黑或 PDF/A 归档转换）中，写入全新的 PDF 结构会使原有签名失效。',
+      },
+      {
+        id: 'pdfa-wasm-validation',
+        q: 'PDF 转 PDF/A 在 pdfcore WASM 中如何工作并避免错误合规标签？',
+        a: 'pdfcore WASM 集成了 fynepdf-pdfa（MIT，commit e6e5976），可在浏览器内将文件转换为 PDF/A-2b（ISO 19005-2，默认）或 PDF/A-3b（ISO 19005-3）；未启用 PDF/A-1b。若文档字体已全部嵌入，则额外字体下载量为 0 KB；否则仅按需从 37 资源替代包加载所需文件（SIL OFL 1.1 下的 Arimo、Tinos、Cousine、Carlito、Caladea、Noto Sans、Noto Serif；Apache-2.0 下的 DroidSansFallbackFull；BSD-3-Clause 下的 Adobe CMap Resources；已排除 DejaVu）。只要 conforms !== true 就严格阻止导出，确保不合规文件绝不会获得虚假 PDF/A 标签；2026-12-06 使用 veraPDF 1.30.4 对 533 个样本文件的测试结果显示合规率 97.0%、误标 0 例。',
       },
       {
         id: 'android-permissions',
-        q: '为什么 Android 应用不需要任何存储或相机权限？',
-        a: 'Android 版 Robindocs 完全依托 Android 系统文件选择器（Storage Access Framework）、Android 系统分享面板 Intent 以及在插入签名或图片时调用 Android 系统照片选择器。应用从不申请宽泛的外部存储读写权限，也不申请相机、麦克风、定位、通讯录或广告 ID 权限。',
+        q: '为什么 Android 和 iOS 应用不需要任何存储或相机权限？',
+        a: 'Android 与 iOS 版 Robindocs 不包含相机扫描功能，在插入签名或页面图片时完全依托系统文件选择器（Android 为 Storage Access Framework）、系统分享 Intent 以及系统照片选择器。移动应用从不申请宽泛的外部存储读写权限，也不申请相机、麦克风、定位、通讯录或广告 ID 权限。仅网页端“扫描转 PDF”工具使用浏览器相机流，且严格仅在点击“打开相机”时才请求（绝不在页面挂载时请求），关闭或隐藏标签页即停止。',
       },
       {
         id: 'why-five-server-tools',

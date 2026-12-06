@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs Architecture: pdfcore WASM &amp; Office RAM</title>
-<meta name="description" content="Explore how Robindocs runs 55 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.">
+<meta name="description" content="Explore how Robindocs runs 58 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/architecture/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs Developer Docs">
 <meta property="og:title" content="Robindocs Architecture: pdfcore WASM &amp; Office RAM">
-<meta property="og:description" content="Explore how Robindocs runs 55 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.">
+<meta property="og:description" content="Explore how Robindocs runs 58 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/architecture/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs Architecture: pdfcore WASM &amp; Office RAM">
-<meta name="twitter:description" content="Explore how Robindocs runs 55 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.">
+<meta name="twitter:description" content="Explore how Robindocs runs 58 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/architecture/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/architecture/",
       "name": "Robindocs Architecture: pdfcore WASM & Office RAM",
-      "description": "Explore how Robindocs runs 55 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.",
+      "description": "Explore how Robindocs runs 58 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.",
       "inLanguage": "en",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -187,7 +187,7 @@
   </ol>
 </nav>
     <h1>Robindocs system architecture</h1>
-    <p class="lead">Robindocs splits document execution into two deterministic paths based on format requirements. All 55 browser PDF and Chrome AI tools and all 16 released Android app tools run locally on-device with zero document upload, whereas 7 Office-to-PDF converters stream files through isolated server RAM and delete them on completion.</p>
+    <p class="lead">Robindocs splits document execution into two deterministic paths based on format requirements. All 58 browser PDF and Chrome AI tools and all 16 released Android app tools run locally on-device with zero document upload, whereas 7 Office-to-PDF converters stream files through isolated server RAM and delete them on completion.</p>
   </div>
 </section>
 
@@ -224,7 +224,7 @@
 
     <!-- Left Path: Local Device & Browser -->
     <rect x="16" y="16" width="408" height="378" rx="12" class="svg-panel-local"/>
-    <text x="36" y="48" class="svg-title">Path A · On-Device &amp; Browser (55 Web + 16 Android)</text>
+    <text x="36" y="48" class="svg-title">Path A · On-Device &amp; Browser (58 Web + 16 Android)</text>
     <text x="36" y="70" class="svg-sub">Zero file upload · Runs offline after load</text>
 
     <rect x="36" y="96" width="368" height="68" rx="8" class="svg-card"/>
@@ -271,7 +271,7 @@
     <section id="pdfcore-local">
       <h2>How pdfcore executes PDF operations locally</h2>
       <p>pdfcore is a C++20 engine with a stable C API built over a patched PDFium fork (BSD-3-Clause) and qpdf (Apache-2.0). On the web it compiles to WebAssembly and runs in browser memory; on Android and iOS it compiles to native arm64 libraries.</p>
-      <ul><li>Tiled rendering, text search, form field writing, Vietnamese and CJK glyph shaping, redaction, and AES-256 encryption all run inside the client process.</li><li>PDF-to-Word extraction also executes locally in pdfcore rather than calling the conversion server.</li><li>On the web, 55 browser tools accept files up to 100 MB per document (up to 50 files and 100 MB combined for Merge PDF and image-to-PDF), bounded only by tab memory.</li><li>HEIC-to-PDF decodes locally via a 3-tier pipeline: Safari native createImageBitmap, an ISOBMFF parser paired with WebCodecs VideoDecoder (converting Display P3 to sRGB), and a lazy-loaded vendored hpvcd (v0.3.6) WASM fallback when neither native HEIC nor WebCodecs HEVC is available.</li><li>Translate PDF and AI PDF Summarizer run on-device in desktop Chrome 138+ via the built-in Translator, LanguageDetector, and Summarizer APIs (downloading weights only on user click, with zero external text upload) and fall back to local pdf-to-text or ocr-pdf elsewhere.</li><li>In the Android app, all 16 released tools work offline; only the optional Vietnamese OCR pack and extra CJK form fonts download on first use.</li></ul>
+      <ul><li>Tiled rendering, text search, form field writing, Vietnamese and CJK glyph shaping, redaction, and AES-256 encryption all run inside the client process.</li><li>PDF-to-Word extraction also executes locally in pdfcore rather than calling the conversion server.</li><li>On the web, 58 browser tools accept files up to 100 MB per document (up to 50 files and 100 MB combined for Merge PDF and image-to-PDF), bounded only by tab memory.</li><li>PDF to PDF/A (pdf-to-pdfa) compiles fynepdf-pdfa (MIT) directly into pdfcore WASM (9.14 MB raw, +230 KiB brotli), reusing qpdf, PDFium, lcms2, and OpenJPEG for PDF/A-2b (ISO 19005-2, default) and PDF/A-3b (ISO 19005-3; PDF/A-1b not enabled). It loads a 37-asset substitute font pack lazily (0 KB downloaded when PDF fonts are already embedded) and strictly blocks download whenever conforms !== true (veraPDF 1.30.4 tested 2026-12-06 on 533 sample files: 97.0% conformance, 0 false labels; &gt;50 MB phone RAM caveat).</li><li>Scan to PDF requests camera access only on user click (never on mount, stopping on close or tab hide), includes a local photo upload fallback (up to 50 pages / 100 MB) with 4-corner perspective warp and filters, while PDF Inspector runs read-only across 6 tabs with 500-page and 8,000-object caps plus JSON and formula-safe UTF-8 BOM CSV export.</li><li>HEIC-to-PDF decodes locally via a 3-tier pipeline: Safari native createImageBitmap, an ISOBMFF parser paired with WebCodecs VideoDecoder (converting Display P3 to sRGB), and a lazy-loaded vendored hpvcd (v0.3.6) WASM fallback when neither native HEIC nor WebCodecs HEVC is available.</li><li>Translate PDF and AI PDF Summarizer run on-device in desktop Chrome 138+ via the built-in Translator, LanguageDetector, and Summarizer APIs (downloading weights only on user click, with zero external text upload) and fall back to local pdf-to-text or ocr-pdf elsewhere.</li><li>In the Android app, all 16 released tools work offline; only the optional Vietnamese OCR pack and extra CJK form fonts download on first use.</li></ul>
     </section>
 
     <section id="incremental-save">
@@ -284,7 +284,7 @@
             <tr><th>Mode</th><th>Where used</th><th>How bytes are written</th><th>Signature behavior</th></tr>
           </thead>
           <tbody>
-            <tr><td>Incremental append save</td><td>Android &amp; iOS viewer/editor</td><td>Appends changed objects and cross-reference updates after the original EOF</td><td>Existing signatures remain verifiable; validators report post-sign edits</td></tr><tr><td>Full PDF rewrite</td><td>Web editor Download, merge, split, compress, redact</td><td>Serializes a clean, linearized or recompressed PDF stream</td><td>Prior signatures are invalidated because byte ranges and object trees change</td></tr>
+            <tr><td>Incremental append save</td><td>Android &amp; iOS viewer/editor</td><td>Appends changed objects and cross-reference updates after the original EOF</td><td>Existing signatures remain verifiable; validators report post-sign edits</td></tr><tr><td>Full PDF rewrite</td><td>Web editor Download, merge, split, compress, redact, PDF/A</td><td>Serializes a clean, linearized, or PDF/A-compliant PDF stream</td><td>Prior signatures are invalidated because byte ranges and object trees change</td></tr>
           </tbody>
         </table>
       </div>
@@ -294,7 +294,7 @@
       <h2>Browser storage lifecycle and client state</h2>
       <p>Browser tools avoid remote staging by keeping selected files in local browser storage only during handoff between a landing tool page and the web workspace. Once the workspace opens the document into memory, the temporary handoff record is deleted immediately.</p>
       <ul>
-        <li>Theme selection, UI language choice, and EEA/UK/Switzerland analytics consent state persist locally in browser storage.</li><li>Crash recovery copies on Android stay in private app storage and are excluded from cloud device backups.</li>
+        <li>Theme selection, UI language choice, and EEA/UK/Switzerland analytics consent state persist locally in browser storage.</li><li>Crash recovery copies on Android stay in private app storage and are excluded from cloud device backups.</li><li>Scan to PDF requests browser camera access only when the user clicks Open camera and keeps captured frames in local tab memory; Android and iOS apps still request zero camera permissions.</li>
         <li>For full consumer-facing policy language, review the <a href="https://robindocs.com/privacy">published Robindocs data privacy notice</a>.</li>
       </ul>
     </section>

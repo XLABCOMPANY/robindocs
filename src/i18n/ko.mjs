@@ -74,16 +74,16 @@ export default {
 
   home: {
     title: 'Robindocs 개발자 문서: 아키텍처 및 출시 기록',
-    description: '웹 PDF 도구 62종(브라우저 55종, 서버 7종), 오프라인 Android 도구 16종, 시스템 아키텍처, 버전별 출시 내역 및 오픈소스 라이선스 기술 개요입니다.',
+    description: '웹 PDF 도구 65종(브라우저 58종, 서버 7종), 오프라인 Android 도구 16종, 시스템 아키텍처, 버전별 출시 내역 및 오픈소스 라이선스 기술 개요입니다.',
     h1: 'Robindocs 개발자 문서',
-    lead: 'Robindocs는 XLAB이 PDFium과 qpdf를 기반으로 자체 개발한 C++20 엔진 pdfcore 위에서 동작하는 PDF 뷰어·편집기·변환기입니다. 웹 플랫폼은 10개 언어로 62개 도구와 1개 변환 허브(63페이지, 변환기 31종)를 제공하며, Android 앱은 Google Play에서 16개 오프라인 도구를 제공하고 iOS 버전도 출시를 준비 중입니다.',
+    lead: 'Robindocs는 XLAB이 PDFium과 qpdf를 기반으로 자체 개발한 C++20 엔진 pdfcore 위에서 동작하는 PDF 뷰어·편집기·변환기입니다. 웹 플랫폼은 10개 언어로 65개 도구와 1개 변환 허브(66페이지, 변환기 33종)를 제공하며, Android 앱은 Google Play에서 16개 오프라인 도구를 제공하고 iOS 버전도 출시를 준비 중입니다.',
     actions: {
       architecture: '시스템 아키텍처',
       changelog: '출시 변경 내역',
     },
     metricsAriaLabel: '기술 사양',
     metrics: [
-      { value: '62 + 1', label: '라이브 웹 도구 + 변환 허브', detail: '55개는 브라우저 WASM/AI, 7개 Office 변환은 서버 RAM에서 처리' },
+      { value: '65 + 1', label: '라이브 웹 도구 + 변환 허브', detail: '58개는 브라우저 WASM/AI, 7개 Office 변환은 서버 RAM에서 처리' },
       { value: '16', label: '오프라인 Android 도구', detail: 'Android 7.0+ (arm64-v8a), 버전 1.0.3 (build 7)' },
       { value: '10', label: '지원 언어', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: '허용형 라이선스만 사용', detail: 'BSD, MIT, Apache-2.0, zlib, SIL OFL 1.1로만 구성' },
@@ -113,8 +113,8 @@ export default {
         {
           surface: 'Web (robindocs.com)',
           stack: 'Astro, React 19, pdfcore WebAssembly, Chrome AI',
-          execution: '55개 도구는 브라우저 메모리 또는 Chrome AI에서 로컬 실행(최대 100 MB), 7개 Office 도구는 서버 RAM에서 변환',
-          status: '운영 중 (10개 언어 · 각 63페이지)',
+          execution: '58개 도구는 브라우저 메모리 또는 Chrome AI에서 로컬 실행(최대 100 MB), 7개 Office 도구는 서버 RAM에서 변환',
+          status: '운영 중 (10개 언어 · 각 66페이지)',
         },
         {
           surface: 'Android (com.xlab.robindocs)',
@@ -156,7 +156,7 @@ export default {
         {
           key: 'licenses',
           title: '오픈소스 라이선스',
-          summary: 'pdfcore(PDFium, qpdf, HarfBuzz, Zopfli), 내장 hpvcd WASM, DOMPurify, 웹 패키지, OFL 글꼴, Material Symbols를 포함한 허용형 구성 요소 전체 목록입니다.',
+          summary: 'pdfcore(PDFium, qpdf, fynepdf-pdfa, HarfBuzz, Zopfli), 내장 hpvcd WASM, DOMPurify, 웹 패키지, OFL/Apache/BSD 글꼴, Material Symbols를 포함한 허용형 구성 요소 전체 목록입니다.',
           href: 'licenses/',
           cta: '라이선스 보기',
         },
@@ -177,14 +177,14 @@ export default {
 
   architecture: {
     title: 'Robindocs 아키텍처: WASM과 서버 RAM',
-    description: '55개 브라우저 PDF 및 Chrome AI 도구와 16개 Android 도구가 pdfcore로 기기 내 로컬 실행되고 7개 Office 변환기만 격리된 서버 RAM에서 작동하는 구조를 설명합니다.',
+    description: '58개 브라우저 PDF 및 Chrome AI 도구와 16개 Android 도구가 pdfcore로 기기 내 로컬 실행되고 7개 Office 변환기만 격리된 서버 RAM에서 작동하는 구조를 설명합니다.',
     h1: 'Robindocs 시스템 아키텍처',
-    lead: 'Robindocs는 문서 형식 요구 사항에 따라 실행 경로를 두 가지 결정적 파이프라인으로 분리합니다. 55개 브라우저 PDF 및 Chrome AI 도구와 16개 Android 앱 도구는 업로드 없이 기기 내에서 로컬 실행되며, 7개 Office-to-PDF 변환기만 격리된 서버 RAM을 거쳐 완료 즉시 삭제됩니다.',
+    lead: 'Robindocs는 문서 형식 요구 사항에 따라 실행 경로를 두 가지 결정적 파이프라인으로 분리합니다. 58개 브라우저 PDF 및 Chrome AI 도구와 16개 Android 앱 도구는 업로드 없이 기기 내에서 로컬 실행되며, 7개 Office-to-PDF 변환기만 격리된 서버 RAM을 거쳐 완료 즉시 삭제됩니다.',
     diagram: {
       heading: '문서 처리 흐름',
       caption: '그림 1: 기기·브라우저 내 로컬 pdfcore 실행 경로와 격리된 RAM 전용 Office 변환 파이프라인 비교.',
       ariaLabel: '브라우저 및 Android의 로컬 pdfcore 처리와 Go 및 Gotenberg 기반 격리형 Office-to-PDF RAM 파이프라인을 보여주는 아키텍처 흐름도',
-      localTitle: '경로 A · 기기 및 브라우저 (웹 55 + Android 16)',
+      localTitle: '경로 A · 기기 및 브라우저 (웹 58 + Android 16)',
       localSub: '파일 업로드 없음 · 로드 후 오프라인 실행',
       localStep1: '1. 파일 입력',
       localStep1Detail: '시스템 선택기 / 브라우저 드롭 (<= 100 MB)',
@@ -209,7 +209,9 @@ export default {
         bullets: [
           '타일 렌더링, 텍스트 검색, 양식 필드 작성, 한국어·중국어·일본어·베트남어 글리프 셰이핑, 가리기(영구 삭제), AES-256 암호화가 모두 클라이언트 프로세스 내부에서 실행됩니다.',
           'PDF를 Word로 추출하는 작업 역시 변환 서버를 호출하지 않고 pdfcore가 로컬에서 처리합니다.',
-          '웹에서는 55개 도구가 파일당 최대 100 MB(PDF 합치기 및 이미지 PDF 변환은 최대 50개 파일·총 100 MB)까지 처리하며 브라우저 탭 메모리에만 제한을 받습니다.',
+          '웹에서는 58개 도구가 파일당 최대 100 MB(PDF 합치기 및 이미지 PDF 변환은 최대 50개 파일·총 100 MB)까지 처리하며 브라우저 탭 메모리에만 제한을 받습니다.',
+          'PDF를 PDF/A로 변환(pdf-to-pdfa)은 fynepdf-pdfa(MIT)를 pdfcore WASM에 직접 컴파일하여(원본 9.14 MB, Brotli +230 KiB) qpdf, PDFium, lcms2, OpenJPEG를 재사용해 PDF/A-2b(ISO 19005-2, 기본값)와 PDF/A-3b(ISO 19005-3; PDF/A-1b 비활성)를 생성합니다. 37개 리소스 대체 글꼴 팩을 필요할 때만 지연 로드하며(문서 글꼴이 이미 포함된 경우 0 KB 다운로드) conforms !== true일 때 다운로드를 엄격히 차단합니다(2026-12-06 veraPDF 1.30.4로 533개 표본 파일 검증 결과 97.0% 적합률, 허위 라벨 0건; 50 MB 초과 시 모바일 RAM 주의).',
+          '스캔하여 PDF 만들기는 사용자 클릭 시에만 카메라를 요청하고(마운트 시 절대 요청하지 않으며 창 닫기나 탭 숨김 시 즉시 중지) 4모서리 원근 보정과 필터가 포함된 로컬 사진 업로드 대체(최대 50페이지 / 100 MB)를 제공합니다. PDF 검사기는 6개 탭에서 500페이지·8,000개체 한도 내 읽기 전용 검사와 JSON 및 수식 안전 UTF-8 BOM CSV 내보내기를 지원합니다.',
           'HEIC-to-PDF는 3단계 로컬 파이프라인으로 디코딩합니다. Safari 네이티브 createImageBitmap, ISOBMFF 파서와 WebCodecs VideoDecoder(Display P3→sRGB 변환 포함), 그리고 네이티브 HEIC와 WebCodecs HEVC가 모두 불가능할 때 지연 로드되는 내장 hpvcd(v0.3.6) WASM 폴백을 순차 적용합니다.',
           'PDF 번역과 AI PDF 요약은 데스크톱 Chrome 138+의 내장 Translator, LanguageDetector, Summarizer API로 기기 내에서만 실행되며(사용자 클릭 시에만 모델 가중치를 내려받고 외부 텍스트 전송은 없음), 미지원 환경에서는 로컬 pdf-to-text 또는 ocr-pdf로 대체됩니다.',
           'Android 앱에서는 출시된 16개 도구 전체가 오프라인으로 작동하며, 선택 항목인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 내려받습니다.',
@@ -223,7 +225,7 @@ export default {
         tableHead: ['모드', '사용 위치', '바이트 기록 방식', '서명 동작'],
         tableRows: [
           ['증분 추가 저장', 'Android 및 iOS 뷰어·편집기', '원본 EOF 마커 뒤에 변경된 개체와 상호 참조 업데이트를 덧붙임', '기존 서명이 계속 검증되며, 검증기에는 서명 이후 수정 사항이 표시됨'],
-          ['전체 PDF 재작성', '웹 편집기 다운로드, 합치기, 분할, 압축, 가리기', '정리되거나 선형화·재압축된 새 PDF 스트림을 직렬화해 저장', '바이트 범위와 개체 트리가 바뀌어 이전 서명은 무효화됨'],
+          ['전체 PDF 재작성', '웹 편집기 다운로드, 합치기, 분할, 압축, 가리기, PDF/A 변환', '정리되거나 선형화 또는 PDF/A 규격에 맞춘 새 PDF 스트림을 직렬화해 저장', '바이트 범위와 개체 트리가 바뀌어 이전 서명은 무효화됨'],
         ],
       },
       {
@@ -233,6 +235,7 @@ export default {
         bullets: [
           '테마 선택, UI 언어 설정, EEA·영국·스위스 분석 동의 상태는 브라우저 저장소에 로컬로 유지됩니다.',
           'Android의 충돌 복구 사본은 앱 전용 저장소에 보관되며 기기의 클라우드 백업 대상에서 제외됩니다.',
+          '스캔하여 PDF 만들기는 사용자가 카메라 열기를 클릭할 때만 브라우저 카메라 접근을 요청하고 촬영된 프레임을 로컬 탭 메모리에만 보관하며, Android 및 iOS 앱은 여전히 카메라 권한을 전혀 요청하지 않습니다.',
           '일반 사용자 대상 개인정보 정책 전문은 ',
         ],
         linkAfterBullet: {
@@ -268,7 +271,7 @@ export default {
 
   changelog: {
     title: 'Robindocs 변경 내역: Android·웹·iOS 출시 기록',
-    description: 'Google Play의 Android 1.0.0~1.0.3, robindocs.com 웹 도구 62종, 사내 iOS TestFlight 빌드의 버전별 검증된 출시 기록입니다.',
+    description: 'Google Play의 Android 1.0.0~1.0.3, robindocs.com 웹 도구 65종, 사내 iOS TestFlight 빌드의 버전별 검증된 출시 기록입니다.',
     h1: 'Robindocs 출시 변경 내역',
     lead: '이 변경 내역은 Google Play에 출시된 정식 Android 버전, robindocs.com 웹 플랫폼 마일스톤, 사내 iOS TestFlight 빌드를 기록합니다. 모든 날짜는 GMT+7 기준이며 실제 저장소 태그와 커밋을 반영합니다.',
     introLinkPrefix: '설치 안내 및 지원 Android 기기 요구 사항은 ',
@@ -276,6 +279,19 @@ export default {
     introLinkText: 'robindocs.com의 Google Play 출시 안내',
     introLinkSuffix: ' 페이지에서 유지 관리됩니다.',
     releases: [
+      {
+        id: 'web-2026-12-06-dot6',
+        platform: 'Web (robindocs.com)',
+        version: '65개 도구 제품군 및 모바일 UX 전면 개편',
+        date: '2026-12-06',
+        status: '정식 운영 중 · 라이브',
+        items: [
+          '10개 언어로 브라우저 로컬 도구 3종을 새로 출시했습니다(총 65개 도구: 브라우저/AI 58종 + RAM 전용 Office 변환 7종, 33개 변환기[PDF로 변환 20종, PDF에서 변환 13종]로 확장된 변환 허브 1페이지 포함 총 66개 라이브 웹 페이지). scan-to-pdf(클릭 시에만 카메라 요청, 마운트 시 미요청, 닫기·탭 숨김 시 중지, 최대 50페이지/100 MB 로컬 사진 업로드 대체·4모서리 원근 보정·필터 지원), pdf-inspector(개요·페이지·글꼴·색상·구조·용량 구성 6개 탭 읽기 전용 검사, 500페이지 및 8,000개체 한도, JSON 및 수식 안전 UTF-8 BOM CSV 내보내기), pdf-to-pdfa(기본 PDF/A-2b ISO 19005-2 및 PDF/A-3b ISO 19005-3, PDF/A-1b 비활성)를 포함합니다.',
+          'pdf-to-pdfa에 conforms !== true일 때 다운로드를 차단하는 엄격한 허위 라벨 방지 보증을 적용했으며, 2026-12-06 veraPDF 1.30.4로 533개 표본 파일을 검사해 97.0% 적합률과 허위 라벨 0건을 검증했습니다(50 MB 초과 모바일 RAM 제한 및 기존 디지털 서명 무효화 유의 사항 포함).',
+          '7개 호스트 도구에 ?mode= 딥 링크를 지원하는 11개 통합 모드를 추가했습니다: 페이지 순서 뒤집기(?mode=reverse) 및 페이지 복제(reorder-pdf-pages), 비밀번호 변경 및 권한 제한(?mode=permissions, protect-pdf), 홀수 페이지 분할(?mode=odd) 및 짝수 페이지 분할(?mode=even, split-pdf), GIF·BMP를 PDF로(jpg-to-pdf), PDF 주석 및 오늘 날짜 삽입(?mode=date, edit-pdf), 프레젠테이션 모드(?mode=present, pdf-reader), 300 DPI PNG PDF 스크린샷(?mode=screenshot, pdf-to-png).',
+          '7개 그룹 데스크톱 레일(3열 변환 플라이아웃 및 검색 필터 가능한 5열 전체 도구 메가 플라이아웃)과 5개 탭 모바일 바로 작업 공간 탐색을 전면 개편하고, 모바일·접근성 UX 58건 수정 및 웹 클릭 기반 카메라 사용과 Android·iOS 무카메라 권한 정책을 명확히 한 10개 언어 개인정보 처리방침을 업데이트했습니다.',
+        ],
+      },
       {
         id: 'web-2026-12-06',
         platform: 'Web (robindocs.com)',
@@ -350,7 +366,7 @@ export default {
 
   licenses: {
     title: 'Robindocs 오픈소스 라이선스: 허용형 스택',
-    description: 'PDFium, qpdf, hpvcd, DOMPurify, SIL OFL 글꼴, 웹 패키지 등 Robindocs가 사용하는 허용형 오픈소스 소프트웨어 정책과 구성 요소 목록입니다.',
+    description: 'PDFium, qpdf, fynepdf-pdfa, hpvcd, DOMPurify, SIL OFL 글꼴, 웹 패키지 등 Robindocs가 사용하는 허용형 오픈소스 소프트웨어 정책과 구성 요소 목록입니다.',
     h1: '오픈소스 라이선스 및 종속 항목',
     lead: 'Robindocs는 BSD, MIT, Apache-2.0, zlib, Unicode, SIL Open Font License 1.1 조건의 허용형 오픈소스 소프트웨어만 배포합니다. pdfcore, 모바일 앱, 상용 웹 번들 어디에도 GPL, LGPL, AGPL 라이브러리를 링크하지 않습니다.',
     policyHeading: '허용형 라이선스 전용 배포 정책',
@@ -380,6 +396,7 @@ export default {
           ['jbig2enc (0.32)', 'Apache-2.0', '일반 영역 MQ 산술 코더 (src/jbig2arith.cc만 사용, Leptonica 제외)'],
           ['Zopfli (1.0.3)', 'Apache-2.0', '호출자가 고압축 zlib 모드를 켤 때 사용하는 고압축 DEFLATE'],
           ['mozilla/pdf.js 테이블 (v5.4.149)', 'Apache-2.0', 'Adobe Core14 표준 글꼴 글리프 너비 및 인코딩 메트릭 테이블'],
+          ['fynepdf-pdfa (commit e6e5976)', 'MIT / Apache-2.0', 'pdfcore WASM에 컴파일된 제자리 PDF/A-2b·PDF/A-3b 변환기(Apache-2.0 글리프/인코딩 테이블 및 프로그래밍 방식 MIT sRGB ICC 프로필 포함, qpdf·PDFium·lcms2·OpenJPEG 재사용)'],
         ],
       },
       {
@@ -389,9 +406,12 @@ export default {
         rows: [
           ['Be Vietnam Pro', 'SIL OFL 1.1', '베트남어 발음 구별 부호를 모두 지원하는 기본 UI·본문 서체'],
           ['Bricolage Grotesque', 'SIL OFL 1.1', '웹 제목 및 Open Graph 그래픽에 사용하는 디스플레이 제목 서체'],
-          ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', 'PDF 양식 작성 및 주석용 엔진 대체 글꼴 팩'],
+          ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', 'PDF 양식 작성, 주석 및 지연 PDF/A 대체용 엔진 대체 글꼴 팩(Noto Sans, Noto Serif)'],
           ['Noto Sans JP, Noto Sans KR, Noto Sans SC', 'SIL OFL 1.1', '일본어, 한국어, 간체 중국어 Open Graph 카드용 서브셋 CJK 글꼴'],
           ['Liberation Sans, Serif, Mono (v2.1.5)', 'SIL OFL 1.1', '메트릭 호환 표준 글꼴 모음 (2.x 계열만 사용)'],
+          ['Arimo, Tinos, Cousine, Carlito, Caladea', 'SIL OFL 1.1', '지연 로드 37개 리소스 PDF/A 대체 글꼴 팩(문서 글꼴이 이미 포함된 경우 0 KB 다운로드; DejaVu는 제외)'],
+          ['DroidSansFallbackFull.ttf', 'Apache-2.0', '37개 리소스 대체 팩에 포함된 지연 PDF/A CJK 및 광역 문자 대체 글꼴'],
+          ['Adobe CMap Resources (Uni*-UCS2-[HV])', 'BSD-3-Clause', '37개 리소스 대체 팩에 포함된 지연 PDF/A CJK Unicode-to-CID CMap 테이블'],
           ['Material Symbols Rounded', 'Apache-2.0', 'Android 및 웹에서 사용하는 20 px / 24 px UI 아이콘'],
         ],
       },
@@ -417,7 +437,7 @@ export default {
 
   faq: {
     title: 'Robindocs 개발자 FAQ: 오프라인·제한·보안',
-    description: 'Robindocs의 오프라인 지원 범위, 브라우저 저장소 수명 주기, 파일 크기 제한, 증분 PDF 서명, Android 권한 설계 및 봇 무결성 검증에 관한 기술 FAQ입니다.',
+    description: 'Robindocs의 오프라인 지원 범위, 브라우저 저장소, PDF/A 검증, 파일 크기 제한, 증분 PDF 서명, 카메라 경계 및 앱 권한에 관한 기술 FAQ입니다.',
     h1: '개발자 및 IT 관리자 자주 묻는 질문',
     lead: 'Robindocs가 로컬 파일, 브라우저 메모리, Office 변환 서버 격리, 디지털 서명 및 모바일 앱 권한을 어떻게 처리하는지 검토하는 엔지니어, 보안 검토자, IT 관리자를 위한 답변입니다.',
     morePrefix: '일반 사용자용 단계별 사용법은 ',
@@ -431,27 +451,32 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Robindocs의 어떤 도구들이 오프라인으로 작동하나요?',
-        a: '출시된 Android 앱의 16개 도구 전체는 내장 라틴 OCR을 포함해 네이티브 pdfcore C++ 엔진으로 완전 오프라인 작동합니다. 선택 기능인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 다운로드됩니다. 웹에서는 페이지를 불러온 뒤 55개 브라우저 도구가 로컬로 실행됩니다. pdfcore WebAssembly가 로컬에서 동작하며, HEIC-to-PDF는 3단계(Safari 네이티브 createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, 지연 내장 hpvcd WASM)로 로컬 디코딩되고, PDF 번역 및 AI PDF 요약은 데스크톱 Chrome 138+에서 사용자 클릭 후 모델 가중치를 내려받아 기기 내에서 실행됩니다(그 외에는 로컬 pdf-to-text 또는 ocr-pdf로 대체). 7개 Office-to-PDF 도구만 변환 서버에 연결하기 위해 인터넷 연결이 필요합니다.',
+        a: '출시된 Android 앱의 16개 도구 전체는 내장 라틴 OCR을 포함해 네이티브 pdfcore C++ 엔진으로 완전 오프라인 작동합니다. 선택 기능인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 다운로드됩니다. 웹에서는 페이지를 불러온 뒤 58개 브라우저 도구가 로컬로 실행됩니다. pdfcore WebAssembly가 로컬에서 동작하며(PDF를 PDF/A로 변환은 글꼴이 이미 포함된 경우 추가 글꼴 0 KB를 다운로드하고, 누락된 경우에만 37개 리소스 대체 팩에서 필요한 항목을 지연 가져옴), HEIC-to-PDF는 3단계(Safari 네이티브 createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, 지연 내장 hpvcd WASM)로 로컬 디코딩되고, PDF 번역 및 AI PDF 요약은 데스크톱 Chrome 138+에서 사용자 클릭 후 모델 가중치를 내려받아 기기 내에서 실행됩니다(그 외에는 로컬 pdf-to-text 또는 ocr-pdf로 대체). 7개 Office-to-PDF 도구만 변환 서버에 연결하기 위해 인터넷 연결이 필요합니다.',
       },
       {
         id: 'where-files-go',
         q: '처리하는 동안 사용자 파일은 어디로 이동하나요?',
-        a: '55개 브라우저 도구와 16개 Android 앱 도구의 경우 PDF 바이트와 추출 텍스트는 절대 사용자 기기 밖으로 나가지 않습니다. 웹 도구 소개 페이지에서 파일을 선택하면 편집기 작업 공간으로 넘겨지는 짧은 순간에만 로컬 브라우저 저장소에 보관되었다가 작업 공간이 여는 즉시 삭제됩니다. Chrome 138+ 번역·요약 AI API도 기기 내에서만 실행되어 외부 텍스트 업로드가 전혀 없으며, HEIC-to-PDF 역시 3개 계층 모두 탭 내부에서 디코딩됩니다. 7개 Office 변환기(Word, Excel, PowerPoint, ODT, RTF, ODS, ODP)는 HTTPS로 베트남 서버에 전송되어 디스크 쓰기 없이 RAM에만 머무르며, 인터넷이 차단된 격리 컨테이너에서 요청이 완료되거나 실패하는 즉시 삭제됩니다.',
+        a: '58개 브라우저 도구와 16개 Android 앱 도구의 경우 PDF 바이트, 카메라 스캔 프레임, 추출 텍스트는 절대 사용자 기기 밖으로 나가지 않습니다. 웹 도구 소개 페이지에서 파일을 선택하면 편집기 작업 공간으로 넘겨지는 짧은 순간에만 로컬 브라우저 저장소에 보관되었다가 작업 공간이 여는 즉시 삭제됩니다. 스캔하여 PDF 만들기는 카메라 프레임을 로컬 탭 메모리에 유지하며, Chrome 138+ 번역·요약 AI API도 기기 내에서만 실행되어 외부 텍스트 업로드가 전혀 없고, HEIC-to-PDF 역시 3개 계층 모두 탭 내부에서 디코딩됩니다. 7개 Office 변환기(Word, Excel, PowerPoint, ODT, RTF, ODS, ODP)는 HTTPS로 베트남 서버에 전송되어 디스크 쓰기 없이 RAM에만 머무르며, 인터넷이 차단된 격리 컨테이너에서 요청이 완료되거나 실패하는 즉시 삭제됩니다.',
       },
       {
         id: 'formats-and-limits',
         q: '지원되는 파일 형식과 크기 제한은 어떻게 되나요?',
-        a: '브라우저 WASM 도구는 파일당 최대 100 MB의 PDF, 전자책, 마크업, 압축 파일 및 이미지를 지원합니다(PDF 합치기 및 이미지 PDF 변환은 최대 50개 파일, 합계 100 MB). Office 변환 서버는 .docx, .xlsx, .pptx, .odt, .rtf, .ods, .odp 파일을 비로그인 기준 최대 25 MB, 300페이지, 60초까지 처리하며, XLAB 계정 로그인 또는 Android 보상형 티켓 사용 시 최대 100 MB, 1,000페이지, 120초까지 지원합니다. 매크로 포함 파일, 암호 보호 Office 파일, 구형 .doc/.xls/.ppt 형식은 거부됩니다.',
+        a: '브라우저 WASM 도구는 파일당 최대 100 MB의 PDF, 전자책, 마크업, 압축 파일 및 이미지(jpg-to-pdf의 GIF·BMP 포함)를 지원합니다(PDF 합치기, 이미지 PDF 변환, 스캔하여 PDF 만들기의 사진 업로드는 최대 50개 파일/페이지, 합계 100 MB). PDF 검사기는 읽기 전용 분석을 500페이지 및 8,000개체로 제한하고 JSON 및 수식 안전 UTF-8 BOM CSV 내보내기를 지원하며, PDF를 PDF/A로 변환은 50 MB 초과 모바일 RAM 유의 사항이 있습니다. Office 변환 서버는 .docx, .xlsx, .pptx, .odt, .rtf, .ods, .odp 파일을 비로그인 기준 최대 25 MB, 300페이지, 60초까지 처리하며, XLAB 계정 로그인 또는 Android 보상형 티켓 사용 시 최대 100 MB, 1,000페이지, 120초까지 지원합니다. 매크로 포함 파일, 암호 보호 Office 파일, 구형 .doc/.xls/.ppt 형식은 거부됩니다.',
       },
       {
         id: 'incremental-save-signatures',
         q: 'Robindocs는 기존 디지털 서명을 어떻게 처리하나요?',
-        a: 'Android 및 iOS 네이티브 앱에서는 원본 EOF 마커 뒤에 수정 내용을 추가하는 pdfcore 증분 추가 모드로 저장하므로, 표준 PDF 검증기에서 이전 암호화 서명을 계속 검증할 수 있으며 서명 이후 문서가 수정되었음을 명확히 표시합니다. 반면 단독 웹 도구와 전체 재작성 작업(합치기, 분할, 압축, 가리기 등)에서는 새 PDF를 기록하므로 이전 서명이 무효화됩니다.',
+        a: 'Android 및 iOS 네이티브 앱에서는 원본 EOF 마커 뒤에 수정 내용을 추가하는 pdfcore 증분 추가 모드로 저장하므로, 표준 PDF 검증기에서 이전 암호화 서명을 계속 검증할 수 있으며 서명 이후 문서가 수정되었음을 명확히 표시합니다. 반면 단독 웹 도구와 전체 재작성 작업(합치기, 분할, 압축, 가리기, PDF/A 보관 변환 등)에서는 새 PDF를 기록하므로 이전 서명이 무효화됩니다.',
+      },
+      {
+        id: 'pdfa-wasm-validation',
+        q: 'pdfcore WASM에서 PDF/A 변환은 어떻게 작동하며 허위 적합 라벨을 어떻게 막나요?',
+        a: 'pdfcore WASM은 fynepdf-pdfa(MIT, commit e6e5976)를 내장해 브라우저 안에서 PDF/A-2b(ISO 19005-2, 기본값) 또는 PDF/A-3b(ISO 19005-3)로 변환하며 PDF/A-1b는 활성화하지 않습니다. 문서 글꼴이 이미 포함되어 있으면 추가 글꼴을 0 KB만 다운로드하고, 필요한 경우에만 37개 리소스 대체 팩에서 해당 항목을 지연 로드합니다(SIL OFL 1.1의 Arimo, Tinos, Cousine, Carlito, Caladea, Noto Sans, Noto Serif; Apache-2.0의 DroidSansFallbackFull; BSD-3-Clause의 Adobe CMap Resources; DejaVu는 제외). conforms !== true일 때 내보내기를 엄격히 차단해 비적합 파일에 잘못된 PDF/A 라벨이 붙지 않으며, 2026-12-06 veraPDF 1.30.4로 533개 표본 파일을 검사한 결과 적합률 97.0%, 허위 라벨 0건을 기록했습니다.',
       },
       {
         id: 'android-permissions',
-        q: 'Android 앱이 저장공간이나 카메라 권한을 전혀 요청하지 않는 이유는 무엇인가요?',
-        a: 'Android용 Robindocs는 서명이나 페이지 이미지를 삽입할 때도 Android 시스템 파일 선택기(Storage Access Framework), Android 공유 시트 인텐트, Android 사진 선택기만 전적으로 사용합니다. 광범위한 외부 저장공간 접근, 카메라, 마이크, 위치, 연락처 또는 광고 ID 권한을 절대 요청하지 않습니다.',
+        q: 'Android 및 iOS 앱이 카메라나 저장공간 권한을 전혀 요청하지 않는 이유는 무엇인가요?',
+        a: 'Android 및 iOS용 Robindocs에는 카메라 스캔 기능이 없으며, 서명이나 페이지 이미지를 삽입할 때도 시스템 파일 선택기(Android에서는 Storage Access Framework), 공유 인텐트, 시스템 사진 선택기만 전적으로 사용합니다. 모바일 앱은 광범위한 외부 저장공간 접근, 카메라, 마이크, 위치, 연락처 또는 광고 ID 권한을 절대 요청하지 않습니다. 웹의 스캔하여 PDF 만들기 도구만 브라우저 카메라 스트림을 사용하며, 카메라 열기를 클릭할 때만 요청하고(마운트 시 미요청) 닫기 또는 탭 숨김 시 즉시 중지합니다.',
       },
       {
         id: 'why-five-server-tools',

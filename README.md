@@ -22,20 +22,25 @@ Robindocs lets users read, annotate, fill forms, sign, organize, compress, and c
 
 ## Platform scope
 
-- **Web (`robindocs.com`)**: `62` live PDF tools (`55` client-side browser WebAssembly / Chrome AI tools + `7` isolated RAM-only Office-to-PDF converters) plus `1` [browser PDF format conversion catalog](https://robindocs.com/pdf-converter) (`63` live pages, `31` converters) across 10 languages.
-- **Android (`com.xlab.robindocs`)**: `16` offline tools on Android 7.0+ (`arm64-v8a`) running natively via JNI `pdfcore`, with zero storage, camera, microphone, location, contacts, or advertising ID permissions.
-- **iOS & Apple silicon Mac**: Native SwiftUI/UIKit + PencilKit client currently in internal TestFlight builds `1–5` (coming soon to the App Store).
+- **Web (`robindocs.com`)**: `65` live PDF tools (`58` client-side browser WebAssembly / Chrome AI tools + `7` isolated RAM-only Office-to-PDF converters) plus `1` [browser PDF format conversion catalog](https://robindocs.com/pdf-converter) (`66` live pages, `33` converters: `20` to-PDF + `13` from-PDF) across 10 languages.
+- **Android (`com.xlab.robindocs`)**: `16` offline tools on Android 7.0+ (`arm64-v8a`) running natively via JNI `pdfcore`, with zero storage, camera, microphone, location, contacts, or advertising ID permissions (does not include camera scan).
+- **iOS & Apple silicon Mac**: Native SwiftUI/UIKit + PencilKit client currently in internal TestFlight builds `1–5` (coming soon to the App Store; zero camera permissions).
 
 ## Architecture summary
 
 Robindocs separates document processing into two paths:
 
-1. **On-device & browser (`pdfcore` C++20 / WASM / Chrome AI)**: `55` browser tools (up to 100 MB per file, including 3-tier local HEIC decoding with lazy `hpvcd` WASM fallback and desktop Chrome 138+ built-in AI for translation/summarization) and all `16` released Android tools process files locally without uploading document bytes. Native apps use incremental append-only saves so earlier digital signatures remain verifiable while flagging subsequent edits.
+1. **On-device & browser (`pdfcore` C++20 / WASM / Chrome AI)**: `58` browser tools (up to 100 MB per file, including `fynepdf-pdfa` PDF/A-2b/3b archival conversion with lazy 37-asset substitute font loading and strict `conforms !== true` download blocking, `scan-to-pdf` with click-gated local camera and 50-page/100 MB photo fallback, `pdf-inspector` read-only 6-tab inspection, 3-tier local HEIC decoding with lazy `hpvcd` WASM fallback, and desktop Chrome 138+ built-in AI for translation/summarization) and all `16` released Android tools process files locally without uploading document bytes. Native apps use incremental append-only saves so earlier digital signatures remain verifiable while flagging subsequent edits.
 2. **Isolated Office conversion in RAM (`7` server tools)**: Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF conversions verify callers with Cloudflare Turnstile (web) or Firebase App Check (Play Integrity / App Attest), hold uploads strictly in RAM with zero disk writes inside isolated Gotenberg containers without internet access, and delete input and output immediately when the request ends.
 
 Full architecture diagram and lifecycle details: [Robindocs engine and server architecture](https://xlabcompany.github.io/robindocs/architecture/).
 
 ## Latest release
+
+**Web (`robindocs.com`) 65-tool suite & mobile UX overhaul · 2026-12-06**
+
+- Added `scan-to-pdf` (camera requested only on user click, stopping on close/tab hide, plus local photo upload fallback up to 50 pages / 100 MB, 4-corner warp & filters), `pdf-inspector` (6 read-only tabs, 500-page / 8,000-object caps, JSON & formula-safe UTF-8 BOM CSV export), and `pdf-to-pdfa` (PDF/A-2b default ISO 19005-2 & PDF/A-3b ISO 19005-3 via `fynepdf-pdfa` in `pdfcore` WASM; PDF/A-1b not enabled; strict `conforms !== true` block verified on 533 sample files with veraPDF 1.30.4 at 97.0% conformance and 0 false labels).
+- Added 11 `?mode=` merged modes across 7 host tools (`reorder-pdf-pages`, `protect-pdf`, `split-pdf`, `jpg-to-pdf`, `edit-pdf`, `pdf-reader`, `pdf-to-png`), expanded the `pdf-converter` hub to `33` converters (`20` to-PDF + `13` from-PDF = `66` live pages), shipped a 7-group desktop rail + 5-tab mobile bar + 58 UX fixes, and updated the 10-locale privacy policy for click-gated web camera access.
 
 **Web (`robindocs.com`) 62-tool suite · 2026-12-06**
 

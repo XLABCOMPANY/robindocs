@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs Entwicklerdoku: Architektur &amp; Releases</title>
-<meta name="description" content="Technischer Überblick zu Robindocs: 62 Web-PDF-Tools (55 Browser, 7 Server), 16 Offline-Tools für Android, Architektur, Releases und Lizenzen.">
+<meta name="description" content="Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 16 Offline-Tools für Android, Architektur, Releases und Lizenzen.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/de/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs Entwicklerdoku">
 <meta property="og:title" content="Robindocs Entwicklerdoku: Architektur &amp; Releases">
-<meta property="og:description" content="Technischer Überblick zu Robindocs: 62 Web-PDF-Tools (55 Browser, 7 Server), 16 Offline-Tools für Android, Architektur, Releases und Lizenzen.">
+<meta property="og:description" content="Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 16 Offline-Tools für Android, Architektur, Releases und Lizenzen.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/de/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs Entwicklerdoku: Architektur &amp; Releases">
-<meta name="twitter:description" content="Technischer Überblick zu Robindocs: 62 Web-PDF-Tools (55 Browser, 7 Server), 16 Offline-Tools für Android, Architektur, Releases und Lizenzen.">
+<meta name="twitter:description" content="Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 16 Offline-Tools für Android, Architektur, Releases und Lizenzen.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/de/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/de/",
       "name": "Robindocs Entwicklerdoku: Architektur & Releases",
-      "description": "Technischer Überblick zu Robindocs: 62 Web-PDF-Tools (55 Browser, 7 Server), 16 Offline-Tools für Android, Architektur, Releases und Lizenzen.",
+      "description": "Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 16 Offline-Tools für Android, Architektur, Releases und Lizenzen.",
       "inLanguage": "de",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -155,7 +155,7 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Robindocs Entwicklerdokumentation</h1>
-    <p class="lead">Robindocs ist ein PDF-Reader, PDF-Editor und Konverter von XLAB auf Basis von pdfcore, einer eigenen C++20-Engine über PDFium und qpdf. Die produktive Webplattform bietet 62 Live-PDF-Tools plus 1 Format-Hub (63 Seiten, 31 Konverter) in 10 Sprachen, während die Android-App 16 Offline-Tools bei Google Play liefert und eine iOS-Version vorbereitet wird.</p>
+    <p class="lead">Robindocs ist ein PDF-Reader, PDF-Editor und Konverter von XLAB auf Basis von pdfcore, einer eigenen C++20-Engine über PDFium und qpdf. Die produktive Webplattform bietet 65 Live-PDF-Tools plus 1 Format-Hub (66 Seiten, 33 Konverter) in 10 Sprachen, während die Android-App 16 Offline-Tools bei Google Play liefert und eine iOS-Version vorbereitet wird.</p>
     <div class="action-row">
       <a class="btn btn-primary" href="../de/architecture/">Systemarchitektur<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.xlab.robindocs&amp;referrer=utm_source%3Dxlabcompany.github.io%26utm_medium%3Dweb%26utm_campaign%3Dde_home%26utm_content%3Dhero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2a1 1 0 0 1 1.5-.86l12 7.8a1 1 0 0 1 0 1.72l-12 7.8A1 1 0 0 1 6.5 19.8V4.2z"/></svg><span>Android-App bei Google Play laden</span></a>
@@ -167,9 +167,9 @@
   <div class="wrap">
     <div class="spec-strip">
       <div class="spec-cell">
-  <p class="spec-val num">62 + 1</p>
+  <p class="spec-val num">65 + 1</p>
   <p class="spec-lbl">Web-Tools + Konverter-Hub</p>
-  <p class="spec-detail">55 im Browser-WASM/KI, 7 Office-Konverter im Server-RAM</p>
+  <p class="spec-detail">58 im Browser-WASM/KI, 7 Office-Konverter im Server-RAM</p>
 </div>
 <div class="spec-cell">
   <p class="spec-val num">16</p>
@@ -223,8 +223,8 @@
           <tr>
   <td><strong>Web (robindocs.com)</strong></td>
   <td>Astro, React 19, pdfcore WebAssembly, Chrome AI</td>
-  <td>55 Tools laufen lokal im Browserspeicher oder Chrome-KI (bis 100 MB); 7 Office-Tools konvertieren im Server-RAM</td>
-  <td>Live (63 Seiten in 10 Sprachen)</td>
+  <td>58 Tools laufen lokal im Browserspeicher oder Chrome-KI (bis 100 MB); 7 Office-Tools konvertieren im Server-RAM</td>
+  <td>Live (66 Seiten in 10 Sprachen)</td>
 </tr>
 <tr>
   <td><strong>Android (com.xlab.robindocs)</strong></td>
@@ -266,7 +266,7 @@
 <article class="doc-link-item">
   <div>
     <h3>Open-Source-Lizenzen</h3>
-    <p>Vollständige Liste permissiver Komponenten in pdfcore (PDFium, qpdf, HarfBuzz, Zopfli), integriertem hpvcd WASM, DOMPurify, Web-Paketen, OFL-Schriften und Material Symbols.</p>
+    <p>Vollständige Liste permissiver Komponenten in pdfcore (PDFium, qpdf, fynepdf-pdfa, HarfBuzz, Zopfli), integriertem hpvcd WASM, DOMPurify, Web-Paketen, OFL-/Apache-/BSD-Schriften und Material Symbols.</p>
   </div>
   <a class="doc-link-cta" href="../de/licenses/"><span>Lizenzen ansehen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </article>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs 开源许可：全宽松许可软件栈</title>
-<meta name="description" content="Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、hpvcd、DOMPurify、SIL OFL 字体、Material Symbols 与网页前端依赖包。">
+<meta name="description" content="Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、fynepdf-pdfa、hpvcd、DOMPurify、SIL OFL 字体与网页前端依赖包。">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/zh-cn/licenses/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/licenses/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/licenses/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs 开发者文档">
 <meta property="og:title" content="Robindocs 开源许可：全宽松许可软件栈">
-<meta property="og:description" content="Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、hpvcd、DOMPurify、SIL OFL 字体、Material Symbols 与网页前端依赖包。">
+<meta property="og:description" content="Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、fynepdf-pdfa、hpvcd、DOMPurify、SIL OFL 字体与网页前端依赖包。">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/zh-cn/licenses/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs 开源许可：全宽松许可软件栈">
-<meta name="twitter:description" content="Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、hpvcd、DOMPurify、SIL OFL 字体、Material Symbols 与网页前端依赖包。">
+<meta name="twitter:description" content="Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、fynepdf-pdfa、hpvcd、DOMPurify、SIL OFL 字体与网页前端依赖包。">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -108,7 +108,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/zh-cn/licenses/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/zh-cn/licenses/",
       "name": "Robindocs 开源许可：全宽松许可软件栈",
-      "description": "Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、hpvcd、DOMPurify、SIL OFL 字体、Material Symbols 与网页前端依赖包。",
+      "description": "Robindocs 宽松开源软件政策及组件清单：涵盖 PDFium、qpdf、fynepdf-pdfa、hpvcd、DOMPurify、SIL OFL 字体与网页前端依赖包。",
       "inLanguage": "zh-CN",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -205,7 +205,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>PDFium</strong></td><td>BSD-3-Clause</td><td>PDF 解析、瓦片式渲染、批注、表单与文本提取</td></tr><tr><td><strong>qpdf (v12.4.2)</strong></td><td>Apache-2.0</td><td>PDF 线性化、AES-128/AES-256 加密与紧凑加密保存</td></tr><tr><td><strong>HarfBuzz (14.5.0)</strong></td><td>MIT (Old MIT)</td><td>复杂文字及越南语、中日韩字符字形排版</td></tr><tr><td><strong>FreeType</strong></td><td>FreeType Project License (FTL)</td><td>字形光栅化与字体度量读取（依据 FTL 许可而非 GPLv2 使用）</td></tr><tr><td><strong>libjpeg-turbo</strong></td><td>IJG / BSD-3-Clause / zlib</td><td>PDFium 内部的 JPEG 解码与重压缩</td></tr><tr><td><strong>OpenJPEG</strong></td><td>BSD-2-Clause</td><td>JPEG 2000 图像解码</td></tr><tr><td><strong>lcms2, simdutf</strong></td><td>MIT</td><td>ICC 色彩配置文件管理与高速 UTF-8/UTF-16 转码</td></tr><tr><td><strong>libpng, zlib</strong></td><td>libpng / zlib License</td><td>PNG 解码与 DEFLATE 流压缩</td></tr><tr><td><strong>Abseil, Highway</strong></td><td>Apache-2.0</td><td>C++ 标准工具库与可移植 SIMD 内核</td></tr><tr><td><strong>ICU</strong></td><td>Unicode License</td><td>Unicode 规范化与双向文本处理</td></tr><tr><td><strong>AGG 2.3</strong></td><td>AGG Permissive License</td><td>抗锯齿 2D 矢量路径光栅化</td></tr><tr><td><strong>fast_float, dragonbox</strong></td><td>MIT / Apache-2.0 (LLVM exception)</td><td>高速十进制与浮点数解析及格式化</td></tr><tr><td><strong>jbig2enc (0.32)</strong></td><td>Apache-2.0</td><td>通用区域 MQ 算术编码器（仅使用 src/jbig2arith.cc，排除 Leptonica）</td></tr><tr><td><strong>Zopfli (1.0.3)</strong></td><td>Apache-2.0</td><td>启用强力压缩模式时的高压缩比 DEFLATE 编码</td></tr><tr><td><strong>mozilla/pdf.js 字体表 (v5.4.149)</strong></td><td>Apache-2.0</td><td>Adobe Core14 标准字体字宽与编码度量表</td></tr>
+          <tr><td><strong>PDFium</strong></td><td>BSD-3-Clause</td><td>PDF 解析、瓦片式渲染、批注、表单与文本提取</td></tr><tr><td><strong>qpdf (v12.4.2)</strong></td><td>Apache-2.0</td><td>PDF 线性化、AES-128/AES-256 加密与紧凑加密保存</td></tr><tr><td><strong>HarfBuzz (14.5.0)</strong></td><td>MIT (Old MIT)</td><td>复杂文字及越南语、中日韩字符字形排版</td></tr><tr><td><strong>FreeType</strong></td><td>FreeType Project License (FTL)</td><td>字形光栅化与字体度量读取（依据 FTL 许可而非 GPLv2 使用）</td></tr><tr><td><strong>libjpeg-turbo</strong></td><td>IJG / BSD-3-Clause / zlib</td><td>PDFium 内部的 JPEG 解码与重压缩</td></tr><tr><td><strong>OpenJPEG</strong></td><td>BSD-2-Clause</td><td>JPEG 2000 图像解码</td></tr><tr><td><strong>lcms2, simdutf</strong></td><td>MIT</td><td>ICC 色彩配置文件管理与高速 UTF-8/UTF-16 转码</td></tr><tr><td><strong>libpng, zlib</strong></td><td>libpng / zlib License</td><td>PNG 解码与 DEFLATE 流压缩</td></tr><tr><td><strong>Abseil, Highway</strong></td><td>Apache-2.0</td><td>C++ 标准工具库与可移植 SIMD 内核</td></tr><tr><td><strong>ICU</strong></td><td>Unicode License</td><td>Unicode 规范化与双向文本处理</td></tr><tr><td><strong>AGG 2.3</strong></td><td>AGG Permissive License</td><td>抗锯齿 2D 矢量路径光栅化</td></tr><tr><td><strong>fast_float, dragonbox</strong></td><td>MIT / Apache-2.0 (LLVM exception)</td><td>高速十进制与浮点数解析及格式化</td></tr><tr><td><strong>jbig2enc (0.32)</strong></td><td>Apache-2.0</td><td>通用区域 MQ 算术编码器（仅使用 src/jbig2arith.cc，排除 Leptonica）</td></tr><tr><td><strong>Zopfli (1.0.3)</strong></td><td>Apache-2.0</td><td>启用强力压缩模式时的高压缩比 DEFLATE 编码</td></tr><tr><td><strong>mozilla/pdf.js 字体表 (v5.4.149)</strong></td><td>Apache-2.0</td><td>Adobe Core14 标准字体字宽与编码度量表</td></tr><tr><td><strong>fynepdf-pdfa (commit e6e5976)</strong></td><td>MIT / Apache-2.0</td><td>编译进 pdfcore WASM 的就地 PDF/A-2b 与 PDF/A-3b 转换器，包含 Apache-2.0 字形/编码表与程序生成 MIT sRGB ICC 配置文件，并复用 qpdf、PDFium、lcms2 与 OpenJPEG</td></tr>
         </tbody>
       </table>
     </div>
@@ -223,7 +223,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>Be Vietnam Pro</strong></td><td>SIL OFL 1.1</td><td>支持完整越南语变音符号的主界面与正文字体</td></tr><tr><td><strong>Bricolage Grotesque</strong></td><td>SIL OFL 1.1</td><td>用于网页标题与 Open Graph 分享图的展示字体</td></tr><tr><td><strong>Noto Sans, Noto Serif, Noto Sans Devanagari</strong></td><td>SIL OFL 1.1</td><td>供 PDF 表单填写与批注使用的引擎回退字体包</td></tr><tr><td><strong>Noto Sans JP, Noto Sans KR, Noto Sans SC</strong></td><td>SIL OFL 1.1</td><td>用于日文、韩文与简体中文 Open Graph 分享卡片的子集化 CJK 字体</td></tr><tr><td><strong>Liberation Sans, Serif, Mono (v2.1.5)</strong></td><td>SIL OFL 1.1</td><td>度量兼容的标准字体家族（仅使用 2.x 系列）</td></tr><tr><td><strong>Material Symbols Rounded</strong></td><td>Apache-2.0</td><td>用于 Android 与网页端的 20 px 和 24 px 界面图标</td></tr>
+          <tr><td><strong>Be Vietnam Pro</strong></td><td>SIL OFL 1.1</td><td>支持完整越南语变音符号的主界面与正文字体</td></tr><tr><td><strong>Bricolage Grotesque</strong></td><td>SIL OFL 1.1</td><td>用于网页标题与 Open Graph 分享图的展示字体</td></tr><tr><td><strong>Noto Sans, Noto Serif, Noto Sans Devanagari</strong></td><td>SIL OFL 1.1</td><td>供 PDF 表单填写、批注及按需 PDF/A 字体替换使用的引擎回退字体包（Noto Sans、Noto Serif）</td></tr><tr><td><strong>Noto Sans JP, Noto Sans KR, Noto Sans SC</strong></td><td>SIL OFL 1.1</td><td>用于日文、韩文与简体中文 Open Graph 分享卡片的子集化 CJK 字体</td></tr><tr><td><strong>Liberation Sans, Serif, Mono (v2.1.5)</strong></td><td>SIL OFL 1.1</td><td>度量兼容的标准字体家族（仅使用 2.x 系列）</td></tr><tr><td><strong>Arimo, Tinos, Cousine, Carlito, Caladea</strong></td><td>SIL OFL 1.1</td><td>按需懒加载的 37 资源 PDF/A 替代字体包（文档字体已嵌入时下载 0 KB；已排除 DejaVu）</td></tr><tr><td><strong>DroidSansFallbackFull.ttf</strong></td><td>Apache-2.0</td><td>37 资源替代包中用于按需 PDF/A 中日韩及广域文字的回退字体</td></tr><tr><td><strong>Adobe CMap Resources (Uni*-UCS2-[HV])</strong></td><td>BSD-3-Clause</td><td>37 资源替代包中用于按需 PDF/A 中日韩 Unicode 转 CID 的 CMap 映射表</td></tr><tr><td><strong>Material Symbols Rounded</strong></td><td>Apache-2.0</td><td>用于 Android 与网页端的 20 px 和 24 px 界面图标</td></tr>
         </tbody>
       </table>
     </div>

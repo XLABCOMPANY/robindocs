@@ -83,17 +83,17 @@ export default {
     // 49 chars (limit <= 60)
     title: 'Robindocs Developer Docs: Architecture & Releases',
     // 137 chars (limit 110-158)
-    description: 'Technical overview of Robindocs: 62 web PDF tools (55 browser, 7 server), 16 offline Android tools, architecture, releases, and licenses.',
+    description: 'Technical overview of Robindocs: 65 web PDF tools (58 browser, 7 server), 16 offline Android tools, architecture, releases, and licenses.',
     h1: 'Robindocs developer documentation',
     // Answer-first L0 immediately under H1 (~65 words, E-A-V structured, zero links/widgets interrupting first 400 chars)
-    lead: 'Robindocs is a PDF viewer, editor, and converter developed by XLAB on pdfcore, an in-house C++20 engine built over PDFium and qpdf. The production web platform runs 62 live PDF tools plus 1 format conversion hub (63 pages, 31 converters) across 10 languages, while the Android app ships 16 offline tools on Google Play and an iOS release is in preparation.',
+    lead: 'Robindocs is a PDF viewer, editor, and converter developed by XLAB on pdfcore, an in-house C++20 engine built over PDFium and qpdf. The production web platform runs 65 live PDF tools plus 1 format conversion hub (66 pages, 33 converters) across 10 languages, while the Android app ships 16 offline tools on Google Play and an iOS release is in preparation.',
     actions: {
       architecture: 'System architecture',
       changelog: 'Release changelog',
     },
     metricsAriaLabel: 'Technical specifications',
     metrics: [
-      { value: '62 + 1', label: 'Live web tools + converter hub', detail: '55 run in browser WASM/AI, 7 Office converters run in server RAM' },
+      { value: '65 + 1', label: 'Live web tools + converter hub', detail: '58 run in browser WASM/AI, 7 Office converters run in server RAM' },
       { value: '16', label: 'Offline Android tools', detail: 'Android 7.0+ (arm64-v8a), version 1.0.3 (build 7)' },
       { value: '10', label: 'Supported languages', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Permissive-only stack', detail: 'BSD, MIT, Apache-2.0, zlib, and SIL OFL 1.1 only' },
@@ -123,8 +123,8 @@ export default {
         {
           surface: 'Web (robindocs.com)',
           stack: 'Astro, React 19, pdfcore WebAssembly, Chrome AI',
-          execution: '55 tools run locally in browser memory or Chrome AI (up to 100 MB); 7 Office tools convert in server RAM',
-          status: 'Live (63 pages across 10 languages)',
+          execution: '58 tools run locally in browser memory or Chrome AI (up to 100 MB); 7 Office tools convert in server RAM',
+          status: 'Live (66 pages across 10 languages)',
         },
         {
           surface: 'Android (com.xlab.robindocs)',
@@ -166,7 +166,7 @@ export default {
         {
           key: 'licenses',
           title: 'Open-source licenses',
-          summary: 'Complete permissive component inventory across pdfcore (PDFium, qpdf, HarfBuzz, Zopfli), vendored hpvcd WASM, DOMPurify, web packages, OFL fonts, and Material Symbols.',
+          summary: 'Complete permissive component inventory across pdfcore (PDFium, qpdf, fynepdf-pdfa, HarfBuzz, Zopfli), vendored hpvcd WASM, DOMPurify, web packages, OFL/Apache/BSD fonts, and Material Symbols.',
           href: 'licenses/',
           cta: 'View licenses',
         },
@@ -189,14 +189,14 @@ export default {
     // 49 chars (limit <= 60)
     title: 'Robindocs Architecture: pdfcore WASM & Office RAM',
     // 138 chars (limit 110-158)
-    description: 'Explore how Robindocs runs 55 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.',
+    description: 'Explore how Robindocs runs 58 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.',
     h1: 'Robindocs system architecture',
-    lead: 'Robindocs splits document execution into two deterministic paths based on format requirements. All 55 browser PDF and Chrome AI tools and all 16 released Android app tools run locally on-device with zero document upload, whereas 7 Office-to-PDF converters stream files through isolated server RAM and delete them on completion.',
+    lead: 'Robindocs splits document execution into two deterministic paths based on format requirements. All 58 browser PDF and Chrome AI tools and all 16 released Android app tools run locally on-device with zero document upload, whereas 7 Office-to-PDF converters stream files through isolated server RAM and delete them on completion.',
     diagram: {
       heading: 'Document processing flow',
       caption: 'Figure 1: Local pdfcore execution path versus isolated RAM-only Office conversion pipeline.',
       ariaLabel: 'Architectural flow diagram showing local pdfcore processing in browser or Android alongside the isolated Go and Gotenberg Office-to-PDF RAM pipeline',
-      localTitle: 'Path A · On-Device & Browser (55 Web + 16 Android)',
+      localTitle: 'Path A · On-Device & Browser (58 Web + 16 Android)',
       localSub: 'Zero file upload · Runs offline after load',
       localStep1: '1. File input',
       localStep1Detail: 'System picker / Browser drop (<= 100 MB)',
@@ -221,7 +221,9 @@ export default {
         bullets: [
           'Tiled rendering, text search, form field writing, Vietnamese and CJK glyph shaping, redaction, and AES-256 encryption all run inside the client process.',
           'PDF-to-Word extraction also executes locally in pdfcore rather than calling the conversion server.',
-          'On the web, 55 browser tools accept files up to 100 MB per document (up to 50 files and 100 MB combined for Merge PDF and image-to-PDF), bounded only by tab memory.',
+          'On the web, 58 browser tools accept files up to 100 MB per document (up to 50 files and 100 MB combined for Merge PDF and image-to-PDF), bounded only by tab memory.',
+          'PDF to PDF/A (pdf-to-pdfa) compiles fynepdf-pdfa (MIT) directly into pdfcore WASM (9.14 MB raw, +230 KiB brotli), reusing qpdf, PDFium, lcms2, and OpenJPEG for PDF/A-2b (ISO 19005-2, default) and PDF/A-3b (ISO 19005-3; PDF/A-1b not enabled). It loads a 37-asset substitute font pack lazily (0 KB downloaded when PDF fonts are already embedded) and strictly blocks download whenever conforms !== true (veraPDF 1.30.4 tested 2026-12-06 on 533 sample files: 97.0% conformance, 0 false labels; >50 MB phone RAM caveat).',
+          'Scan to PDF requests camera access only on user click (never on mount, stopping on close or tab hide), includes a local photo upload fallback (up to 50 pages / 100 MB) with 4-corner perspective warp and filters, while PDF Inspector runs read-only across 6 tabs with 500-page and 8,000-object caps plus JSON and formula-safe UTF-8 BOM CSV export.',
           'HEIC-to-PDF decodes locally via a 3-tier pipeline: Safari native createImageBitmap, an ISOBMFF parser paired with WebCodecs VideoDecoder (converting Display P3 to sRGB), and a lazy-loaded vendored hpvcd (v0.3.6) WASM fallback when neither native HEIC nor WebCodecs HEVC is available.',
           'Translate PDF and AI PDF Summarizer run on-device in desktop Chrome 138+ via the built-in Translator, LanguageDetector, and Summarizer APIs (downloading weights only on user click, with zero external text upload) and fall back to local pdf-to-text or ocr-pdf elsewhere.',
           'In the Android app, all 16 released tools work offline; only the optional Vietnamese OCR pack and extra CJK form fonts download on first use.',
@@ -235,7 +237,7 @@ export default {
         tableHead: ['Mode', 'Where used', 'How bytes are written', 'Signature behavior'],
         tableRows: [
           ['Incremental append save', 'Android & iOS viewer/editor', 'Appends changed objects and cross-reference updates after the original EOF', 'Existing signatures remain verifiable; validators report post-sign edits'],
-          ['Full PDF rewrite', 'Web editor Download, merge, split, compress, redact', 'Serializes a clean, linearized or recompressed PDF stream', 'Prior signatures are invalidated because byte ranges and object trees change'],
+          ['Full PDF rewrite', 'Web editor Download, merge, split, compress, redact, PDF/A', 'Serializes a clean, linearized, or PDF/A-compliant PDF stream', 'Prior signatures are invalidated because byte ranges and object trees change'],
         ],
       },
       {
@@ -245,6 +247,7 @@ export default {
         bullets: [
           'Theme selection, UI language choice, and EEA/UK/Switzerland analytics consent state persist locally in browser storage.',
           'Crash recovery copies on Android stay in private app storage and are excluded from cloud device backups.',
+          'Scan to PDF requests browser camera access only when the user clicks Open camera and keeps captured frames in local tab memory; Android and iOS apps still request zero camera permissions.',
           'For full consumer-facing policy language, review the ',
         ],
         linkAfterBullet: {
@@ -282,7 +285,7 @@ export default {
     // 48 chars (limit <= 60)
     title: 'Robindocs Changelog: Android, Web & iOS Releases',
     // 139 chars (limit 110-158)
-    description: 'Versioned release history for Robindocs across Android 1.0.0 to 1.0.3, 62 web tools on robindocs.com, and internal iOS TestFlight builds.',
+    description: 'Versioned release history for Robindocs across Android 1.0.0 to 1.0.3, 65 web tools on robindocs.com, and internal iOS TestFlight builds.',
     h1: 'Robindocs release changelog',
     lead: 'This changelog records verified production Android releases on Google Play, web platform milestones on robindocs.com, and internal iOS TestFlight builds. All dates follow GMT+7 and reflect actual repository release tags and commits.',
     introLinkPrefix: 'Install details and supported Android device requirements are maintained on the ',
@@ -290,6 +293,19 @@ export default {
     introLinkText: 'Google Play release details on robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-06-dot6',
+        platform: 'Web (robindocs.com)',
+        version: '65-tool suite & mobile UX overhaul',
+        date: '2026-12-06',
+        status: 'Production · Live',
+        items: [
+          'Shipped 3 new browser-local tools across 10 languages (65 total tools: 58 browser/AI + 7 RAM-only Office converters, plus 1 converter hub expanded to 33 converters [20 to-PDF, 13 from-PDF] = 66 live web pages): scan-to-pdf (camera requested strictly on click, never on mount, stopping on close/tab hide, with local photo upload fallback up to 50 pages / 100 MB, 4-corner perspective warp, and filters), pdf-inspector (read-only 6-tab inspection across Overview, Pages, Fonts, Colors, Structure, and Size breakdown with 500-page and 8,000-object caps plus JSON and formula-safe UTF-8 BOM CSV export), and pdf-to-pdfa (PDF/A-2b default ISO 19005-2 and PDF/A-3b ISO 19005-3; PDF/A-1b not enabled).',
+          'Enforced a strict no-false-label guarantee in pdf-to-pdfa blocking download whenever conforms !== true; verified via veraPDF 1.30.4 on 2026-12-06 across 533 sample files at 97.0% conformance and 0 false labels (noting >50 MB phone RAM and digital signature invalidation caveats).',
+          'Added 11 merged modes across 7 host tools with ?mode= deep links: Reverse page order (?mode=reverse) & Duplicate page (reorder-pdf-pages); Change password & Restrict permissions (?mode=permissions, protect-pdf); Split odd (?mode=odd) & Split even (?mode=even, split-pdf); GIF & BMP to PDF (jpg-to-pdf); Annotate PDF & Insert today\'s date (?mode=date, edit-pdf); Presentation mode (?mode=present, pdf-reader); and 300 DPI PNG PDF screenshot (?mode=screenshot, pdf-to-png).',
+          'Overhauled workspace navigation with a 7-group desktop rail (3-column Convert flyout and 5-column filterable All tools mega-flyout), a 5-tab mobile bar, 58 mobile and accessibility UX fixes, and an updated 10-locale privacy policy clarifying click-gated browser camera use while Android and iOS remain zero-camera-permission.',
+        ],
+      },
       {
         id: 'web-2026-12-06',
         platform: 'Web (robindocs.com)',
@@ -365,8 +381,8 @@ export default {
   licenses: {
     // 48 chars (limit <= 60)
     title: 'Robindocs Open-Source Licenses: Permissive Stack',
-    // 139 chars (limit 110-158)
-    description: 'Permissive open-source software policy and component licenses for Robindocs: PDFium, qpdf, hpvcd, DOMPurify, OFL fonts, and web packages.',
+    // 144 chars (limit 110-158)
+    description: 'Permissive open-source software policy and component licenses for Robindocs: PDFium, qpdf, fynepdf-pdfa, hpvcd, DOMPurify, OFL fonts, and web.',
     h1: 'Open-source licenses and dependencies',
     lead: 'Robindocs ships exclusively permissive open-source software under BSD, MIT, Apache-2.0, zlib, Unicode, and SIL Open Font License 1.1 terms. No GPL, LGPL, or AGPL libraries are linked into pdfcore, the mobile apps, or the production web bundle.',
     policyHeading: 'Permissive-only shipping policy',
@@ -396,6 +412,7 @@ export default {
           ['jbig2enc (0.32)', 'Apache-2.0', 'Generic region MQ arithmetic coder (src/jbig2arith.cc only; Leptonica excluded)'],
           ['Zopfli (1.0.3)', 'Apache-2.0', 'High-ratio DEFLATE compression when caller enables strong zlib mode'],
           ['mozilla/pdf.js tables (v5.4.149)', 'Apache-2.0', 'Adobe Core14 standard font glyph width and encoding metric tables'],
+          ['fynepdf-pdfa (commit e6e5976)', 'MIT / Apache-2.0', 'In-place PDF/A-2b and PDF/A-3b conversion compiled into pdfcore WASM, with Apache-2.0 glyph/encoding tables and programmatic MIT sRGB ICC profile, reusing qpdf, PDFium, lcms2, and OpenJPEG'],
         ],
       },
       {
@@ -405,9 +422,12 @@ export default {
         rows: [
           ['Be Vietnam Pro', 'SIL OFL 1.1', 'Primary UI and body typeface with full Vietnamese diacritic coverage'],
           ['Bricolage Grotesque', 'SIL OFL 1.1', 'Display headline typeface used across web titles and Open Graph graphics'],
-          ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', 'Engine fallback font pack for PDF form writing and annotations'],
+          ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', 'Engine fallback font pack for PDF form writing, annotations, and lazy PDF/A substitution (Noto Sans, Noto Serif)'],
           ['Noto Sans JP, Noto Sans KR, Noto Sans SC', 'SIL OFL 1.1', 'Subsetted CJK fonts for Japanese, Korean, and Simplified Chinese Open Graph cards'],
           ['Liberation Sans, Serif, Mono (v2.1.5)', 'SIL OFL 1.1', 'Metric-compatible standard font family (2.x series only)'],
+          ['Arimo, Tinos, Cousine, Carlito, Caladea', 'SIL OFL 1.1', 'Lazy 37-asset PDF/A substitute font pack (0 KB downloaded when PDF fonts are already embedded; DejaVu is excluded)'],
+          ['DroidSansFallbackFull.ttf', 'Apache-2.0', 'Lazy PDF/A CJK and wide-script fallback font in the 37-asset substitute pack'],
+          ['Adobe CMap Resources (Uni*-UCS2-[HV])', 'BSD-3-Clause', 'Lazy PDF/A CJK Unicode-to-CID CMap tables in the 37-asset substitute pack'],
           ['Material Symbols Rounded', 'Apache-2.0', '20 px and 24 px UI iconography on Android and web'],
         ],
       },
@@ -434,8 +454,8 @@ export default {
   faq: {
     // 51 chars (limit <= 60)
     title: 'Robindocs Developer FAQ: Offline, Limits & Security',
-    // 142 chars (limit 110-158)
-    description: 'Technical answers on Robindocs offline tools, browser storage, file limits, incremental PDF signatures, Android permissions, and verification.',
+    // 144 chars (limit 110-158)
+    description: 'Technical answers on Robindocs offline tools, browser storage, PDF/A validation, file limits, signatures, camera boundaries, and permissions.',
     h1: 'Developer and IT frequently asked questions',
     lead: 'Answers for engineers, security reviewers, and IT administrators evaluating how Robindocs handles local files, browser memory, Office server isolation, digital signatures, and mobile app permissions.',
     morePrefix: 'End-user workflow questions are covered in the ',
@@ -449,27 +469,32 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Which Robindocs tools work offline?',
-        a: 'All 16 tools in the released Android app run completely offline using the native pdfcore C++ engine, including built-in Latin OCR. Only the optional Vietnamese OCR pack and extra CJK form fonts download once on first use. On the web, all 55 browser tools execute locally after the page loads: pdfcore WebAssembly runs locally, HEIC-to-PDF decodes locally across 3 tiers (Safari native createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, or lazy vendored hpvcd WASM), and Translate PDF / AI PDF Summarizer use desktop Chrome 138+ built-in on-device AI once the user clicks to download model weights (falling back to local pdf-to-text or ocr-pdf otherwise). The 7 Office-to-PDF tools require an internet connection to reach the conversion server.',
+        a: 'All 16 tools in the released Android app run completely offline using the native pdfcore C++ engine, including built-in Latin OCR. Only the optional Vietnamese OCR pack and extra CJK form fonts download once on first use. On the web, all 58 browser tools execute locally after the page loads: pdfcore WebAssembly runs locally (PDF to PDF/A downloads 0 KB of extra fonts when fonts are already embedded, lazily fetching only required items from the 37-asset substitute pack otherwise), HEIC-to-PDF decodes locally across 3 tiers (Safari native createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, or lazy vendored hpvcd WASM), and Translate PDF / AI PDF Summarizer use desktop Chrome 138+ built-in on-device AI once the user clicks to download model weights (falling back to local pdf-to-text or ocr-pdf otherwise). The 7 Office-to-PDF tools require an internet connection to reach the conversion server.',
       },
       {
         id: 'where-files-go',
         q: 'Where do user files go during processing?',
-        a: 'For the 55 browser tools and all 16 Android app tools, PDF bytes and extracted text never leave the user device. When a user selects a file on a web tool landing page, it is stored temporarily in local browser storage only until the editor workspace opens it, then immediately deleted from storage; Chrome 138+ Translate and Summarize AI APIs run strictly on-device with zero external text upload, and HEIC-to-PDF decodes locally in-tab across all 3 tiers. For the 7 Office converters (Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF), uploads travel over HTTPS to our server in Vietnam, stay strictly in RAM with zero disk writes, run in an isolated container with no internet access, and are deleted as soon as the request completes or fails.',
+        a: 'For the 58 browser tools and all 16 Android app tools, PDF bytes, camera scan frames, and extracted text never leave the user device. When a user selects a file on a web tool landing page, it is stored temporarily in local browser storage only until the editor workspace opens it, then immediately deleted from storage; Scan to PDF keeps camera frames in local tab memory, Chrome 138+ Translate and Summarize AI APIs run strictly on-device with zero external text upload, and HEIC-to-PDF decodes locally in-tab across all 3 tiers. For the 7 Office converters (Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF), uploads travel over HTTPS to our server in Vietnam, stay strictly in RAM with zero disk writes, run in an isolated container with no internet access, and are deleted as soon as the request completes or fails.',
       },
       {
         id: 'formats-and-limits',
         q: 'What are the supported formats and file size limits?',
-        a: 'Browser WASM tools accept PDFs, ebooks, markup, archives, and images up to 100 MB per file (Merge PDF and image-to-PDF accept up to 50 files and 100 MB total). The Office conversion server accepts .docx, .xlsx, .pptx, .odt, .rtf, .ods, and .odp files up to 25 MB, 300 pages, and 60 seconds for anonymous requests, or up to 100 MB, 1,000 pages, and 120 seconds when signed in with an XLAB account or using a rewarded ticket on Android. Macro-enabled files, password-protected Office files, and legacy .doc, .xls, or .ppt formats are refused.',
+        a: 'Browser WASM tools accept PDFs, ebooks, markup, archives, and images (including GIF and BMP in jpg-to-pdf) up to 100 MB per file (Merge PDF, image-to-PDF, and Scan to PDF photo upload fallback accept up to 50 files/pages and 100 MB total). PDF Inspector caps read-only analysis at 500 pages and 8,000 objects with JSON and formula-safe UTF-8 BOM CSV export; PDF to PDF/A carries a >50 MB phone RAM caveat. The Office conversion server accepts .docx, .xlsx, .pptx, .odt, .rtf, .ods, and .odp files up to 25 MB, 300 pages, and 60 seconds for anonymous requests, or up to 100 MB, 1,000 pages, and 120 seconds when signed in with an XLAB account or using a rewarded ticket on Android. Macro-enabled files, password-protected Office files, and legacy .doc, .xls, or .ppt formats are refused.',
       },
       {
         id: 'incremental-save-signatures',
         q: 'How does Robindocs handle existing digital signatures?',
-        a: 'In the Android and iOS native apps, saving edits uses pdfcore incremental append mode, which writes modifications after the original EOF marker. This keeps earlier cryptographic signatures verifiable in standard PDF validators while clearly indicating that the file was modified after signing. In the standalone web tools and full-rewrite actions (such as Merge, Split, Compress, or Redact), writing a fresh PDF invalidates prior signatures.',
+        a: 'In the Android and iOS native apps, saving edits uses pdfcore incremental append mode, which writes modifications after the original EOF marker. This keeps earlier cryptographic signatures verifiable in standard PDF validators while clearly indicating that the file was modified after signing. In the standalone web tools and full-rewrite actions (such as Merge, Split, Compress, Redact, or PDF/A archival conversion), writing a fresh PDF invalidates prior signatures.',
+      },
+      {
+        id: 'pdfa-wasm-validation',
+        q: 'How does PDF to PDF/A work in pdfcore WASM and avoid false conformance labels?',
+        a: 'pdfcore WASM embeds fynepdf-pdfa (MIT, commit e6e5976) to convert files in-browser to PDF/A-2b (ISO 19005-2, default) or PDF/A-3b (ISO 19005-3); PDF/A-1b is not enabled. It downloads 0 KB of extra fonts when PDF fonts are already embedded and lazily fetches only needed assets from a 37-asset substitute pack (Arimo, Tinos, Cousine, Carlito, Caladea, Noto Sans, Noto Serif under SIL OFL 1.1; DroidSansFallbackFull under Apache-2.0; Adobe CMap Resources under BSD-3-Clause; DejaVu is excluded). Export is strictly blocked whenever conforms !== true so non-conforming files never receive a false PDF/A label; veraPDF 1.30.4 testing on 2026-12-06 across 533 sample files showed 97.0% conformance and 0 false labels.',
       },
       {
         id: 'android-permissions',
-        q: 'Why does the Android app request zero storage or camera permissions?',
-        a: 'Robindocs for Android relies exclusively on the Android system file picker (Storage Access Framework), Android Share Sheet intents, and the Android photo picker when inserting signature or page images. The app never asks for broad external storage access, camera, microphone, location, contacts, or advertising ID permissions.',
+        q: 'Why do Android and iOS apps request zero camera or storage permissions?',
+        a: 'Robindocs for Android and iOS do not include camera scanning and rely exclusively on system file pickers (Storage Access Framework on Android), Share intents, and the system photo picker when inserting signature or page images. The mobile apps never ask for broad external storage, camera, microphone, location, contacts, or advertising ID permissions. Only the web Scan to PDF tool uses a browser camera stream, requested strictly when clicking Open camera (never on mount) and stopped on close or tab hide.',
       },
       {
         id: 'why-five-server-tools',

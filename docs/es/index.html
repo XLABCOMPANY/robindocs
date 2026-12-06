@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentación técnica de Robindocs: arquitectura y cambios</title>
-<meta name="description" content="Resumen técnico de Robindocs: 62 herramientas PDF web (55 locales, 7 servidor), 16 Android sin conexión, arquitectura y licencias.">
+<meta name="description" content="Resumen técnico de Robindocs: 65 herramientas PDF web (58 locales, 7 servidor), 16 Android sin conexión, arquitectura y licencias.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/es/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Documentación técnica de Robindocs">
 <meta property="og:title" content="Documentación técnica de Robindocs: arquitectura y cambios">
-<meta property="og:description" content="Resumen técnico de Robindocs: 62 herramientas PDF web (55 locales, 7 servidor), 16 Android sin conexión, arquitectura y licencias.">
+<meta property="og:description" content="Resumen técnico de Robindocs: 65 herramientas PDF web (58 locales, 7 servidor), 16 Android sin conexión, arquitectura y licencias.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/es/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Documentación técnica de Robindocs: arquitectura y cambios">
-<meta name="twitter:description" content="Resumen técnico de Robindocs: 62 herramientas PDF web (55 locales, 7 servidor), 16 Android sin conexión, arquitectura y licencias.">
+<meta name="twitter:description" content="Resumen técnico de Robindocs: 65 herramientas PDF web (58 locales, 7 servidor), 16 Android sin conexión, arquitectura y licencias.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/es/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/es/",
       "name": "Documentación técnica de Robindocs: arquitectura y cambios",
-      "description": "Resumen técnico de Robindocs: 62 herramientas PDF web (55 locales, 7 servidor), 16 Android sin conexión, arquitectura y licencias.",
+      "description": "Resumen técnico de Robindocs: 65 herramientas PDF web (58 locales, 7 servidor), 16 Android sin conexión, arquitectura y licencias.",
       "inLanguage": "es",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -155,7 +155,7 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Documentación técnica de Robindocs</h1>
-    <p class="lead">Robindocs es un lector, editor y convertidor de PDF creado por XLAB sobre pdfcore, un motor propio en C++20 basado en PDFium y qpdf. La plataforma web en producción ofrece 62 herramientas PDF y 1 centro de conversión (63 páginas, 31 conversores) en 10 idiomas, mientras que la app Android incluye 16 herramientas sin conexión en Google Play y la versión iOS está en preparación.</p>
+    <p class="lead">Robindocs es un lector, editor y convertidor de PDF creado por XLAB sobre pdfcore, un motor propio en C++20 basado en PDFium y qpdf. La plataforma web en producción ofrece 65 herramientas PDF y 1 centro de conversión (66 páginas, 33 conversores) en 10 idiomas, mientras que la app Android incluye 16 herramientas sin conexión en Google Play y la versión iOS está en preparación.</p>
     <div class="action-row">
       <a class="btn btn-primary" href="../es/architecture/">Arquitectura del sistema<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.xlab.robindocs&amp;referrer=utm_source%3Dxlabcompany.github.io%26utm_medium%3Dweb%26utm_campaign%3Des_home%26utm_content%3Dhero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2a1 1 0 0 1 1.5-.86l12 7.8a1 1 0 0 1 0 1.72l-12 7.8A1 1 0 0 1 6.5 19.8V4.2z"/></svg><span>Descargar app Android en Google Play</span></a>
@@ -167,9 +167,9 @@
   <div class="wrap">
     <div class="spec-strip">
       <div class="spec-cell">
-  <p class="spec-val num">62 + 1</p>
+  <p class="spec-val num">65 + 1</p>
   <p class="spec-lbl">Herramientas web + centro</p>
-  <p class="spec-detail">55 en navegador WASM/IA, 7 conversores Office en RAM del servidor</p>
+  <p class="spec-detail">58 en navegador WASM/IA, 7 conversores Office en RAM del servidor</p>
 </div>
 <div class="spec-cell">
   <p class="spec-val num">16</p>
@@ -223,8 +223,8 @@
           <tr>
   <td><strong>Web (robindocs.com)</strong></td>
   <td>Astro, React 19, pdfcore WebAssembly, Chrome AI</td>
-  <td>55 herramientas en memoria local del navegador o Chrome AI (hasta 100 MB); 7 herramientas Office en RAM del servidor</td>
-  <td>En producción (63 páginas en 10 idiomas)</td>
+  <td>58 herramientas en memoria local del navegador o Chrome AI (hasta 100 MB); 7 herramientas Office en RAM del servidor</td>
+  <td>En producción (66 páginas en 10 idiomas)</td>
 </tr>
 <tr>
   <td><strong>Android (com.xlab.robindocs)</strong></td>
@@ -266,7 +266,7 @@
 <article class="doc-link-item">
   <div>
     <h3>Licencias de código abierto</h3>
-    <p>Inventario completo de componentes permisivos en pdfcore (PDFium, qpdf, HarfBuzz, Zopfli), hpvcd WASM integrado, DOMPurify, paquetes web, fuentes OFL y Material Symbols.</p>
+    <p>Inventario completo de componentes permisivos en pdfcore (PDFium, qpdf, fynepdf-pdfa, HarfBuzz, Zopfli), hpvcd WASM integrado, DOMPurify, paquetes web, fuentes OFL/Apache/BSD y Material Symbols.</p>
   </div>
   <a class="doc-link-cta" href="../es/licenses/"><span>Ver licencias</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </article>

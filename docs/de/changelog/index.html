@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs Changelog: Android, Web &amp; iOS Releases</title>
-<meta name="description" content="Versionierte Release-Historie von Robindocs für Android 1.0.0 bis 1.0.3, 62 Web-Tools auf robindocs.com sowie interne iOS-TestFlight-Builds.">
+<meta name="description" content="Versionierte Release-Historie von Robindocs für Android 1.0.0 bis 1.0.3, 65 Web-Tools auf robindocs.com sowie interne iOS-TestFlight-Builds.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/de/changelog/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs Entwicklerdoku">
 <meta property="og:title" content="Robindocs Changelog: Android, Web &amp; iOS Releases">
-<meta property="og:description" content="Versionierte Release-Historie von Robindocs für Android 1.0.0 bis 1.0.3, 62 Web-Tools auf robindocs.com sowie interne iOS-TestFlight-Builds.">
+<meta property="og:description" content="Versionierte Release-Historie von Robindocs für Android 1.0.0 bis 1.0.3, 65 Web-Tools auf robindocs.com sowie interne iOS-TestFlight-Builds.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/de/changelog/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs Changelog: Android, Web &amp; iOS Releases">
-<meta name="twitter:description" content="Versionierte Release-Historie von Robindocs für Android 1.0.0 bis 1.0.3, 62 Web-Tools auf robindocs.com sowie interne iOS-TestFlight-Builds.">
+<meta name="twitter:description" content="Versionierte Release-Historie von Robindocs für Android 1.0.0 bis 1.0.3, 65 Web-Tools auf robindocs.com sowie interne iOS-TestFlight-Builds.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/de/changelog/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/de/changelog/",
       "name": "Robindocs Changelog: Android, Web & iOS Releases",
-      "description": "Versionierte Release-Historie von Robindocs für Android 1.0.0 bis 1.0.3, 62 Web-Tools auf robindocs.com sowie interne iOS-TestFlight-Builds.",
+      "description": "Versionierte Release-Historie von Robindocs für Android 1.0.0 bis 1.0.3, 65 Web-Tools auf robindocs.com sowie interne iOS-TestFlight-Builds.",
       "inLanguage": "de",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -193,7 +193,18 @@
 <section class="doc-section">
   <div class="wrap">
     <div class="release-list">
-      <section class="release-entry" id="web-2026-12-06" aria-labelledby="web-2026-12-06-h">
+      <section class="release-entry" id="web-2026-12-06-dot6" aria-labelledby="web-2026-12-06-dot6-h">
+  <div class="release-side">
+    <span class="release-platform">Web (robindocs.com)</span>
+    <span class="release-date"><time datetime="2026-12-06">2026-12-06</time></span>
+    <span class="release-status">Produktion · Live</span>
+  </div>
+  <div>
+    <h2 id="web-2026-12-06-dot6-h">65-Tool-Suite &amp; Mobil-UX-Überarbeitung</h2>
+    <ul><li>Auslieferung von 3 neuen lokalen Browser-Tools in 10 Sprachen (insgesamt 65 Tools: 58 Browser-/KI-Tools + 7 reine RAM-Office-Konverter + 1 Konverter-Hub auf 33 Konverter erweitert [20 in-PDF, 13 aus-PDF] = 66 Live-Webseiten): scan-to-pdf (Kamerazugriff strikt erst auf Klick, nie beim Mounten, Stopp bei Schließen oder Tab-Wechsel, mit lokalem Foto-Upload-Fallback bis 50 Seiten / 100 MB, 4-Ecken-Perspektivkorrektur und Filtern), pdf-inspector (Nur-Lese-Prüfung über 6 Tabs: Übersicht, Seiten, Schriften, Farben, Struktur und Größe mit Limits von 500 Seiten und 8.000 Objekten sowie JSON- und formelsicherem UTF-8-BOM-CSV-Export) und pdf-to-pdfa (Standard PDF/A-2b ISO 19005-2 und PDF/A-3b ISO 19005-3; PDF/A-1b nicht aktiviert).</li><li>Strikte Garantie gegen falsche Konformitätslabels in pdf-to-pdfa mit Export-Sperre bei conforms !== true; am 2026-12-06 mit veraPDF 1.30.4 anhand von 533 Testdateien mit 97,0 % Konformität und 0 falschen Labels verifiziert (einschließlich Hinweis zu &gt;50 MB Smartphone-RAM und ungültigen Altsignaturen).</li><li>Ergänzung von 11 integrierten Modi über 7 Host-Tools mit ?mode=-Deep-Links: Seitenreihenfolge umkehren (?mode=reverse) &amp; Seite duplizieren (reorder-pdf-pages); Passwort ändern &amp; Berechtigungen einschränken (?mode=permissions, protect-pdf); Ungerade Seiten teilen (?mode=odd) &amp; Gerade Seiten teilen (?mode=even, split-pdf); GIF &amp; BMP in PDF (jpg-to-pdf); PDF annotieren &amp; Heutiges Datum einfügen (?mode=date, edit-pdf); Präsentationsmodus (?mode=present, pdf-reader); sowie PNG-PDF-Screenshot mit 300 DPI (?mode=screenshot, pdf-to-png).</li><li>Neugestaltung der Arbeitsbereich-Navigation mit einer 7-Gruppen-Desktop-Leiste (3-spaltiges Konvertieren-Flyout und filterbares 5-spaltiges Alle-Tools-Mega-Flyout), einer 5-Tab-Mobil-Leiste, 58 Mobil- und Barrierefreiheits-Korrekturen sowie einer in 10 Sprachen aktualisierten Datenschutzerklärung zur klickbasierten Browser-Kamera bei weiterhin null Kameraberechtigungen unter Android und iOS.</li></ul>
+  </div>
+</section>
+<section class="release-entry" id="web-2026-12-06" aria-labelledby="web-2026-12-06-h">
   <div class="release-side">
     <span class="release-platform">Web (robindocs.com)</span>
     <span class="release-date"><time datetime="2026-12-06">2026-12-06</time></span>

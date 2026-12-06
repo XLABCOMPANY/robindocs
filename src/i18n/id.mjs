@@ -79,16 +79,16 @@ export default {
     // 55 chars (<= 60)
     title: 'Dokumentasi Pengembang Robindocs: Arsitektur & Rilis',
     // 134 chars (110-158)
-    description: 'Ringkasan teknis Robindocs: 62 alat PDF web (55 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.',
+    description: 'Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.',
     h1: 'Dokumentasi pengembang Robindocs',
-    lead: 'Robindocs adalah pembaca, editor, dan konverter PDF buatan XLAB yang berjalan di atas pdfcore, mesin C++20 internal berbasis PDFium dan qpdf. Platform webnya menjalankan 62 alat PDF aktif ditambah 1 pusat konversi format (63 halaman, 31 konverter) dalam 10 bahasa, sedangkan aplikasi Android menyediakan 16 alat luring di Google Play dan versi iOS sedang disiapkan.',
+    lead: 'Robindocs adalah pembaca, editor, dan konverter PDF buatan XLAB yang berjalan di atas pdfcore, mesin C++20 internal berbasis PDFium dan qpdf. Platform webnya menjalankan 65 alat PDF aktif ditambah 1 pusat konversi format (66 halaman, 33 konverter) dalam 10 bahasa, sedangkan aplikasi Android menyediakan 16 alat luring di Google Play dan versi iOS sedang disiapkan.',
     actions: {
       architecture: 'Arsitektur sistem',
       changelog: 'Catatan rilis',
     },
     metricsAriaLabel: 'Spesifikasi teknis',
     metrics: [
-      { value: '62 + 1', label: 'Alat web aktif + pusat konversi', detail: '55 berjalan di WASM/AI browser, 7 konverter Office berjalan di RAM server' },
+      { value: '65 + 1', label: 'Alat web aktif + pusat konversi', detail: '58 berjalan di WASM/AI browser, 7 konverter Office berjalan di RAM server' },
       { value: '16', label: 'Alat Android luring', detail: 'Android 7.0+ (arm64-v8a), versi 1.0.3 (build 7)' },
       { value: '10', label: 'Bahasa yang didukung', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Tumpukan lisensi permisif', detail: 'Hanya BSD, MIT, Apache-2.0, zlib, dan SIL OFL 1.1' },
@@ -118,8 +118,8 @@ export default {
         {
           surface: 'Web (robindocs.com)',
           stack: 'Astro, React 19, pdfcore WebAssembly, Chrome AI',
-          execution: '55 alat berjalan lokal di memori browser atau Chrome AI (hingga 100 MB); 7 alat Office dikonversi di RAM server',
-          status: 'Aktif (63 halaman dalam 10 bahasa)',
+          execution: '58 alat berjalan lokal di memori browser atau Chrome AI (hingga 100 MB); 7 alat Office dikonversi di RAM server',
+          status: 'Aktif (66 halaman dalam 10 bahasa)',
         },
         {
           surface: 'Android (com.xlab.robindocs)',
@@ -161,7 +161,7 @@ export default {
         {
           key: 'licenses',
           title: 'Lisensi sumber terbuka',
-          summary: 'Daftar lengkap komponen permisif di seluruh pdfcore (PDFium, qpdf, HarfBuzz, Zopfli), hpvcd WASM vendored, DOMPurify, paket web, font OFL, dan Material Symbols.',
+          summary: 'Daftar lengkap komponen permisif di seluruh pdfcore (PDFium, qpdf, fynepdf-pdfa, HarfBuzz, Zopfli), hpvcd WASM vendored, DOMPurify, paket web, font OFL/Apache/BSD, dan Material Symbols.',
           href: 'licenses/',
           cta: 'Lihat lisensi',
         },
@@ -184,14 +184,14 @@ export default {
     // 47 chars (<= 60)
     title: 'Arsitektur Robindocs: pdfcore WASM & RAM Server',
     // 144 chars (110-158)
-    description: 'Pelajari cara Robindocs menjalankan 55 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.',
+    description: 'Pelajari cara Robindocs menjalankan 58 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.',
     h1: 'Arsitektur sistem Robindocs',
-    lead: 'Robindocs membagi pemrosesan dokumen menjadi dua jalur deterministik berdasarkan kebutuhan format. Seluruh 55 alat PDF dan Chrome AI browser serta 16 alat aplikasi Android berjalan lokal di perangkat tanpa mengunggah file, sedangkan 7 konverter Office ke PDF memproses file lewat RAM server terisolasi dan langsung menghapusnya setelah selesai.',
+    lead: 'Robindocs membagi pemrosesan dokumen menjadi dua jalur deterministik berdasarkan kebutuhan format. Seluruh 58 alat PDF dan Chrome AI browser serta 16 alat aplikasi Android berjalan lokal di perangkat tanpa mengunggah file, sedangkan 7 konverter Office ke PDF memproses file lewat RAM server terisolasi dan langsung menghapusnya setelah selesai.',
     diagram: {
       heading: 'Alur pemrosesan dokumen',
       caption: 'Gambar 1: Jalur eksekusi lokal pdfcore versus jalur konversi Office khusus RAM yang terisolasi.',
       ariaLabel: 'Diagram alur arsitektur yang menunjukkan pemrosesan lokal pdfcore di browser atau Android berdampingan dengan jalur RAM Go dan Gotenberg untuk Office ke PDF',
-      localTitle: 'Jalur A · Perangkat & Browser (55 Web + 16 Android)',
+      localTitle: 'Jalur A · Perangkat & Browser (58 Web + 16 Android)',
       localSub: 'Nol unggahan file · Luring setelah dimuat',
       localStep1: '1. Input file',
       localStep1Detail: 'Pemilih sistem / Letakkan file (<= 100 MB)',
@@ -216,7 +216,9 @@ export default {
         bullets: [
           'Perenderan berubin, pencarian teks, pengisian kolom formulir, pembentukan huruf Vietnam dan CJK, penyensoran permanen, serta enkripsi AES-256 seluruhnya berjalan di dalam proses klien.',
           'Ekstraksi PDF ke Word juga berjalan secara lokal di pdfcore alih-alih memanggil server konversi.',
-          'Di web, 55 alat menerima file hingga 100 MB per dokumen (hingga 50 file dan total 100 MB untuk Gabung PDF dan gambar ke PDF), hanya dibatasi oleh memori tab.',
+          'Di web, 58 alat menerima file hingga 100 MB per dokumen (hingga 50 file dan total 100 MB untuk Gabung PDF dan gambar ke PDF), hanya dibatasi oleh memori tab.',
+          'PDF ke PDF/A (pdf-to-pdfa) mengompilasi fynepdf-pdfa (MIT) langsung ke dalam pdfcore WASM (9,14 MB mentah, +230 KiB brotli), memanfaatkan kembali qpdf, PDFium, lcms2, dan OpenJPEG untuk PDF/A-2b (ISO 19005-2, default) serta PDF/A-3b (ISO 19005-3; PDF/A-1b tidak diaktifkan). Alat ini memuat paket 37 aset font pengganti secara tunda (0 KB diunduh bila font PDF sudah tertanam) dan memblokir unduhan secara ketat setiap kali conforms !== true (diuji dengan veraPDF 1.30.4 pada 2026-12-06 terhadap 533 file sampel: 97,0% konformitas, 0 label palsu; disertai catatan batas RAM ponsel >50 MB).',
+          'Pindai ke PDF hanya meminta akses kamera saat pengguna mengeklik (tidak pernah saat halaman dimuat, dan berhenti saat ditutup atau tab disembunyikan), dilengkapi cadangan unggah foto lokal (hingga 50 halaman / 100 MB) dengan pelurusan perspektif 4 sudut dan filter, sedangkan PDF Inspector berjalan baca-saja di 6 tab dengan batas 500 halaman dan 8.000 objek serta ekspor JSON dan CSV UTF-8 BOM yang aman terhadap rumus.',
           'HEIC ke PDF mendekode secara lokal lewat jalur 3 tingkat: createImageBitmap asli Safari, pengurai ISOBMFF bersama WebCodecs VideoDecoder (mengonversi Display P3 ke sRGB), serta cadangan WebAssembly hpvcd (v0.3.6) vendored muat tunda saat HEIC asli maupun WebCodecs HEVC tidak tersedia.',
           'Terjemahkan PDF dan Ringkas PDF AI berjalan di perangkat pada Chrome 138+ desktop melalui API bawaan Translator, LanguageDetector, dan Summarizer (mengunduh bobot model hanya saat diklik pengguna, tanpa unggahan teks eksternal) dan beralih ke pdf-to-text atau ocr-pdf lokal di browser lain.',
           'Di aplikasi Android, seluruh 16 alat rilis bekerja luring; hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh pada pemakaian pertama.',
@@ -230,7 +232,7 @@ export default {
         tableHead: ['Mode', 'Tempat dipakai', 'Cara byte ditulis', 'Dampak pada tanda tangan'],
         tableRows: [
           ['Simpan tambah inkremental', 'Pembaca & editor Android dan iOS', 'Menambahkan objek yang berubah dan pembaruan referensi silang setelah penanda EOF asli', 'Tanda tangan yang ada tetap terverifikasi; validator melaporkan adanya editan pascatanda tangan'],
-          ['Tulis ulang PDF penuh', 'Unduh editor web, gabung, pisah, kompres, sensor', 'Menyerialisasi aliran PDF baru yang bersih, terlinearisasi, atau terkompres ulang', 'Tanda tangan sebelumnya tidak lagi valid karena rentang byte dan pohon objek berubah'],
+          ['Tulis ulang PDF penuh', 'Unduh editor web, gabung, pisah, kompres, sensor, PDF/A', 'Menyerialisasi aliran PDF baru yang bersih, terlinearisasi, atau sesuai standar PDF/A', 'Tanda tangan sebelumnya tidak lagi valid karena rentang byte dan pohon objek berubah'],
         ],
       },
       {
@@ -240,6 +242,7 @@ export default {
         bullets: [
           'Pilihan tema, bahasa antarmuka, dan status persetujuan analitik EEA/UK/Swiss tersimpan secara lokal di penyimpanan browser.',
           'Salinan pemulihan crash di Android tetap berada di penyimpanan pribadi aplikasi dan dikecualikan dari pencadangan cloud perangkat.',
+          'Pindai ke PDF hanya meminta akses kamera browser saat pengguna mengeklik Buka kamera dan menyimpan frame tangkapan di memori tab lokal; aplikasi Android dan iOS tetap meminta nol izin kamera.',
           'Untuk membaca bahasa kebijakan lengkap bagi pengguna akhir, silakan tinjau ',
         ],
         linkAfterBullet: {
@@ -277,7 +280,7 @@ export default {
     // 43 chars (<= 60)
     title: 'Catatan Rilis Robindocs: Android, Web & iOS',
     // 141 chars (110-158)
-    description: 'Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 62 alat web di robindocs.com, dan build TestFlight internal iOS.',
+    description: 'Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 65 alat web di robindocs.com, dan build TestFlight internal iOS.',
     h1: 'Catatan rilis Robindocs',
     lead: 'Catatan rilis ini mendokumentasikan rilis produksi Android di Google Play, pencapaian platform web di robindocs.com, dan build TestFlight internal iOS. Semua tanggal mengikuti GMT+7 dan mencerminkan tag rilis serta komit repositori yang sebenarnya.',
     introLinkPrefix: 'Rincian pemasangan dan persyaratan perangkat Android yang didukung dikelola di ',
@@ -285,6 +288,19 @@ export default {
     introLinkText: 'halaman unduhan dan rincian rilis Android robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-06-dot6',
+        platform: 'Web (robindocs.com)',
+        version: 'Paket 65 alat & pembaruan UX seluler',
+        date: '2026-12-06',
+        status: 'Produksi · Aktif',
+        items: [
+          'Meluncurkan 3 alat baru lokal di browser dalam 10 bahasa (total 65 alat: 58 browser/AI + 7 konverter Office khusus RAM, ditambah 1 pusat konverter yang diperluas menjadi 33 konverter [20 ke PDF, 13 dari PDF] = 66 halaman web aktif): scan-to-pdf (kamera diminta ketat saat diklik, tidak pernah saat muat, berhenti saat ditutup/tab tersembunyi, dengan cadangan unggah foto lokal hingga 50 halaman / 100 MB, pelurusan perspektif 4 sudut, dan filter), pdf-inspector (inspeksi baca-saja 6 tab di Ringkasan, Halaman, Font, Warna, Struktur, dan Rincian ukuran dengan batas 500 halaman dan 8.000 objek plus ekspor JSON dan CSV UTF-8 BOM aman rumus), serta pdf-to-pdfa (PDF/A-2b default ISO 19005-2 dan PDF/A-3b ISO 19005-3; PDF/A-1b tidak diaktifkan).',
+          'Menerapkan jaminan ketat tanpa label palsu di pdf-to-pdfa dengan memblokir unduhan kapan pun conforms !== true; diverifikasi lewat veraPDF 1.30.4 pada 2026-12-06 terhadap 533 file sampel dengan tingkat konformitas 97,0% dan 0 label palsu (mencatat batasan RAM ponsel >50 MB dan pembatalan tanda tangan digital).',
+          'Menambahkan 11 mode tergabung di 7 alat induk dengan tautan dalam ?mode=: Balik urutan halaman (?mode=reverse) & Duplikat halaman (reorder-pdf-pages); Ubah kata sandi & Batasi izin (?mode=permissions, protect-pdf); Pisah ganjil (?mode=odd) & Pisah genap (?mode=even, split-pdf); GIF & BMP ke PDF (jpg-to-pdf); Anotasi PDF & Sisipkan tanggal hari ini (?mode=date, edit-pdf); Mode presentasi (?mode=present, pdf-reader); serta Cuplikan PDF PNG 300 DPI (?mode=screenshot, pdf-to-png).',
+          'Merombak navigasi ruang kerja dengan rel desktop 7 grup (flyout Konversi 3 kolom dan mega-flyout Semua alat 5 kolom yang dapat difilter), bilah seluler 5 tab, 58 perbaikan UX seluler serta aksesibilitas, dan pembaruan kebijakan privasi 10 bahasa yang menjelaskan penggunaan kamera browser berbasis klik sementara Android dan iOS tetap nol izin kamera.',
+        ],
+      },
       {
         id: 'web-2026-12-06',
         platform: 'Web (robindocs.com)',
@@ -360,8 +376,8 @@ export default {
   licenses: {
     // 51 chars (<= 60)
     title: 'Lisensi Sumber Terbuka Robindocs: Tumpukan Permisif',
-    // 141 chars (110-158)
-    description: 'Kebijakan perangkat lunak sumber terbuka permisif dan lisensi komponen Robindocs: PDFium, qpdf, hpvcd, DOMPurify, font OFL, dan paket web.',
+    // 155 chars (110-158)
+    description: 'Kebijakan sumber terbuka permisif dan lisensi komponen Robindocs: PDFium, qpdf, fynepdf-pdfa, hpvcd, DOMPurify, font OFL, dan paket web.',
     h1: 'Lisensi dan dependensi sumber terbuka',
     lead: 'Robindocs secara eksklusif mendistribusikan perangkat lunak sumber terbuka berlisensi permisif di bawah ketentuan BSD, MIT, Apache-2.0, zlib, Unicode, dan SIL Open Font License 1.1. Tidak ada pustaka GPL, LGPL, atau AGPL yang ditautkan ke dalam pdfcore, aplikasi seluler, maupun bundel web produksi.',
     policyHeading: 'Kebijakan distribusi khusus permisif',
@@ -391,6 +407,7 @@ export default {
           ['jbig2enc (0.32)', 'Apache-2.0', 'Pengode aritmatika MQ wilayah umum (hanya src/jbig2arith.cc; Leptonica dikecualikan)'],
           ['Zopfli (1.0.3)', 'Apache-2.0', 'Kompresi DEFLATE rasio tinggi saat pemanggil mengaktifkan mode zlib kuat'],
           ['Tabel mozilla/pdf.js (v5.4.149)', 'Apache-2.0', 'Tabel lebar glif dan metrik pengodean 14 font standar Adobe Core14'],
+          ['fynepdf-pdfa (komit e6e5976)', 'MIT / Apache-2.0', 'Konversi PDF/A-2b dan PDF/A-3b di tempat yang dikompilasi ke pdfcore WASM, dengan tabel glif/pengodean Apache-2.0 dan profil ICC sRGB terprogram MIT, memakai ulang qpdf, PDFium, lcms2, dan OpenJPEG'],
         ],
       },
       {
@@ -400,9 +417,12 @@ export default {
         rows: [
           ['Be Vietnam Pro', 'SIL OFL 1.1', 'Font antarmuka dan teks isi utama dengan dukungan diakritik Vietnam penuh'],
           ['Bricolage Grotesque', 'SIL OFL 1.1', 'Font judul tampilan pada judul web dan gambar Open Graph'],
-          ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', 'Paket font cadangan mesin untuk penulisan formulir PDF dan anotasi'],
+          ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', 'Paket font cadangan mesin untuk penulisan formulir PDF, anotasi, dan substitusi PDF/A muat tunda (Noto Sans, Noto Serif)'],
           ['Noto Sans JP, Noto Sans KR, Noto Sans SC', 'SIL OFL 1.1', 'Font CJK subset untuk kartu Open Graph bahasa Jepang, Korea, dan Tionghoa Sederhana'],
           ['Liberation Sans, Serif, Mono (v2.1.5)', 'SIL OFL 1.1', 'Keluarga font standar kompatibel metrik (khusus seri 2.x)'],
+          ['Arimo, Tinos, Cousine, Carlito, Caladea', 'SIL OFL 1.1', 'Paket 37 aset font pengganti PDF/A muat tunda (0 KB diunduh bila font PDF sudah tertanam; DejaVu dikecualikan)'],
+          ['DroidSansFallbackFull.ttf', 'Apache-2.0', 'Font cadangan CJK dan skrip luas muat tunda dalam paket 37 aset pengganti PDF/A'],
+          ['Adobe CMap Resources (Uni*-UCS2-[HV])', 'BSD-3-Clause', 'Tabel CMap Unicode-ke-CID untuk aksara CJK muat tunda dalam paket 37 aset pengganti PDF/A'],
           ['Material Symbols Rounded', 'Apache-2.0', 'Ikonografi UI 20 px dan 24 px di Android dan web'],
         ],
       },
@@ -429,8 +449,8 @@ export default {
   faq: {
     // 50 chars (<= 60)
     title: 'FAQ Pengembang Robindocs: Luring, Batas & Keamanan',
-    // 136 chars (110-158)
-    description: 'Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, batas file, tanda tangan inkremental, izin Android, dan verifikasi.',
+    // 149 chars (110-158)
+    description: 'Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, validasi PDF/A, batas file, tanda tangan, batas kamera, dan izin Android.',
     h1: 'Pertanyaan umum pengembang dan TI',
     lead: 'Jawaban bagi insinyur perangkat lunak, peninjau keamanan, dan administrator TI mengenai cara Robindocs menangani file lokal, memori browser, isolasi server Office, tanda tangan digital, serta izin aplikasi seluler.',
     morePrefix: 'Pertanyaan alur kerja pengguna akhir dibahas di ',
@@ -444,27 +464,32 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Alat Robindocs mana saja yang bekerja secara luring?',
-        a: 'Semua 16 alat di aplikasi Android rilis bekerja sepenuhnya luring menggunakan mesin C++ pdfcore asli, termasuk OCR aksara Latin bawaan. Hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh sekali saat penggunaan pertama. Di web, semua 55 alat browser berjalan lokal setelah halaman dimuat: pdfcore WebAssembly berjalan lokal, HEIC ke PDF mendekode secara lokal lewat 3 tingkat (createImageBitmap asli Safari, ISOBMFF + WebCodecs VideoDecoder, atau hpvcd WASM vendored muat tunda), dan Terjemahkan PDF / Ringkas PDF AI memakai AI bawaan perangkat di Chrome 138+ desktop setelah pengguna mengeklik unduh bobot model (atau beralih ke pdf-to-text maupun ocr-pdf lokal). Ketujuh alat Office ke PDF memerlukan koneksi internet ke server konversi.',
+        a: 'Semua 16 alat di aplikasi Android rilis bekerja sepenuhnya luring menggunakan mesin C++ pdfcore asli, termasuk OCR aksara Latin bawaan. Hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh sekali saat penggunaan pertama. Di web, semua 58 alat browser berjalan lokal setelah halaman dimuat: pdfcore WebAssembly berjalan lokal (PDF ke PDF/A mengunduh 0 KB font tambahan bila font sudah tertanam, atau mengambil secara tunda item yang diperlukan dari paket 37 aset pengganti), HEIC ke PDF mendekode secara lokal lewat 3 tingkat (createImageBitmap asli Safari, ISOBMFF + WebCodecs VideoDecoder, atau hpvcd WASM vendored muat tunda), dan Terjemahkan PDF / Ringkas PDF AI memakai AI bawaan perangkat di Chrome 138+ desktop setelah pengguna mengeklik unduh bobot model (atau beralih ke pdf-to-text maupun ocr-pdf lokal). Ketujuh alat Office ke PDF memerlukan koneksi internet ke server konversi.',
       },
       {
         id: 'where-files-go',
         q: 'Ke mana file pengguna pergi selama pemrosesan?',
-        a: 'Untuk 55 alat browser dan seluruh 16 alat aplikasi Android, byte PDF serta teks yang diekstrak tidak pernah meninggalkan perangkat pengguna. Saat pengguna memilih file di halaman awal alat web, file disimpan sementara di penyimpanan lokal browser hanya sampai ruang kerja editor membukanya, lalu langsung dihapus dari penyimpanan; API AI Terjemahkan dan Ringkas pada Chrome 138+ berjalan ketat di perangkat tanpa unggahan teks eksternal, dan HEIC ke PDF mendekode lokal di tab di semua 3 tingkat. Untuk 7 konverter Office (Word, Excel, PowerPoint, ODT, RTF, ODS, dan ODP ke PDF), unggahan dikirim lewat HTTPS ke server kami di Vietnam, hanya berada di RAM tanpa penulisan disk, berjalan di kontainer terisolasi tanpa akses internet, dan dihapus segera setelah permintaan selesai atau gagal.',
+        a: 'Untuk 58 alat browser dan seluruh 16 alat aplikasi Android, byte PDF, frame pindai kamera, serta teks yang diekstrak tidak pernah meninggalkan perangkat pengguna. Saat pengguna memilih file di halaman awal alat web, file disimpan sementara di penyimpanan lokal browser hanya sampai ruang kerja editor membukanya, lalu langsung dihapus dari penyimpanan; Pindai ke PDF menyimpan frame kamera di memori tab lokal, API AI Terjemahkan dan Ringkas pada Chrome 138+ berjalan ketat di perangkat tanpa unggahan teks eksternal, dan HEIC ke PDF mendekode lokal di tab di semua 3 tingkat. Untuk 7 konverter Office (Word, Excel, PowerPoint, ODT, RTF, ODS, dan ODP ke PDF), unggahan dikirim lewat HTTPS ke server kami di Vietnam, hanya berada di RAM tanpa penulisan disk, berjalan di kontainer terisolasi tanpa akses internet, dan dihapus segera setelah permintaan selesai atau gagal.',
       },
       {
         id: 'formats-and-limits',
         q: 'Apa saja format yang didukung dan batas ukuran file-nya?',
-        a: 'Alat WASM browser menerima PDF, ebook, markup, arsip ZIP, dan gambar hingga 100 MB per file (Gabung PDF dan gambar ke PDF menerima hingga 50 file dan total 100 MB). Server konversi Office menerima file .docx, .xlsx, .pptx, .odt, .rtf, .ods, dan .odp hingga 25 MB, 300 halaman, dan 60 detik untuk permintaan anonim, atau hingga 100 MB, 1.000 halaman, dan 120 detik saat masuk dengan akun XLAB atau memakai tiket berhadiah di Android. File bermakro, file Office berkait kata sandi, serta format lawas .doc, .xls, atau .ppt ditolak.',
+        a: 'Alat WASM browser menerima PDF, ebook, markup, arsip ZIP, dan gambar (termasuk GIF dan BMP di jpg-to-pdf) hingga 100 MB per file (Gabung PDF, gambar ke PDF, serta cadangan unggah foto Pindai ke PDF menerima hingga 50 file/halaman dan total 100 MB). PDF Inspector membatasi analisis baca-saja pada 500 halaman dan 8.000 objek dengan ekspor JSON serta CSV UTF-8 BOM yang aman terhadap rumus; PDF ke PDF/A memiliki catatan batas RAM ponsel >50 MB. Server konversi Office menerima file .docx, .xlsx, .pptx, .odt, .rtf, .ods, dan .odp hingga 25 MB, 300 halaman, dan 60 detik untuk permintaan anonim, atau hingga 100 MB, 1.000 halaman, dan 120 detik saat masuk dengan akun XLAB atau memakai tiket berhadiah di Android. File bermakro, file Office berkait kata sandi, serta format lawas .doc, .xls, atau .ppt ditolak.',
       },
       {
         id: 'incremental-save-signatures',
         q: 'Bagaimana Robindocs menangani tanda tangan digital yang sudah ada?',
-        a: 'Di aplikasi asli Android dan iOS, penyimpanan editan memakai mode tambah inkremental pdfcore, yang menulis perubahan setelah penanda EOF asli. Cara ini menjaga tanda tangan kriptografis sebelumnya tetap terverifikasi di validator PDF standar sembari menunjukkan bahwa file diubah setelah penandatanganan. Di alat web mandiri dan aksi tulis ulang penuh (seperti Gabung, Pisah, Kompres, atau Sensor), pembuatan PDF baru membatalkan keabsahan tanda tangan sebelumnya.',
+        a: 'Di aplikasi asli Android dan iOS, penyimpanan editan memakai mode tambah inkremental pdfcore, yang menulis perubahan setelah penanda EOF asli. Cara ini menjaga tanda tangan kriptografis sebelumnya tetap terverifikasi di validator PDF standar sembari menunjukkan bahwa file diubah setelah penandatanganan. Di alat web mandiri dan aksi tulis ulang penuh (seperti Gabung, Pisah, Kompres, Sensor, atau konversi arsip PDF/A), pembuatan PDF baru membatalkan keabsahan tanda tangan sebelumnya.',
+      },
+      {
+        id: 'pdfa-wasm-validation',
+        q: 'Bagaimana cara kerja PDF ke PDF/A di pdfcore WASM dan menghindari label konformitas palsu?',
+        a: 'pdfcore WASM menyematkan fynepdf-pdfa (MIT, komit e6e5976) untuk mengonversi file di browser menjadi PDF/A-2b (ISO 19005-2, default) atau PDF/A-3b (ISO 19005-3); PDF/A-1b tidak diaktifkan. Alat ini mengunduh 0 KB font tambahan bila font PDF sudah tertanam dan hanya mengambil secara tunda aset yang dibutuhkan dari paket 37 aset pengganti (Arimo, Tinos, Cousine, Carlito, Caladea, Noto Sans, Noto Serif di bawah SIL OFL 1.1; DroidSansFallbackFull di bawah Apache-2.0; Adobe CMap Resources di bawah BSD-3-Clause; DejaVu dikecualikan). Ekspor diblokir ketat kapan pun conforms !== true agar file yang tidak memenuhi syarat tidak pernah mendapat label PDF/A palsu; pengujian veraPDF 1.30.4 pada 2026-12-06 atas 533 file sampel menunjukkan 97,0% konformitas dan 0 label palsu.',
       },
       {
         id: 'android-permissions',
-        q: 'Mengapa aplikasi Android tidak meminta izin penyimpanan atau kamera?',
-        a: 'Robindocs untuk Android mengandalkan sepenuhnya pemilih file sistem Android (Storage Access Framework), intent Android Share Sheet, dan pemilih foto Android saat menyisipkan gambar tanda tangan atau halaman. Aplikasi tidak pernah meminta izin akses penyimpanan eksternal luas, kamera, mikrofon, lokasi, kontak, maupun ID iklan.',
+        q: 'Mengapa aplikasi Android dan iOS meminta nol izin kamera atau penyimpanan?',
+        a: 'Robindocs untuk Android dan iOS tidak menyertakan pemindaian kamera dan mengandalkan sepenuhnya pemilih file sistem (Storage Access Framework di Android), intent berbagi, dan pemilih foto sistem saat menyisipkan gambar tanda tangan atau halaman. Aplikasi seluler tidak pernah meminta izin akses penyimpanan eksternal luas, kamera, mikrofon, lokasi, kontak, maupun ID iklan. Hanya alat web Pindai ke PDF yang memakai aliran kamera browser, diminta secara ketat saat mengeklik Buka kamera (tidak pernah saat muat) dan dihentikan saat ditutup atau tab disembunyikan.',
       },
       {
         id: 'why-five-server-tools',

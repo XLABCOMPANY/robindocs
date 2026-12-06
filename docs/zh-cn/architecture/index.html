@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs 架构：WASM 与纯内存转换</title>
-<meta name="description" content="深入了解 Robindocs 如何通过 pdfcore 在本地运行 55 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。">
+<meta name="description" content="深入了解 Robindocs 如何通过 pdfcore 在本地运行 58 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/zh-cn/architecture/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs 开发者文档">
 <meta property="og:title" content="Robindocs 架构：WASM 与纯内存转换">
-<meta property="og:description" content="深入了解 Robindocs 如何通过 pdfcore 在本地运行 55 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。">
+<meta property="og:description" content="深入了解 Robindocs 如何通过 pdfcore 在本地运行 58 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/zh-cn/architecture/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs 架构：WASM 与纯内存转换">
-<meta name="twitter:description" content="深入了解 Robindocs 如何通过 pdfcore 在本地运行 55 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。">
+<meta name="twitter:description" content="深入了解 Robindocs 如何通过 pdfcore 在本地运行 58 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -108,7 +108,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/zh-cn/architecture/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/zh-cn/architecture/",
       "name": "Robindocs 架构：WASM 与纯内存转换",
-      "description": "深入了解 Robindocs 如何通过 pdfcore 在本地运行 55 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。",
+      "description": "深入了解 Robindocs 如何通过 pdfcore 在本地运行 58 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。",
       "inLanguage": "zh-CN",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -185,7 +185,7 @@
   </ol>
 </nav>
     <h1>Robindocs 系统架构</h1>
-    <p class="lead">Robindocs 根据文档格式的处理需求将执行路径划分为两条确定性管线。全部 55 个浏览器 PDF 与 Chrome AI 工具及已发布的 16 个 Android 应用工具均在设备本地运行且零文件上传；仅 7 个 Office 转 PDF 工具通过隔离的服务端内存流式转换并在完成后立即清除。</p>
+    <p class="lead">Robindocs 根据文档格式的处理需求将执行路径划分为两条确定性管线。全部 58 个浏览器 PDF 与 Chrome AI 工具及已发布的 16 个 Android 应用工具均在设备本地运行且零文件上传；仅 7 个 Office 转 PDF 工具通过隔离的服务端内存流式转换并在完成后立即清除。</p>
   </div>
 </section>
 
@@ -222,7 +222,7 @@
 
     <!-- Left Path: Local Device & Browser -->
     <rect x="16" y="16" width="408" height="378" rx="12" class="svg-panel-local"/>
-    <text x="36" y="48" class="svg-title">路径 A · 设备与浏览器（55 网页 + 16 Android）</text>
+    <text x="36" y="48" class="svg-title">路径 A · 设备与浏览器（58 网页 + 16 Android）</text>
     <text x="36" y="70" class="svg-sub">零文件上传 · 加载后支持离线运行</text>
 
     <rect x="36" y="96" width="368" height="68" rx="8" class="svg-card"/>
@@ -269,7 +269,7 @@
     <section id="pdfcore-local">
       <h2>pdfcore 如何在本地执行 PDF 操作</h2>
       <p>pdfcore 是基于补丁版 PDFium 分支（BSD-3-Clause）与 qpdf（Apache-2.0）构建并暴露稳定 C API 的 C++20 引擎。在网页端编译为 WebAssembly 运行于浏览器内存；在 Android 和 iOS 上则编译为原生 arm64 动态库。</p>
-      <ul><li>瓦片式渲染、文本搜索、表单域写入、越南语及中日韩字形排版、永久涂黑以及 AES-256 加密均在客户端进程内完成。</li><li>PDF 转 Word 解析同样在 pdfcore 本地执行，无需调用转换服务器。</li><li>在网页端，55 个工具支持单文件最高 100 MB（合并 PDF 与图片转 PDF 支持最多 50 个文件且总计 100 MB），仅受限于标签页内存。</li><li>HEIC 转 PDF 通过三层本地管线解码：Safari 原生 createImageBitmap、ISOBMFF 解析器配合 WebCodecs VideoDecoder（执行 Display P3 到 sRGB 转换），以及当原生 HEIC 与 WebCodecs HEVC 均不可用时按需加载的内嵌 hpvcd (v0.3.6) WASM 回退方案。</li><li>翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中通过内置 Translator、LanguageDetector 与 Summarizer API 于设备本地运行（仅在用户点击时下载模型权重，绝不向外部上传文本），其他浏览器回退至本地 pdf-to-text 或 ocr-pdf。</li><li>在 Android 应用中，已上线的 16 个工具全部可离线使用，仅可选的越南语 OCR 语言包和额外中日韩表单字体会在首次使用时按需下载。</li></ul>
+      <ul><li>瓦片式渲染、文本搜索、表单域写入、越南语及中日韩字形排版、永久涂黑以及 AES-256 加密均在客户端进程内完成。</li><li>PDF 转 Word 解析同样在 pdfcore 本地执行，无需调用转换服务器。</li><li>在网页端，58 个工具支持单文件最高 100 MB（合并 PDF 与图片转 PDF 支持最多 50 个文件且总计 100 MB），仅受限于标签页内存。</li><li>PDF 转 PDF/A（pdf-to-pdfa）将 fynepdf-pdfa（MIT）直接编译进 pdfcore WASM（未压缩 9.14 MB，Brotli 增量 +230 KiB），复用 qpdf、PDFium、lcms2 与 OpenJPEG 生成 PDF/A-2b（ISO 19005-2，默认）与 PDF/A-3b（ISO 19005-3；未启用 PDF/A-1b）。37 个资源的替代字体包按需懒加载（文档已嵌入字体时下载 0 KB），且只要 conforms !== true 即严格阻止下载（2026-12-06 经 veraPDF 1.30.4 测试 533 个样本文件：合规率 97.0%、误标 0 例；超过 50 MB 附带手机内存提醒）。</li><li>扫描转 PDF 仅在用户点击时请求相机权限（绝不在页面挂载时调用，关闭或隐藏标签页即停止），提供本地照片上传回退（最多 50 页 / 100 MB）、四角透视矫正与滤镜；PDF 检查器支持只读 6 标签页检测，上限 500 页与 8,000 个对象，并可导出 JSON 及防公式注入的 UTF-8 BOM CSV。</li><li>HEIC 转 PDF 通过三层本地管线解码：Safari 原生 createImageBitmap、ISOBMFF 解析器配合 WebCodecs VideoDecoder（执行 Display P3 到 sRGB 转换），以及当原生 HEIC 与 WebCodecs HEVC 均不可用时按需加载的内嵌 hpvcd (v0.3.6) WASM 回退方案。</li><li>翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中通过内置 Translator、LanguageDetector 与 Summarizer API 于设备本地运行（仅在用户点击时下载模型权重，绝不向外部上传文本），其他浏览器回退至本地 pdf-to-text 或 ocr-pdf。</li><li>在 Android 应用中，已上线的 16 个工具全部可离线使用，仅可选的越南语 OCR 语言包和额外中日韩表单字体会在首次使用时按需下载。</li></ul>
     </section>
 
     <section id="incremental-save">
@@ -282,7 +282,7 @@
             <tr><th>保存模式</th><th>适用范围</th><th>字节写入方式</th><th>签名验证表现</th></tr>
           </thead>
           <tbody>
-            <tr><td>增量追加保存</td><td>Android 与 iOS 阅读编辑器</td><td>在原始 EOF 标记之后追加改动对象及交叉引用表更新</td><td>原有签名依然可被验证，验证器会提示签名后有过修改</td></tr><tr><td>完整 PDF 重写</td><td>网页编辑器的下载、合并、拆分、压缩、涂黑</td><td>序列化输出经过清理、线性化或重新压缩的完整 PDF 流</td><td>因字节范围和对象树发生变化，先前签名将无法通过验证</td></tr>
+            <tr><td>增量追加保存</td><td>Android 与 iOS 阅读编辑器</td><td>在原始 EOF 标记之后追加改动对象及交叉引用表更新</td><td>原有签名依然可被验证，验证器会提示签名后有过修改</td></tr><tr><td>完整 PDF 重写</td><td>网页编辑器的下载、合并、拆分、压缩、涂黑、PDF/A 归档</td><td>序列化输出经过清理、线性化或符合 PDF/A 规范的完整 PDF 流</td><td>因字节范围和对象树发生变化，先前签名将无法通过验证</td></tr>
           </tbody>
         </table>
       </div>
@@ -292,7 +292,7 @@
       <h2>浏览器存储生命周期与客户端状态</h2>
       <p>网页端工具为避免远程暂存，仅在工具落地页与网页工作区交接文件的短暂过程中使用本地浏览器存储。一旦工作区将文档载入内存，临时交接记录就会立刻删除。</p>
       <ul>
-        <li>界面主题偏好、语言选择以及面向 EEA、英国和瑞士的分析同意状态保存在本地浏览器存储中。</li><li>Android 上的崩溃恢复副本保存在应用私有存储空间内，并已排除在设备云端备份之外。</li>
+        <li>界面主题偏好、语言选择以及面向 EEA、英国和瑞士的分析同意状态保存在本地浏览器存储中。</li><li>Android 上的崩溃恢复副本保存在应用私有存储空间内，并已排除在设备云端备份之外。</li><li>扫描转 PDF 仅在用户点击“打开相机”时才请求浏览器相机访问权限，并将拍摄帧保留在当前标签页本地内存中；Android 与 iOS 应用仍保持零相机权限需求。</li>
         <li>面向终端用户的完整政策文本，请查阅 <a href="https://robindocs.com/zh-cn/privacy">已公布的 Robindocs 数据隐私声明</a>。</li>
       </ul>
     </section>

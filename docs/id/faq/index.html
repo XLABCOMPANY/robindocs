@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQ Pengembang Robindocs: Luring, Batas &amp; Keamanan</title>
-<meta name="description" content="Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, batas file, tanda tangan inkremental, izin Android, dan verifikasi.">
+<meta name="description" content="Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, validasi PDF/A, batas file, tanda tangan, batas kamera, dan izin Android.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/id/faq/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dokumentasi Pengembang Robindocs">
 <meta property="og:title" content="FAQ Pengembang Robindocs: Luring, Batas &amp; Keamanan">
-<meta property="og:description" content="Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, batas file, tanda tangan inkremental, izin Android, dan verifikasi.">
+<meta property="og:description" content="Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, validasi PDF/A, batas file, tanda tangan, batas kamera, dan izin Android.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/id/faq/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FAQ Pengembang Robindocs: Luring, Batas &amp; Keamanan">
-<meta name="twitter:description" content="Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, batas file, tanda tangan inkremental, izin Android, dan verifikasi.">
+<meta name="twitter:description" content="Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, validasi PDF/A, batas file, tanda tangan, batas kamera, dan izin Android.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/id/faq/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/id/faq/",
       "name": "FAQ Pengembang Robindocs: Luring, Batas & Keamanan",
-      "description": "Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, batas file, tanda tangan inkremental, izin Android, dan verifikasi.",
+      "description": "Jawaban teknis tentang alat luring Robindocs, penyimpanan browser, validasi PDF/A, batas file, tanda tangan, batas kamera, dan izin Android.",
       "inLanguage": "id",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -131,7 +131,7 @@
           "name": "Alat Robindocs mana saja yang bekerja secara luring?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Semua 16 alat di aplikasi Android rilis bekerja sepenuhnya luring menggunakan mesin C++ pdfcore asli, termasuk OCR aksara Latin bawaan. Hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh sekali saat penggunaan pertama. Di web, semua 55 alat browser berjalan lokal setelah halaman dimuat: pdfcore WebAssembly berjalan lokal, HEIC ke PDF mendekode secara lokal lewat 3 tingkat (createImageBitmap asli Safari, ISOBMFF + WebCodecs VideoDecoder, atau hpvcd WASM vendored muat tunda), dan Terjemahkan PDF / Ringkas PDF AI memakai AI bawaan perangkat di Chrome 138+ desktop setelah pengguna mengeklik unduh bobot model (atau beralih ke pdf-to-text maupun ocr-pdf lokal). Ketujuh alat Office ke PDF memerlukan koneksi internet ke server konversi."
+            "text": "Semua 16 alat di aplikasi Android rilis bekerja sepenuhnya luring menggunakan mesin C++ pdfcore asli, termasuk OCR aksara Latin bawaan. Hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh sekali saat penggunaan pertama. Di web, semua 58 alat browser berjalan lokal setelah halaman dimuat: pdfcore WebAssembly berjalan lokal (PDF ke PDF/A mengunduh 0 KB font tambahan bila font sudah tertanam, atau mengambil secara tunda item yang diperlukan dari paket 37 aset pengganti), HEIC ke PDF mendekode secara lokal lewat 3 tingkat (createImageBitmap asli Safari, ISOBMFF + WebCodecs VideoDecoder, atau hpvcd WASM vendored muat tunda), dan Terjemahkan PDF / Ringkas PDF AI memakai AI bawaan perangkat di Chrome 138+ desktop setelah pengguna mengeklik unduh bobot model (atau beralih ke pdf-to-text maupun ocr-pdf lokal). Ketujuh alat Office ke PDF memerlukan koneksi internet ke server konversi."
           }
         },
         {
@@ -139,7 +139,7 @@
           "name": "Ke mana file pengguna pergi selama pemrosesan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Untuk 55 alat browser dan seluruh 16 alat aplikasi Android, byte PDF serta teks yang diekstrak tidak pernah meninggalkan perangkat pengguna. Saat pengguna memilih file di halaman awal alat web, file disimpan sementara di penyimpanan lokal browser hanya sampai ruang kerja editor membukanya, lalu langsung dihapus dari penyimpanan; API AI Terjemahkan dan Ringkas pada Chrome 138+ berjalan ketat di perangkat tanpa unggahan teks eksternal, dan HEIC ke PDF mendekode lokal di tab di semua 3 tingkat. Untuk 7 konverter Office (Word, Excel, PowerPoint, ODT, RTF, ODS, dan ODP ke PDF), unggahan dikirim lewat HTTPS ke server kami di Vietnam, hanya berada di RAM tanpa penulisan disk, berjalan di kontainer terisolasi tanpa akses internet, dan dihapus segera setelah permintaan selesai atau gagal."
+            "text": "Untuk 58 alat browser dan seluruh 16 alat aplikasi Android, byte PDF, frame pindai kamera, serta teks yang diekstrak tidak pernah meninggalkan perangkat pengguna. Saat pengguna memilih file di halaman awal alat web, file disimpan sementara di penyimpanan lokal browser hanya sampai ruang kerja editor membukanya, lalu langsung dihapus dari penyimpanan; Pindai ke PDF menyimpan frame kamera di memori tab lokal, API AI Terjemahkan dan Ringkas pada Chrome 138+ berjalan ketat di perangkat tanpa unggahan teks eksternal, dan HEIC ke PDF mendekode lokal di tab di semua 3 tingkat. Untuk 7 konverter Office (Word, Excel, PowerPoint, ODT, RTF, ODS, dan ODP ke PDF), unggahan dikirim lewat HTTPS ke server kami di Vietnam, hanya berada di RAM tanpa penulisan disk, berjalan di kontainer terisolasi tanpa akses internet, dan dihapus segera setelah permintaan selesai atau gagal."
           }
         },
         {
@@ -147,7 +147,7 @@
           "name": "Apa saja format yang didukung dan batas ukuran file-nya?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Alat WASM browser menerima PDF, ebook, markup, arsip ZIP, dan gambar hingga 100 MB per file (Gabung PDF dan gambar ke PDF menerima hingga 50 file dan total 100 MB). Server konversi Office menerima file .docx, .xlsx, .pptx, .odt, .rtf, .ods, dan .odp hingga 25 MB, 300 halaman, dan 60 detik untuk permintaan anonim, atau hingga 100 MB, 1.000 halaman, dan 120 detik saat masuk dengan akun XLAB atau memakai tiket berhadiah di Android. File bermakro, file Office berkait kata sandi, serta format lawas .doc, .xls, atau .ppt ditolak."
+            "text": "Alat WASM browser menerima PDF, ebook, markup, arsip ZIP, dan gambar (termasuk GIF dan BMP di jpg-to-pdf) hingga 100 MB per file (Gabung PDF, gambar ke PDF, serta cadangan unggah foto Pindai ke PDF menerima hingga 50 file/halaman dan total 100 MB). PDF Inspector membatasi analisis baca-saja pada 500 halaman dan 8.000 objek dengan ekspor JSON serta CSV UTF-8 BOM yang aman terhadap rumus; PDF ke PDF/A memiliki catatan batas RAM ponsel >50 MB. Server konversi Office menerima file .docx, .xlsx, .pptx, .odt, .rtf, .ods, dan .odp hingga 25 MB, 300 halaman, dan 60 detik untuk permintaan anonim, atau hingga 100 MB, 1.000 halaman, dan 120 detik saat masuk dengan akun XLAB atau memakai tiket berhadiah di Android. File bermakro, file Office berkait kata sandi, serta format lawas .doc, .xls, atau .ppt ditolak."
           }
         },
         {
@@ -155,15 +155,23 @@
           "name": "Bagaimana Robindocs menangani tanda tangan digital yang sudah ada?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Di aplikasi asli Android dan iOS, penyimpanan editan memakai mode tambah inkremental pdfcore, yang menulis perubahan setelah penanda EOF asli. Cara ini menjaga tanda tangan kriptografis sebelumnya tetap terverifikasi di validator PDF standar sembari menunjukkan bahwa file diubah setelah penandatanganan. Di alat web mandiri dan aksi tulis ulang penuh (seperti Gabung, Pisah, Kompres, atau Sensor), pembuatan PDF baru membatalkan keabsahan tanda tangan sebelumnya."
+            "text": "Di aplikasi asli Android dan iOS, penyimpanan editan memakai mode tambah inkremental pdfcore, yang menulis perubahan setelah penanda EOF asli. Cara ini menjaga tanda tangan kriptografis sebelumnya tetap terverifikasi di validator PDF standar sembari menunjukkan bahwa file diubah setelah penandatanganan. Di alat web mandiri dan aksi tulis ulang penuh (seperti Gabung, Pisah, Kompres, Sensor, atau konversi arsip PDF/A), pembuatan PDF baru membatalkan keabsahan tanda tangan sebelumnya."
           }
         },
         {
           "@type": "Question",
-          "name": "Mengapa aplikasi Android tidak meminta izin penyimpanan atau kamera?",
+          "name": "Bagaimana cara kerja PDF ke PDF/A di pdfcore WASM dan menghindari label konformitas palsu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Robindocs untuk Android mengandalkan sepenuhnya pemilih file sistem Android (Storage Access Framework), intent Android Share Sheet, dan pemilih foto Android saat menyisipkan gambar tanda tangan atau halaman. Aplikasi tidak pernah meminta izin akses penyimpanan eksternal luas, kamera, mikrofon, lokasi, kontak, maupun ID iklan."
+            "text": "pdfcore WASM menyematkan fynepdf-pdfa (MIT, komit e6e5976) untuk mengonversi file di browser menjadi PDF/A-2b (ISO 19005-2, default) atau PDF/A-3b (ISO 19005-3); PDF/A-1b tidak diaktifkan. Alat ini mengunduh 0 KB font tambahan bila font PDF sudah tertanam dan hanya mengambil secara tunda aset yang dibutuhkan dari paket 37 aset pengganti (Arimo, Tinos, Cousine, Carlito, Caladea, Noto Sans, Noto Serif di bawah SIL OFL 1.1; DroidSansFallbackFull di bawah Apache-2.0; Adobe CMap Resources di bawah BSD-3-Clause; DejaVu dikecualikan). Ekspor diblokir ketat kapan pun conforms !== true agar file yang tidak memenuhi syarat tidak pernah mendapat label PDF/A palsu; pengujian veraPDF 1.30.4 pada 2026-12-06 atas 533 file sampel menunjukkan 97,0% konformitas dan 0 label palsu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mengapa aplikasi Android dan iOS meminta nol izin kamera atau penyimpanan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Robindocs untuk Android dan iOS tidak menyertakan pemindaian kamera dan mengandalkan sepenuhnya pemilih file sistem (Storage Access Framework di Android), intent berbagi, dan pemilih foto sistem saat menyisipkan gambar tanda tangan atau halaman. Aplikasi seluler tidak pernah meminta izin akses penyimpanan eksternal luas, kamera, mikrofon, lokasi, kontak, maupun ID iklan. Hanya alat web Pindai ke PDF yang memakai aliran kamera browser, diminta secara ketat saat mengeklik Buka kamera (tidak pernah saat muat) dan dihentikan saat ditutup atau tab disembunyikan."
           }
         },
         {
@@ -250,23 +258,27 @@
     <div class="faq-list">
       <article class="faq-item" id="offline-behavior">
   <h2>Alat Robindocs mana saja yang bekerja secara luring?</h2>
-  <p>Semua 16 alat di aplikasi Android rilis bekerja sepenuhnya luring menggunakan mesin C++ pdfcore asli, termasuk OCR aksara Latin bawaan. Hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh sekali saat penggunaan pertama. Di web, semua 55 alat browser berjalan lokal setelah halaman dimuat: pdfcore WebAssembly berjalan lokal, HEIC ke PDF mendekode secara lokal lewat 3 tingkat (createImageBitmap asli Safari, ISOBMFF + WebCodecs VideoDecoder, atau hpvcd WASM vendored muat tunda), dan Terjemahkan PDF / Ringkas PDF AI memakai AI bawaan perangkat di Chrome 138+ desktop setelah pengguna mengeklik unduh bobot model (atau beralih ke pdf-to-text maupun ocr-pdf lokal). Ketujuh alat Office ke PDF memerlukan koneksi internet ke server konversi.</p>
+  <p>Semua 16 alat di aplikasi Android rilis bekerja sepenuhnya luring menggunakan mesin C++ pdfcore asli, termasuk OCR aksara Latin bawaan. Hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh sekali saat penggunaan pertama. Di web, semua 58 alat browser berjalan lokal setelah halaman dimuat: pdfcore WebAssembly berjalan lokal (PDF ke PDF/A mengunduh 0 KB font tambahan bila font sudah tertanam, atau mengambil secara tunda item yang diperlukan dari paket 37 aset pengganti), HEIC ke PDF mendekode secara lokal lewat 3 tingkat (createImageBitmap asli Safari, ISOBMFF + WebCodecs VideoDecoder, atau hpvcd WASM vendored muat tunda), dan Terjemahkan PDF / Ringkas PDF AI memakai AI bawaan perangkat di Chrome 138+ desktop setelah pengguna mengeklik unduh bobot model (atau beralih ke pdf-to-text maupun ocr-pdf lokal). Ketujuh alat Office ke PDF memerlukan koneksi internet ke server konversi.</p>
 </article>
 <article class="faq-item" id="where-files-go">
   <h2>Ke mana file pengguna pergi selama pemrosesan?</h2>
-  <p>Untuk 55 alat browser dan seluruh 16 alat aplikasi Android, byte PDF serta teks yang diekstrak tidak pernah meninggalkan perangkat pengguna. Saat pengguna memilih file di halaman awal alat web, file disimpan sementara di penyimpanan lokal browser hanya sampai ruang kerja editor membukanya, lalu langsung dihapus dari penyimpanan; API AI Terjemahkan dan Ringkas pada Chrome 138+ berjalan ketat di perangkat tanpa unggahan teks eksternal, dan HEIC ke PDF mendekode lokal di tab di semua 3 tingkat. Untuk 7 konverter Office (Word, Excel, PowerPoint, ODT, RTF, ODS, dan ODP ke PDF), unggahan dikirim lewat HTTPS ke server kami di Vietnam, hanya berada di RAM tanpa penulisan disk, berjalan di kontainer terisolasi tanpa akses internet, dan dihapus segera setelah permintaan selesai atau gagal.</p>
+  <p>Untuk 58 alat browser dan seluruh 16 alat aplikasi Android, byte PDF, frame pindai kamera, serta teks yang diekstrak tidak pernah meninggalkan perangkat pengguna. Saat pengguna memilih file di halaman awal alat web, file disimpan sementara di penyimpanan lokal browser hanya sampai ruang kerja editor membukanya, lalu langsung dihapus dari penyimpanan; Pindai ke PDF menyimpan frame kamera di memori tab lokal, API AI Terjemahkan dan Ringkas pada Chrome 138+ berjalan ketat di perangkat tanpa unggahan teks eksternal, dan HEIC ke PDF mendekode lokal di tab di semua 3 tingkat. Untuk 7 konverter Office (Word, Excel, PowerPoint, ODT, RTF, ODS, dan ODP ke PDF), unggahan dikirim lewat HTTPS ke server kami di Vietnam, hanya berada di RAM tanpa penulisan disk, berjalan di kontainer terisolasi tanpa akses internet, dan dihapus segera setelah permintaan selesai atau gagal.</p>
 </article>
 <article class="faq-item" id="formats-and-limits">
   <h2>Apa saja format yang didukung dan batas ukuran file-nya?</h2>
-  <p>Alat WASM browser menerima PDF, ebook, markup, arsip ZIP, dan gambar hingga 100 MB per file (Gabung PDF dan gambar ke PDF menerima hingga 50 file dan total 100 MB). Server konversi Office menerima file .docx, .xlsx, .pptx, .odt, .rtf, .ods, dan .odp hingga 25 MB, 300 halaman, dan 60 detik untuk permintaan anonim, atau hingga 100 MB, 1.000 halaman, dan 120 detik saat masuk dengan akun XLAB atau memakai tiket berhadiah di Android. File bermakro, file Office berkait kata sandi, serta format lawas .doc, .xls, atau .ppt ditolak.</p>
+  <p>Alat WASM browser menerima PDF, ebook, markup, arsip ZIP, dan gambar (termasuk GIF dan BMP di jpg-to-pdf) hingga 100 MB per file (Gabung PDF, gambar ke PDF, serta cadangan unggah foto Pindai ke PDF menerima hingga 50 file/halaman dan total 100 MB). PDF Inspector membatasi analisis baca-saja pada 500 halaman dan 8.000 objek dengan ekspor JSON serta CSV UTF-8 BOM yang aman terhadap rumus; PDF ke PDF/A memiliki catatan batas RAM ponsel &gt;50 MB. Server konversi Office menerima file .docx, .xlsx, .pptx, .odt, .rtf, .ods, dan .odp hingga 25 MB, 300 halaman, dan 60 detik untuk permintaan anonim, atau hingga 100 MB, 1.000 halaman, dan 120 detik saat masuk dengan akun XLAB atau memakai tiket berhadiah di Android. File bermakro, file Office berkait kata sandi, serta format lawas .doc, .xls, atau .ppt ditolak.</p>
 </article>
 <article class="faq-item" id="incremental-save-signatures">
   <h2>Bagaimana Robindocs menangani tanda tangan digital yang sudah ada?</h2>
-  <p>Di aplikasi asli Android dan iOS, penyimpanan editan memakai mode tambah inkremental pdfcore, yang menulis perubahan setelah penanda EOF asli. Cara ini menjaga tanda tangan kriptografis sebelumnya tetap terverifikasi di validator PDF standar sembari menunjukkan bahwa file diubah setelah penandatanganan. Di alat web mandiri dan aksi tulis ulang penuh (seperti Gabung, Pisah, Kompres, atau Sensor), pembuatan PDF baru membatalkan keabsahan tanda tangan sebelumnya.</p>
+  <p>Di aplikasi asli Android dan iOS, penyimpanan editan memakai mode tambah inkremental pdfcore, yang menulis perubahan setelah penanda EOF asli. Cara ini menjaga tanda tangan kriptografis sebelumnya tetap terverifikasi di validator PDF standar sembari menunjukkan bahwa file diubah setelah penandatanganan. Di alat web mandiri dan aksi tulis ulang penuh (seperti Gabung, Pisah, Kompres, Sensor, atau konversi arsip PDF/A), pembuatan PDF baru membatalkan keabsahan tanda tangan sebelumnya.</p>
+</article>
+<article class="faq-item" id="pdfa-wasm-validation">
+  <h2>Bagaimana cara kerja PDF ke PDF/A di pdfcore WASM dan menghindari label konformitas palsu?</h2>
+  <p>pdfcore WASM menyematkan fynepdf-pdfa (MIT, komit e6e5976) untuk mengonversi file di browser menjadi PDF/A-2b (ISO 19005-2, default) atau PDF/A-3b (ISO 19005-3); PDF/A-1b tidak diaktifkan. Alat ini mengunduh 0 KB font tambahan bila font PDF sudah tertanam dan hanya mengambil secara tunda aset yang dibutuhkan dari paket 37 aset pengganti (Arimo, Tinos, Cousine, Carlito, Caladea, Noto Sans, Noto Serif di bawah SIL OFL 1.1; DroidSansFallbackFull di bawah Apache-2.0; Adobe CMap Resources di bawah BSD-3-Clause; DejaVu dikecualikan). Ekspor diblokir ketat kapan pun conforms !== true agar file yang tidak memenuhi syarat tidak pernah mendapat label PDF/A palsu; pengujian veraPDF 1.30.4 pada 2026-12-06 atas 533 file sampel menunjukkan 97,0% konformitas dan 0 label palsu.</p>
 </article>
 <article class="faq-item" id="android-permissions">
-  <h2>Mengapa aplikasi Android tidak meminta izin penyimpanan atau kamera?</h2>
-  <p>Robindocs untuk Android mengandalkan sepenuhnya pemilih file sistem Android (Storage Access Framework), intent Android Share Sheet, dan pemilih foto Android saat menyisipkan gambar tanda tangan atau halaman. Aplikasi tidak pernah meminta izin akses penyimpanan eksternal luas, kamera, mikrofon, lokasi, kontak, maupun ID iklan.</p>
+  <h2>Mengapa aplikasi Android dan iOS meminta nol izin kamera atau penyimpanan?</h2>
+  <p>Robindocs untuk Android dan iOS tidak menyertakan pemindaian kamera dan mengandalkan sepenuhnya pemilih file sistem (Storage Access Framework di Android), intent berbagi, dan pemilih foto sistem saat menyisipkan gambar tanda tangan atau halaman. Aplikasi seluler tidak pernah meminta izin akses penyimpanan eksternal luas, kamera, mikrofon, lokasi, kontak, maupun ID iklan. Hanya alat web Pindai ke PDF yang memakai aliran kamera browser, diminta secara ketat saat mengeklik Buka kamera (tidak pernah saat muat) dan dihentikan saat ditutup atau tab disembunyikan.</p>
 </article>
 <article class="faq-item" id="why-five-server-tools">
   <h2>Mengapa 7 alat Office memakai server sedangkan PDF ke Word berjalan lokal?</h2>

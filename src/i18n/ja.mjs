@@ -74,16 +74,16 @@ export default {
 
   home: {
     title: 'Robindocs 開発者ドキュメント：設計とリリース',
-    description: 'pdfcore WebAssembly による 62 の Web PDF ツール (ブラウザ 55・サーバー 7)、16 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。',
+    description: 'pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、16 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。',
     h1: 'Robindocs 開発者ドキュメント',
-    lead: 'Robindocs は、XLAB が PDFium と qpdf をベースに開発した C++20 エンジン pdfcore 上で動作する PDF ビューア・編集・変換プラットフォームです。Web 版は 10 言語対応の 62 ツールと 1 つの変換ハブ (63 ページ、31 変換) を提供し、Android 版は Google Play で 16 のオフラインツールを配信しており、iOS 版も準備中です。',
+    lead: 'Robindocs は、XLAB が PDFium と qpdf をベースに開発した C++20 エンジン pdfcore 上で動作する PDF ビューア・編集・変換プラットフォームです。Web 版は 10 言語対応の 65 ツールと 1 つの変換ハブ (66 ページ、33 変換) を提供し、Android 版は Google Play で 16 のオフラインツールを配信しており、iOS 版も準備中です。',
     actions: {
       architecture: 'システムアーキテクチャ',
       changelog: 'リリース履歴',
     },
     metricsAriaLabel: '技術仕様',
     metrics: [
-      { value: '62 + 1', label: 'Web ツール + 変換ハブ', detail: '55 ツールはブラウザ WASM/AI、7 つの Office 変換はサーバー RAM で処理' },
+      { value: '65 + 1', label: 'Web ツール + 変換ハブ', detail: '58 ツールはブラウザ WASM/AI、7 つの Office 変換はサーバー RAM で処理' },
       { value: '16', label: 'オフライン Android ツール', detail: 'Android 7.0+ (arm64-v8a)、バージョン 1.0.3 (build 7)' },
       { value: '10', label: '対応言語', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: '許容型ライセンスのみ', detail: 'BSD、MIT、Apache-2.0、zlib、SIL OFL 1.1 のみで構成' },
@@ -113,8 +113,8 @@ export default {
         {
           surface: 'Web (robindocs.com)',
           stack: 'Astro、React 19、pdfcore WebAssembly、Chrome AI',
-          execution: '55 ツールはブラウザメモリまたは Chrome AI でローカル処理 (最大 100 MB)、7 つの Office 変換はサーバー RAM で実行',
-          status: '公開中 (10 言語・各 63 ページ)',
+          execution: '58 ツールはブラウザメモリまたは Chrome AI でローカル処理 (最大 100 MB)、7 つの Office 変換はサーバー RAM で実行',
+          status: '公開中 (10 言語・各 66 ページ)',
         },
         {
           surface: 'Android (com.xlab.robindocs)',
@@ -156,7 +156,7 @@ export default {
         {
           key: 'licenses',
           title: 'オープンソースライセンス',
-          summary: 'pdfcore (PDFium、qpdf、HarfBuzz、Zopfli)、内蔵 hpvcd WASM、DOMPurify、Web パッケージ、OFL フォント、Material Symbols の許容型ライセンス全リストです。',
+          summary: 'pdfcore (PDFium、qpdf、fynepdf-pdfa、HarfBuzz、Zopfli)、内蔵 hpvcd WASM、DOMPurify、Web パッケージ、OFL/Apache/BSD フォント、Material Symbols の許容型ライセンス全リストです。',
           href: 'licenses/',
           cta: 'ライセンスを見る',
         },
@@ -177,14 +177,14 @@ export default {
 
   architecture: {
     title: 'Robindocs アーキテクチャ：WASM と RAM 変換',
-    description: '55 のブラウザ PDF ツールと 16 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。',
+    description: '58 のブラウザ PDF ツールと 16 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。',
     h1: 'Robindocs システムアーキテクチャ',
-    lead: 'Robindocs は処理する形式の要件に応じて文書実行経路を 2 つの確定的なパスに分離しています。55 のブラウザ PDF・Chrome AI ツールと公開中の 16 の Android アプリツールはアップロードなしで端末内実行され、7 つの Office から PDF への変換のみが隔離されたサーバー RAM を経由して完了後に即時削除されます。',
+    lead: 'Robindocs は処理する形式の要件に応じて文書実行経路を 2 つの確定的なパスに分離しています。58 のブラウザ PDF・Chrome AI ツールと公開中の 16 の Android アプリツールはアップロードなしで端末内実行され、7 つの Office から PDF への変換のみが隔離されたサーバー RAM を経由して完了後に即時削除されます。',
     diagram: {
       heading: '文書処理フロー',
       caption: '図 1：端末・ブラウザ内のローカル pdfcore 実行パスと、隔離された RAM 専用 Office 変換パイプラインの比較。',
       ariaLabel: 'ブラウザや Android でのローカル pdfcore 処理と、Go および Gotenberg による隔離済み Office-to-PDF RAM パイプラインを比較する構成図',
-      localTitle: 'パス A・端末とブラウザ (Web 55 + Android 16)',
+      localTitle: 'パス A・端末とブラウザ (Web 58 + Android 16)',
       localSub: 'アップロードなし・読み込み後はオフライン動作',
       localStep1: '1. ファイル入力',
       localStep1Detail: 'OS ピッカー / ブラウザドロップ (最大 100 MB)',
@@ -209,7 +209,9 @@ export default {
         bullets: [
           'タイル描画、文字検索、フォーム入力値の書き込み、日本語・中国語・韓国語・ベトナム語のグリフ整形、墨消し、AES-256 暗号化はすべてクライアントプロセス内で完結します。',
           'PDF から Word への抽出処理も変換サーバーを呼ばず、pdfcore がローカルで実行します。',
-          'Web では 55 ツールが 1 ファイル最大 100 MB (PDF 結合および画像から PDF は最大 50 ファイル・合計 100 MB) まで対応し、上限はタブのメモリ容量のみに依存します。',
+          'Web では 58 ツールが 1 ファイル最大 100 MB (PDF 結合および画像から PDF は最大 50 ファイル・合計 100 MB) まで対応し、上限はタブのメモリ容量のみに依存します。',
+          'PDF から PDF/A への変換 (pdf-to-pdfa) は fynepdf-pdfa (MIT) を pdfcore WASM へ直接組み込み（生 9.14 MB、Brotli +230 KiB）、qpdf、PDFium、lcms2、OpenJPEG を再利用して PDF/A-2b（ISO 19005-2、既定）および PDF/A-3b（ISO 19005-3、PDF/A-1b は無効）を生成します。37 点の代替フォントパックは必要時のみ遅延取得し（フォント埋め込み済みの場合は 0 KB ダウンロード）、conforms !== true の場合はダウンロードを厳格に遮断します（2026-12-06 に veraPDF 1.30.4 で 533 件を検証し、適合率 97.0%・誤ラベル 0 件。50 MB 超ではモバイル RAM 上限の注意あり）。',
+          'スキャンして PDF 作成はユーザー操作時のみカメラを要求し（マウント時は起動せず、終了やタブ非表示で停止）、ローカル写真アップロード（最大 50 ページ / 100 MB）と 4 点透視補正・フィルターを備えます。PDF インスペクターは 6 タブの読み取り専用検査を最大 500 ページ・8,000 オブジェクトまで実行し、JSON および数式インジェクション対策済み UTF-8 BOM 付き CSV で書き出せます。',
           'HEIC から PDF は 3 段階のローカルパイプラインでデコードします。Safari ネイティブの createImageBitmap、ISOBMFF パーサーと WebCodecs VideoDecoder (Display P3 から sRGB への色空間変換付き)、およびネイティブ HEIC と WebCodecs HEVC の両方が使えない場合の遅延ロード版 hpvcd (v0.3.6) WASM フォールバックに対応します。',
           'PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ の組み込み Translator、LanguageDetector、Summarizer API を用いて端末内のみで動作し（モデルの重みはユーザー操作時のみダウンロードし、本文は外部へ一切送信しません）、非対応環境ではローカルの pdf-to-text または ocr-pdf へフォールバックします。',
           'Android アプリでは公開済み 16 ツールすべてがオフラインで動作し、任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回利用時にダウンロードされます。',
@@ -223,7 +225,7 @@ export default {
         tableHead: ['方式', '使用箇所', 'バイト書き出し方法', '署名の挙動'],
         tableRows: [
           ['増分追記保存', 'Android・iOS ビューアおよびエディター', '元の EOF マーカーの後ろに変更オブジェクトと相互参照更新を追記', '既存の署名は検証可能なまま維持され、検証ツールは署名後の編集を通知'],
-          ['完全 PDF 書き直し', 'Web エディターのダウンロード、結合、分割、圧縮、墨消し', 'クリーンな線形化または再圧縮済み PDF ストリームとして出力', 'バイト範囲とオブジェクト木が変わるため、以前の署名は検証不可'],
+          ['完全 PDF 書き直し', 'Web エディターのダウンロード、結合、分割、圧縮、墨消し、PDF/A 変換', 'クリーンな線形化または PDF/A 準拠の PDF ストリームとして出力', 'バイト範囲とオブジェクト木が変わるため、以前の署名は検証不可'],
         ],
       },
       {
@@ -233,6 +235,7 @@ export default {
         bullets: [
           'テーマ設定、UI 言語選択、EEA・英国・スイスの解析同意状態はブラウザストレージにローカル保存されます。',
           'Android のクラッシュ復旧コピーはアプリ専用ストレージに保持され、端末のクラウドバックアップ対象から除外されます。',
+          'スキャンして PDF 作成はユーザーが「カメラを開く」をクリックしたときのみブラウザカメラへのアクセスを要求し、撮影したフレームをタブのローカルメモリ内にのみ保持します。Android および iOS アプリでは引き続きカメラ権限を一切要求しません。',
           '一般ユーザー向けのポリシー全文は、',
         ],
         linkAfterBullet: {
@@ -268,7 +271,7 @@ export default {
 
   changelog: {
     title: 'Robindocs 変更履歴：Android・Web・iOS リリース',
-    description: 'Google Play で公開中の Android 1.0.0〜1.0.3、robindocs.com の 62 の Web ツール、社内 iOS TestFlight ビルドのバージョン別リリース履歴です。',
+    description: 'Google Play で公開中の Android 1.0.0〜1.0.3、robindocs.com の 65 の Web ツール、社内 iOS TestFlight ビルドのバージョン別リリース履歴です。',
     h1: 'Robindocs リリース変更履歴',
     lead: 'この変更履歴には、Google Play で配信された本番 Android リリース、robindocs.com の Web プラットフォーム更新、および社内 iOS TestFlight ビルドを記録しています。日付はすべて GMT+7 基準で、実際のタグとコミットに基づいています。',
     introLinkPrefix: 'インストール手順や対応 Android 端末の要件は ',
@@ -276,6 +279,19 @@ export default {
     introLinkText: 'robindocs.com の Google Play リリース案内',
     introLinkSuffix: ' を参照してください。',
     releases: [
+      {
+        id: 'web-2026-12-06-dot6',
+        platform: 'Web (robindocs.com)',
+        version: '65 ツール構成およびモバイル UX 刷新',
+        date: '2026-12-06',
+        status: '本番公開中・稼働中',
+        items: [
+          '10 言語でブラウザローカル実行の 3 ツールを追加公開しました（計 65 ツール：ブラウザ/AI 58 ツール + RAM 専用 Office 変換 7 ツール、変換ハブ 1 ページも 33 変換 [PDF へ 20 種・PDF から 13 種] へ拡張し計 66 ページ）。scan-to-pdf（クリック時のみカメラ要求、マウント時起動なし、終了・タブ非表示で停止、ローカル写真アップロード最大 50 ページ / 100 MB・4 点透視補正・フィルター対応）、pdf-inspector（概要・ページ・フォント・色空間・構造・容量内訳の 6 タブ読み取り専用検査、上限 500 ページ / 8,000 オブジェクト、JSON および数式安全な UTF-8 BOM CSV 出力）、pdf-to-pdfa（既定 PDF/A-2b ISO 19005-2 および PDF/A-3b ISO 19005-3、PDF/A-1b 無効）を収録しています。',
+          'pdf-to-pdfa で conforms !== true の場合にダウンロードを遮断する厳格な誤ラベル防止を実装し、2026-12-06 に veraPDF 1.30.4 で 533 件を検証して適合率 97.0%・誤ラベル 0 件を確認しました（50 MB 超のスマホ RAM 制限および既存電子署名無効化の注意書きを併記）。',
+          '7 つのホストツールに ?mode= ディープリンク付きで 11 の統合モードを追加しました：ページ順反転 (?mode=reverse) とページ複製 (reorder-pdf-pages)、パスワード変更と権限制限 (?mode=permissions, protect-pdf)、奇数ページ分割 (?mode=odd) と偶数ページ分割 (?mode=even, split-pdf)、GIF・BMP から PDF (jpg-to-pdf)、PDF 注釈と今日の日付挿入 (?mode=date, edit-pdf)、プレゼンテーションモード (?mode=present, pdf-reader)、300 DPI PNG スクリーンショット (?mode=screenshot, pdf-to-png)。',
+          'ワークスペースのナビゲーションを 7 グループ構成のデスクトップレール（3 列の変換フライアウトと絞り込み可能な 5 列の「すべてのツール」メガフライアウト）と 5 タブのモバイルバーへ刷新し、モバイル・アクセシビリティ UX 改善 58 件と、Web 版のクリック限定カメラ利用および Android/iOS のカメラ権限ゼロ方針を明記した 10 言語プライバシーポリシー更新を反映しました。',
+        ],
+      },
       {
         id: 'web-2026-12-06',
         platform: 'Web (robindocs.com)',
@@ -350,7 +366,7 @@ export default {
 
   licenses: {
     title: 'Robindocs オープンソースライセンス：許容型構成',
-    description: 'PDFium、qpdf、hpvcd WASM、DOMPurify、SIL OFL フォント、Web パッケージなど、Robindocs が採用する許容型オープンソースライセンスと依存ライブラリの一覧です。',
+    description: 'PDFium、qpdf、fynepdf-pdfa、hpvcd WASM、DOMPurify、SIL OFL フォント、Web パッケージなど、Robindocs が採用する許容型オープンソースライセンス一覧です。',
     h1: 'オープンソースライセンスと依存ライブラリ',
     lead: 'Robindocs は BSD、MIT、Apache-2.0、zlib、Unicode、SIL Open Font License 1.1 といった許容型オープンソースソフトウェアのみを採用しています。pdfcore、モバイルアプリ、本番 Web バンドルのいずれにも GPL、LGPL、AGPL ライブラリは組み込んでいません。',
     policyHeading: '許容型ライセンス限定ポリシー',
@@ -380,6 +396,7 @@ export default {
           ['jbig2enc (0.32)', 'Apache-2.0', '汎用領域 MQ 算術符号化 (src/jbig2arith.cc のみ、Leptonica 除外)'],
           ['Zopfli (1.0.3)', 'Apache-2.0', '強い圧縮モード有効時の高圧縮率 DEFLATE 処理'],
           ['mozilla/pdf.js テーブル (v5.4.149)', 'Apache-2.0', 'Adobe Core14 標準フォントのグリフ幅・エンコーディング表'],
+          ['fynepdf-pdfa (commit e6e5976)', 'MIT / Apache-2.0', 'pdfcore WASM へ組み込んだインプレース PDF/A-2b・PDF/A-3b 変換（Apache-2.0 グリフ・エンコーディング表およびプログラム生成 MIT sRGB ICC プロファイルを含み、qpdf・PDFium・lcms2・OpenJPEG を再利用）'],
         ],
       },
       {
@@ -389,9 +406,12 @@ export default {
         rows: [
           ['Be Vietnam Pro', 'SIL OFL 1.1', 'ベトナム語ダイアクリティカルマークを網羅する主要 UI・本文書体'],
           ['Bricolage Grotesque', 'SIL OFL 1.1', 'Web 見出しおよび OGP 画像に使用するディスプレイ書体'],
-          ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', 'PDF フォーム記入・注釈用のエンジンフォールバックフォント'],
+          ['Noto Sans, Noto Serif, Noto Sans Devanagari', 'SIL OFL 1.1', 'PDF フォーム記入・注釈および遅延 PDF/A 代替用のエンジンフォールバックフォント (Noto Sans, Noto Serif)'],
           ['Noto Sans JP, Noto Sans KR, Noto Sans SC', 'SIL OFL 1.1', '日本語・韓国語・簡体字中国語 OGP カード用のサブセット化 CJK フォント'],
           ['Liberation Sans, Serif, Mono (v2.1.5)', 'SIL OFL 1.1', 'メトリクス互換標準フォントファミリー (2.x 系のみ使用)'],
+          ['Arimo, Tinos, Cousine, Carlito, Caladea', 'SIL OFL 1.1', '遅延ロード版 37 点 PDF/A 代替フォントパック（PDF フォント埋め込み済みの場合は 0 KB ダウンロード。DejaVu は除外）'],
+          ['DroidSansFallbackFull.ttf', 'Apache-2.0', '37 点代替フォントパックに含まれる遅延 PDF/A CJK・多言語フォールバックフォント'],
+          ['Adobe CMap Resources (Uni*-UCS2-[HV])', 'BSD-3-Clause', '37 点代替フォントパックに含まれる遅延 PDF/A CJK Unicode-to-CID CMap テーブル'],
           ['Material Symbols Rounded', 'Apache-2.0', 'Android および Web で使用する 20 px / 24 px UI アイコン'],
         ],
       },
@@ -417,7 +437,7 @@ export default {
 
   faq: {
     title: 'Robindocs 開発者 FAQ：オフライン・上限・セキュリティ',
-    description: 'Robindocs のオフライン動作範囲、ブラウザストレージ、ファイルサイズ上限、増分デジタル署名、Android の権限設計、Bot リクエスト検証に関する技術 FAQ をまとめました。',
+    description: 'Robindocs のオフライン動作範囲、ブラウザストレージ、PDF/A 検証、容量上限、増分デジタル署名、カメラ利用範囲とアプリ権限に関する技術 FAQ です。',
     h1: '開発者・IT 管理者向けよくある質問',
     lead: 'Robindocs におけるローカルファイル処理、ブラウザメモリ、Office 変換サーバーの隔離設計、デジタル署名、モバイルアプリの権限要件を評価するエンジニアやセキュリティ担当者向けの回答集です。',
     morePrefix: 'エンドユーザー向けの操作方法は ',
@@ -431,27 +451,32 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Robindocs のどのツールがオフラインで動作しますか？',
-        a: '公開中の Android アプリにある全 16 ツールは、内蔵のラテン文字 OCR を含めネイティブ pdfcore C++ エンジンにより完全オフラインで動作します。任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回使用時に一度ダウンロードされます。Web 版では、ページ読み込み後に 55 ツールがローカル動作します。pdfcore WebAssembly がローカル実行され、HEIC から PDF は 3 段階 (Safari ネイティブ createImageBitmap、ISOBMFF + WebCodecs VideoDecoder、遅延 hpvcd WASM) でローカルデコードされ、PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ でユーザー操作後にモデルを取得して端末内で動作します (非対応環境では pdf-to-text または ocr-pdf へフォールバック)。7 つの Office から PDF への変換ツールのみ変換サーバーへ接続するためインターネット環境が必要です。',
+        a: '公開中の Android アプリにある全 16 ツールは、内蔵のラテン文字 OCR を含めネイティブ pdfcore C++ エンジンにより完全オフラインで動作します。任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回使用時に一度ダウンロードされます。Web 版では、ページ読み込み後に 58 ツールがローカル動作します。pdfcore WebAssembly がローカル実行され（PDF から PDF/A 変換は文書内フォントが埋め込み済みなら追加フォントを 0 KB とし、未埋め込み時のみ 37 点の代替パックから必要分を遅延取得）、HEIC から PDF は 3 段階 (Safari ネイティブ createImageBitmap、ISOBMFF + WebCodecs VideoDecoder、遅延 hpvcd WASM) でローカルデコードされ、PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ でユーザー操作後にモデルを取得して端末内で動作します (非対応環境では pdf-to-text または ocr-pdf へフォールバック)。7 つの Office から PDF への変換ツールのみ変換サーバーへ接続するためインターネット環境が必要です。',
       },
       {
         id: 'where-files-go',
         q: '処理中にユーザーファイルはどこへ保存されますか？',
-        a: '55 のブラウザツールと Android アプリの全 16 ツールでは、PDF データや抽出テキストが端末外に出ることはありません。Web ツール紹介ページでファイルを選んだ際のみ、エディターワークスペースが開くまでの短い受け渡し用にローカルブラウザストレージへ一時保存され、読み込み完了と同時に削除されます。Chrome 138+ の翻訳・要約 AI API も端末内で完結し本文の外部送信はゼロで、HEIC から PDF も 3 層すべてタブ内でデコードされます。7 つの Office 変換 (Word、Excel、PowerPoint、ODT、RTF、ODS、ODP から PDF) では、HTTPS 経由でベトナム国内サーバーへ送信され、ディスクに一切書き込まず RAM 内だけで処理され、外部通信遮断コンテナでの変換完了または失敗と同時にメモリから消去されます。',
+        a: '58 のブラウザツールと Android アプリの全 16 ツールでは、PDF データ、カメラスキャンフレーム、抽出テキストが端末外に出ることはありません。Web ツール紹介ページでファイルを選んだ際のみ、エディターワークスペースが開くまでの短い受け渡し用にローカルブラウザストレージへ一時保存され、読み込み完了と同時に削除されます。スキャンして PDF 作成はカメラフレームをローカルのタブメモリに保持し、Chrome 138+ の翻訳・要約 AI API も端末内で完結して本文の外部送信はゼロで、HEIC から PDF も 3 層すべてタブ内でデコードされます。7 つの Office 変換 (Word、Excel、PowerPoint、ODT、RTF、ODS、ODP から PDF) では、HTTPS 経由でベトナム国内サーバーへ送信され、ディスクに一切書き込まず RAM 内だけで処理され、外部通信遮断コンテナでの変換完了または失敗と同時にメモリから消去されます。',
       },
       {
         id: 'formats-and-limits',
         q: '対応形式とファイルサイズの上限はどれくらいですか？',
-        a: 'ブラウザ WASM ツールは 1 ファイル最大 100 MB の PDF、電子書籍、マークアップ、アーカイブ、画像に対応します (PDF 結合および画像から PDF は最大 50 ファイル・合計 100 MB)。Office 変換サーバーは .docx、.xlsx、.pptx、.odt、.rtf、.ods、.odp に対応し、未ログイン時は 25 MB・300 ページ・60 秒まで、XLAB アカウントでログインした場合や Android でリワード枠を使った場合は 100 MB・1,000 ページ・120 秒まで処理できます。マクロ有効ファイル、パスワード付き Office ファイル、旧形式の .doc / .xls / .ppt は受け付けません。',
+        a: 'ブラウザ WASM ツールは 1 ファイル最大 100 MB の PDF、電子書籍、マークアップ、アーカイブ、画像 (jpg-to-pdf の GIF・BMP を含む) に対応します (PDF 結合、画像から PDF、スキャンして PDF 作成の写真アップロードは最大 50 ファイル/ページ・合計 100 MB)。PDF インスペクターは読み取り専用解析を最大 500 ページ・8,000 オブジェクトに制限し JSON および数式安全な UTF-8 BOM CSV で書き出せます。PDF から PDF/A は 50 MB 超でスマホ RAM の注意があります。Office 変換サーバーは .docx、.xlsx、.pptx、.odt、.rtf、.ods、.odp に対応し、未ログイン時は 25 MB・300 ページ・60 秒まで、XLAB アカウントでログインした場合や Android でリワード枠を使った場合は 100 MB・1,000 ページ・120 秒まで処理できます。マクロ有効ファイル、パスワード付き Office ファイル、旧形式の .doc / .xls / .ppt は受け付けません。',
       },
       {
         id: 'incremental-save-signatures',
         q: 'Robindocs は既存のデジタル署名をどのように扱いますか？',
-        a: 'Android および iOS ネイティブアプリでは、pdfcore の増分追記モードで元の EOF マーカー以降へ変更内容を書き込むため、標準的な PDF 検証ツールで以前の暗号学的署名を検証できる状態を保ちつつ署名後の編集があったことを示せます。Web 版の単体ツールおよび完全書き直しを伴う操作 (結合、分割、圧縮、墨消しなど) では新しい PDF を書き出すため、以前の署名は無効になります。',
+        a: 'Android および iOS ネイティブアプリでは、pdfcore の増分追記モードで元の EOF マーカー以降へ変更内容を書き込むため、標準的な PDF 検証ツールで以前の暗号学的署名を検証できる状態を保ちつつ署名後の編集があったことを示せます。Web 版の単体ツールおよび完全書き直しを伴う操作 (結合、分割、圧縮、墨消し、PDF/A アーカイブ変換など) では新しい PDF を書き出すため、以前の署名は無効になります。',
+      },
+      {
+        id: 'pdfa-wasm-validation',
+        q: 'pdfcore WASM の PDF/A 変換はどのように動作し、誤ラベルを防いでいますか？',
+        a: 'pdfcore WASM は fynepdf-pdfa (MIT, commit e6e5976) を組み込み、ブラウザ内で PDF/A-2b (ISO 19005-2、既定) または PDF/A-3b (ISO 19005-3) へ変換します（PDF/A-1b は無効）。文書フォントがすべて埋め込み済みなら追加ダウンロードは 0 KB で、必要な場合のみ 37 点の代替パックから不足アセットを遅延取得します（SIL OFL 1.1 の Arimo、Tinos、Cousine、Carlito、Caladea、Noto Sans、Noto Serif、Apache-2.0 の DroidSansFallbackFull、BSD-3-Clause の Adobe CMap Resources、DejaVu は除外）。conforms !== true の場合は書き出しを厳格に遮断するため非適合ファイルへ誤った PDF/A ラベルが付くことはなく、2026-12-06 の veraPDF 1.30.4 検証（533 件）では適合率 97.0%・誤ラベル 0 件でした。',
       },
       {
         id: 'android-permissions',
-        q: 'Android アプリがストレージ権限もカメラ権限も要求しないのはなぜですか？',
-        a: 'Android 版 Robindocs は、Android 標準のシステムファイルピッカー (Storage Access Framework)、Android 共有シートインテント、および署名・画像挿入時の Android フォトピッカーのみを使用します。広範な外部ストレージ読み書き権限、カメラ、マイク、位置情報、連絡先、広告 ID 権限は一切要求しません。',
+        q: 'Android・iOS アプリがカメラ権限やストレージ権限を要求しないのはなぜですか？',
+        a: 'Android および iOS 版 Robindocs にはカメラ撮影機能がなく、署名やページ画像の挿入時も OS 標準のシステムファイルピッカー (Android では Storage Access Framework)、共有インテント、システムフォトピッカーのみを使用します。広範な外部ストレージ読み書き権限、カメラ、マイク、位置情報、連絡先、広告 ID 権限は一切要求しません。ブラウザのカメラストリームを使うのは Web 版の「スキャンして PDF 作成」のみで、「カメラを開く」をクリックしたときにだけ要求し（マウント時は要求せず）、終了やタブ非表示時に停止します。',
       },
       {
         id: 'why-five-server-tools',

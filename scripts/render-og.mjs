@@ -153,7 +153,7 @@ const html = `<!doctype html>
     <div class="foot">
       <div><strong>xlabcompany.github.io/robindocs</strong> · XLAB CO.,LTD</div>
       <div class="pill-row">
-        <span class="pill">62 Web Tools</span>
+        <span class="pill">65 Web Tools</span>
         <span class="pill">16 Android Tools</span>
         <span class="pill">10 Languages</span>
       </div>

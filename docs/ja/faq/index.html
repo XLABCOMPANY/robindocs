@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs 開発者 FAQ：オフライン・上限・セキュリティ</title>
-<meta name="description" content="Robindocs のオフライン動作範囲、ブラウザストレージ、ファイルサイズ上限、増分デジタル署名、Android の権限設計、Bot リクエスト検証に関する技術 FAQ をまとめました。">
+<meta name="description" content="Robindocs のオフライン動作範囲、ブラウザストレージ、PDF/A 検証、容量上限、増分デジタル署名、カメラ利用範囲とアプリ権限に関する技術 FAQ です。">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/ja/faq/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs 開発者ドキュメント">
 <meta property="og:title" content="Robindocs 開発者 FAQ：オフライン・上限・セキュリティ">
-<meta property="og:description" content="Robindocs のオフライン動作範囲、ブラウザストレージ、ファイルサイズ上限、増分デジタル署名、Android の権限設計、Bot リクエスト検証に関する技術 FAQ をまとめました。">
+<meta property="og:description" content="Robindocs のオフライン動作範囲、ブラウザストレージ、PDF/A 検証、容量上限、増分デジタル署名、カメラ利用範囲とアプリ権限に関する技術 FAQ です。">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/ja/faq/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs 開発者 FAQ：オフライン・上限・セキュリティ">
-<meta name="twitter:description" content="Robindocs のオフライン動作範囲、ブラウザストレージ、ファイルサイズ上限、増分デジタル署名、Android の権限設計、Bot リクエスト検証に関する技術 FAQ をまとめました。">
+<meta name="twitter:description" content="Robindocs のオフライン動作範囲、ブラウザストレージ、PDF/A 検証、容量上限、増分デジタル署名、カメラ利用範囲とアプリ権限に関する技術 FAQ です。">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -108,7 +108,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/ja/faq/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/ja/faq/",
       "name": "Robindocs 開発者 FAQ：オフライン・上限・セキュリティ",
-      "description": "Robindocs のオフライン動作範囲、ブラウザストレージ、ファイルサイズ上限、増分デジタル署名、Android の権限設計、Bot リクエスト検証に関する技術 FAQ をまとめました。",
+      "description": "Robindocs のオフライン動作範囲、ブラウザストレージ、PDF/A 検証、容量上限、増分デジタル署名、カメラ利用範囲とアプリ権限に関する技術 FAQ です。",
       "inLanguage": "ja",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -129,7 +129,7 @@
           "name": "Robindocs のどのツールがオフラインで動作しますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "公開中の Android アプリにある全 16 ツールは、内蔵のラテン文字 OCR を含めネイティブ pdfcore C++ エンジンにより完全オフラインで動作します。任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回使用時に一度ダウンロードされます。Web 版では、ページ読み込み後に 55 ツールがローカル動作します。pdfcore WebAssembly がローカル実行され、HEIC から PDF は 3 段階 (Safari ネイティブ createImageBitmap、ISOBMFF + WebCodecs VideoDecoder、遅延 hpvcd WASM) でローカルデコードされ、PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ でユーザー操作後にモデルを取得して端末内で動作します (非対応環境では pdf-to-text または ocr-pdf へフォールバック)。7 つの Office から PDF への変換ツールのみ変換サーバーへ接続するためインターネット環境が必要です。"
+            "text": "公開中の Android アプリにある全 16 ツールは、内蔵のラテン文字 OCR を含めネイティブ pdfcore C++ エンジンにより完全オフラインで動作します。任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回使用時に一度ダウンロードされます。Web 版では、ページ読み込み後に 58 ツールがローカル動作します。pdfcore WebAssembly がローカル実行され（PDF から PDF/A 変換は文書内フォントが埋め込み済みなら追加フォントを 0 KB とし、未埋め込み時のみ 37 点の代替パックから必要分を遅延取得）、HEIC から PDF は 3 段階 (Safari ネイティブ createImageBitmap、ISOBMFF + WebCodecs VideoDecoder、遅延 hpvcd WASM) でローカルデコードされ、PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ でユーザー操作後にモデルを取得して端末内で動作します (非対応環境では pdf-to-text または ocr-pdf へフォールバック)。7 つの Office から PDF への変換ツールのみ変換サーバーへ接続するためインターネット環境が必要です。"
           }
         },
         {
@@ -137,7 +137,7 @@
           "name": "処理中にユーザーファイルはどこへ保存されますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "55 のブラウザツールと Android アプリの全 16 ツールでは、PDF データや抽出テキストが端末外に出ることはありません。Web ツール紹介ページでファイルを選んだ際のみ、エディターワークスペースが開くまでの短い受け渡し用にローカルブラウザストレージへ一時保存され、読み込み完了と同時に削除されます。Chrome 138+ の翻訳・要約 AI API も端末内で完結し本文の外部送信はゼロで、HEIC から PDF も 3 層すべてタブ内でデコードされます。7 つの Office 変換 (Word、Excel、PowerPoint、ODT、RTF、ODS、ODP から PDF) では、HTTPS 経由でベトナム国内サーバーへ送信され、ディスクに一切書き込まず RAM 内だけで処理され、外部通信遮断コンテナでの変換完了または失敗と同時にメモリから消去されます。"
+            "text": "58 のブラウザツールと Android アプリの全 16 ツールでは、PDF データ、カメラスキャンフレーム、抽出テキストが端末外に出ることはありません。Web ツール紹介ページでファイルを選んだ際のみ、エディターワークスペースが開くまでの短い受け渡し用にローカルブラウザストレージへ一時保存され、読み込み完了と同時に削除されます。スキャンして PDF 作成はカメラフレームをローカルのタブメモリに保持し、Chrome 138+ の翻訳・要約 AI API も端末内で完結して本文の外部送信はゼロで、HEIC から PDF も 3 層すべてタブ内でデコードされます。7 つの Office 変換 (Word、Excel、PowerPoint、ODT、RTF、ODS、ODP から PDF) では、HTTPS 経由でベトナム国内サーバーへ送信され、ディスクに一切書き込まず RAM 内だけで処理され、外部通信遮断コンテナでの変換完了または失敗と同時にメモリから消去されます。"
           }
         },
         {
@@ -145,7 +145,7 @@
           "name": "対応形式とファイルサイズの上限はどれくらいですか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ブラウザ WASM ツールは 1 ファイル最大 100 MB の PDF、電子書籍、マークアップ、アーカイブ、画像に対応します (PDF 結合および画像から PDF は最大 50 ファイル・合計 100 MB)。Office 変換サーバーは .docx、.xlsx、.pptx、.odt、.rtf、.ods、.odp に対応し、未ログイン時は 25 MB・300 ページ・60 秒まで、XLAB アカウントでログインした場合や Android でリワード枠を使った場合は 100 MB・1,000 ページ・120 秒まで処理できます。マクロ有効ファイル、パスワード付き Office ファイル、旧形式の .doc / .xls / .ppt は受け付けません。"
+            "text": "ブラウザ WASM ツールは 1 ファイル最大 100 MB の PDF、電子書籍、マークアップ、アーカイブ、画像 (jpg-to-pdf の GIF・BMP を含む) に対応します (PDF 結合、画像から PDF、スキャンして PDF 作成の写真アップロードは最大 50 ファイル/ページ・合計 100 MB)。PDF インスペクターは読み取り専用解析を最大 500 ページ・8,000 オブジェクトに制限し JSON および数式安全な UTF-8 BOM CSV で書き出せます。PDF から PDF/A は 50 MB 超でスマホ RAM の注意があります。Office 変換サーバーは .docx、.xlsx、.pptx、.odt、.rtf、.ods、.odp に対応し、未ログイン時は 25 MB・300 ページ・60 秒まで、XLAB アカウントでログインした場合や Android でリワード枠を使った場合は 100 MB・1,000 ページ・120 秒まで処理できます。マクロ有効ファイル、パスワード付き Office ファイル、旧形式の .doc / .xls / .ppt は受け付けません。"
           }
         },
         {
@@ -153,15 +153,23 @@
           "name": "Robindocs は既存のデジタル署名をどのように扱いますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Android および iOS ネイティブアプリでは、pdfcore の増分追記モードで元の EOF マーカー以降へ変更内容を書き込むため、標準的な PDF 検証ツールで以前の暗号学的署名を検証できる状態を保ちつつ署名後の編集があったことを示せます。Web 版の単体ツールおよび完全書き直しを伴う操作 (結合、分割、圧縮、墨消しなど) では新しい PDF を書き出すため、以前の署名は無効になります。"
+            "text": "Android および iOS ネイティブアプリでは、pdfcore の増分追記モードで元の EOF マーカー以降へ変更内容を書き込むため、標準的な PDF 検証ツールで以前の暗号学的署名を検証できる状態を保ちつつ署名後の編集があったことを示せます。Web 版の単体ツールおよび完全書き直しを伴う操作 (結合、分割、圧縮、墨消し、PDF/A アーカイブ変換など) では新しい PDF を書き出すため、以前の署名は無効になります。"
           }
         },
         {
           "@type": "Question",
-          "name": "Android アプリがストレージ権限もカメラ権限も要求しないのはなぜですか？",
+          "name": "pdfcore WASM の PDF/A 変換はどのように動作し、誤ラベルを防いでいますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Android 版 Robindocs は、Android 標準のシステムファイルピッカー (Storage Access Framework)、Android 共有シートインテント、および署名・画像挿入時の Android フォトピッカーのみを使用します。広範な外部ストレージ読み書き権限、カメラ、マイク、位置情報、連絡先、広告 ID 権限は一切要求しません。"
+            "text": "pdfcore WASM は fynepdf-pdfa (MIT, commit e6e5976) を組み込み、ブラウザ内で PDF/A-2b (ISO 19005-2、既定) または PDF/A-3b (ISO 19005-3) へ変換します（PDF/A-1b は無効）。文書フォントがすべて埋め込み済みなら追加ダウンロードは 0 KB で、必要な場合のみ 37 点の代替パックから不足アセットを遅延取得します（SIL OFL 1.1 の Arimo、Tinos、Cousine、Carlito、Caladea、Noto Sans、Noto Serif、Apache-2.0 の DroidSansFallbackFull、BSD-3-Clause の Adobe CMap Resources、DejaVu は除外）。conforms !== true の場合は書き出しを厳格に遮断するため非適合ファイルへ誤った PDF/A ラベルが付くことはなく、2026-12-06 の veraPDF 1.30.4 検証（533 件）では適合率 97.0%・誤ラベル 0 件でした。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Android・iOS アプリがカメラ権限やストレージ権限を要求しないのはなぜですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android および iOS 版 Robindocs にはカメラ撮影機能がなく、署名やページ画像の挿入時も OS 標準のシステムファイルピッカー (Android では Storage Access Framework)、共有インテント、システムフォトピッカーのみを使用します。広範な外部ストレージ読み書き権限、カメラ、マイク、位置情報、連絡先、広告 ID 権限は一切要求しません。ブラウザのカメラストリームを使うのは Web 版の「スキャンして PDF 作成」のみで、「カメラを開く」をクリックしたときにだけ要求し（マウント時は要求せず）、終了やタブ非表示時に停止します。"
           }
         },
         {
@@ -248,23 +256,27 @@
     <div class="faq-list">
       <article class="faq-item" id="offline-behavior">
   <h2>Robindocs のどのツールがオフラインで動作しますか？</h2>
-  <p>公開中の Android アプリにある全 16 ツールは、内蔵のラテン文字 OCR を含めネイティブ pdfcore C++ エンジンにより完全オフラインで動作します。任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回使用時に一度ダウンロードされます。Web 版では、ページ読み込み後に 55 ツールがローカル動作します。pdfcore WebAssembly がローカル実行され、HEIC から PDF は 3 段階 (Safari ネイティブ createImageBitmap、ISOBMFF + WebCodecs VideoDecoder、遅延 hpvcd WASM) でローカルデコードされ、PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ でユーザー操作後にモデルを取得して端末内で動作します (非対応環境では pdf-to-text または ocr-pdf へフォールバック)。7 つの Office から PDF への変換ツールのみ変換サーバーへ接続するためインターネット環境が必要です。</p>
+  <p>公開中の Android アプリにある全 16 ツールは、内蔵のラテン文字 OCR を含めネイティブ pdfcore C++ エンジンにより完全オフラインで動作します。任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回使用時に一度ダウンロードされます。Web 版では、ページ読み込み後に 58 ツールがローカル動作します。pdfcore WebAssembly がローカル実行され（PDF から PDF/A 変換は文書内フォントが埋め込み済みなら追加フォントを 0 KB とし、未埋め込み時のみ 37 点の代替パックから必要分を遅延取得）、HEIC から PDF は 3 段階 (Safari ネイティブ createImageBitmap、ISOBMFF + WebCodecs VideoDecoder、遅延 hpvcd WASM) でローカルデコードされ、PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ でユーザー操作後にモデルを取得して端末内で動作します (非対応環境では pdf-to-text または ocr-pdf へフォールバック)。7 つの Office から PDF への変換ツールのみ変換サーバーへ接続するためインターネット環境が必要です。</p>
 </article>
 <article class="faq-item" id="where-files-go">
   <h2>処理中にユーザーファイルはどこへ保存されますか？</h2>
-  <p>55 のブラウザツールと Android アプリの全 16 ツールでは、PDF データや抽出テキストが端末外に出ることはありません。Web ツール紹介ページでファイルを選んだ際のみ、エディターワークスペースが開くまでの短い受け渡し用にローカルブラウザストレージへ一時保存され、読み込み完了と同時に削除されます。Chrome 138+ の翻訳・要約 AI API も端末内で完結し本文の外部送信はゼロで、HEIC から PDF も 3 層すべてタブ内でデコードされます。7 つの Office 変換 (Word、Excel、PowerPoint、ODT、RTF、ODS、ODP から PDF) では、HTTPS 経由でベトナム国内サーバーへ送信され、ディスクに一切書き込まず RAM 内だけで処理され、外部通信遮断コンテナでの変換完了または失敗と同時にメモリから消去されます。</p>
+  <p>58 のブラウザツールと Android アプリの全 16 ツールでは、PDF データ、カメラスキャンフレーム、抽出テキストが端末外に出ることはありません。Web ツール紹介ページでファイルを選んだ際のみ、エディターワークスペースが開くまでの短い受け渡し用にローカルブラウザストレージへ一時保存され、読み込み完了と同時に削除されます。スキャンして PDF 作成はカメラフレームをローカルのタブメモリに保持し、Chrome 138+ の翻訳・要約 AI API も端末内で完結して本文の外部送信はゼロで、HEIC から PDF も 3 層すべてタブ内でデコードされます。7 つの Office 変換 (Word、Excel、PowerPoint、ODT、RTF、ODS、ODP から PDF) では、HTTPS 経由でベトナム国内サーバーへ送信され、ディスクに一切書き込まず RAM 内だけで処理され、外部通信遮断コンテナでの変換完了または失敗と同時にメモリから消去されます。</p>
 </article>
 <article class="faq-item" id="formats-and-limits">
   <h2>対応形式とファイルサイズの上限はどれくらいですか？</h2>
-  <p>ブラウザ WASM ツールは 1 ファイル最大 100 MB の PDF、電子書籍、マークアップ、アーカイブ、画像に対応します (PDF 結合および画像から PDF は最大 50 ファイル・合計 100 MB)。Office 変換サーバーは .docx、.xlsx、.pptx、.odt、.rtf、.ods、.odp に対応し、未ログイン時は 25 MB・300 ページ・60 秒まで、XLAB アカウントでログインした場合や Android でリワード枠を使った場合は 100 MB・1,000 ページ・120 秒まで処理できます。マクロ有効ファイル、パスワード付き Office ファイル、旧形式の .doc / .xls / .ppt は受け付けません。</p>
+  <p>ブラウザ WASM ツールは 1 ファイル最大 100 MB の PDF、電子書籍、マークアップ、アーカイブ、画像 (jpg-to-pdf の GIF・BMP を含む) に対応します (PDF 結合、画像から PDF、スキャンして PDF 作成の写真アップロードは最大 50 ファイル/ページ・合計 100 MB)。PDF インスペクターは読み取り専用解析を最大 500 ページ・8,000 オブジェクトに制限し JSON および数式安全な UTF-8 BOM CSV で書き出せます。PDF から PDF/A は 50 MB 超でスマホ RAM の注意があります。Office 変換サーバーは .docx、.xlsx、.pptx、.odt、.rtf、.ods、.odp に対応し、未ログイン時は 25 MB・300 ページ・60 秒まで、XLAB アカウントでログインした場合や Android でリワード枠を使った場合は 100 MB・1,000 ページ・120 秒まで処理できます。マクロ有効ファイル、パスワード付き Office ファイル、旧形式の .doc / .xls / .ppt は受け付けません。</p>
 </article>
 <article class="faq-item" id="incremental-save-signatures">
   <h2>Robindocs は既存のデジタル署名をどのように扱いますか？</h2>
-  <p>Android および iOS ネイティブアプリでは、pdfcore の増分追記モードで元の EOF マーカー以降へ変更内容を書き込むため、標準的な PDF 検証ツールで以前の暗号学的署名を検証できる状態を保ちつつ署名後の編集があったことを示せます。Web 版の単体ツールおよび完全書き直しを伴う操作 (結合、分割、圧縮、墨消しなど) では新しい PDF を書き出すため、以前の署名は無効になります。</p>
+  <p>Android および iOS ネイティブアプリでは、pdfcore の増分追記モードで元の EOF マーカー以降へ変更内容を書き込むため、標準的な PDF 検証ツールで以前の暗号学的署名を検証できる状態を保ちつつ署名後の編集があったことを示せます。Web 版の単体ツールおよび完全書き直しを伴う操作 (結合、分割、圧縮、墨消し、PDF/A アーカイブ変換など) では新しい PDF を書き出すため、以前の署名は無効になります。</p>
+</article>
+<article class="faq-item" id="pdfa-wasm-validation">
+  <h2>pdfcore WASM の PDF/A 変換はどのように動作し、誤ラベルを防いでいますか？</h2>
+  <p>pdfcore WASM は fynepdf-pdfa (MIT, commit e6e5976) を組み込み、ブラウザ内で PDF/A-2b (ISO 19005-2、既定) または PDF/A-3b (ISO 19005-3) へ変換します（PDF/A-1b は無効）。文書フォントがすべて埋め込み済みなら追加ダウンロードは 0 KB で、必要な場合のみ 37 点の代替パックから不足アセットを遅延取得します（SIL OFL 1.1 の Arimo、Tinos、Cousine、Carlito、Caladea、Noto Sans、Noto Serif、Apache-2.0 の DroidSansFallbackFull、BSD-3-Clause の Adobe CMap Resources、DejaVu は除外）。conforms !== true の場合は書き出しを厳格に遮断するため非適合ファイルへ誤った PDF/A ラベルが付くことはなく、2026-12-06 の veraPDF 1.30.4 検証（533 件）では適合率 97.0%・誤ラベル 0 件でした。</p>
 </article>
 <article class="faq-item" id="android-permissions">
-  <h2>Android アプリがストレージ権限もカメラ権限も要求しないのはなぜですか？</h2>
-  <p>Android 版 Robindocs は、Android 標準のシステムファイルピッカー (Storage Access Framework)、Android 共有シートインテント、および署名・画像挿入時の Android フォトピッカーのみを使用します。広範な外部ストレージ読み書き権限、カメラ、マイク、位置情報、連絡先、広告 ID 権限は一切要求しません。</p>
+  <h2>Android・iOS アプリがカメラ権限やストレージ権限を要求しないのはなぜですか？</h2>
+  <p>Android および iOS 版 Robindocs にはカメラ撮影機能がなく、署名やページ画像の挿入時も OS 標準のシステムファイルピッカー (Android では Storage Access Framework)、共有インテント、システムフォトピッカーのみを使用します。広範な外部ストレージ読み書き権限、カメラ、マイク、位置情報、連絡先、広告 ID 権限は一切要求しません。ブラウザのカメラストリームを使うのは Web 版の「スキャンして PDF 作成」のみで、「カメラを開く」をクリックしたときにだけ要求し（マウント時は要求せず）、終了やタブ非表示時に停止します。</p>
 </article>
 <article class="faq-item" id="why-five-server-tools">
   <h2>PDF から Word はローカル実行なのに、7 つの Office ツールだけサーバーを使うのはなぜですか？</h2>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catatan Rilis Robindocs: Android, Web &amp; iOS</title>
-<meta name="description" content="Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 62 alat web di robindocs.com, dan build TestFlight internal iOS.">
+<meta name="description" content="Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 65 alat web di robindocs.com, dan build TestFlight internal iOS.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/id/changelog/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/changelog/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/changelog/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dokumentasi Pengembang Robindocs">
 <meta property="og:title" content="Catatan Rilis Robindocs: Android, Web &amp; iOS">
-<meta property="og:description" content="Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 62 alat web di robindocs.com, dan build TestFlight internal iOS.">
+<meta property="og:description" content="Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 65 alat web di robindocs.com, dan build TestFlight internal iOS.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/id/changelog/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Catatan Rilis Robindocs: Android, Web &amp; iOS">
-<meta name="twitter:description" content="Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 62 alat web di robindocs.com, dan build TestFlight internal iOS.">
+<meta name="twitter:description" content="Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 65 alat web di robindocs.com, dan build TestFlight internal iOS.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/id/changelog/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/id/changelog/",
       "name": "Catatan Rilis Robindocs: Android, Web & iOS",
-      "description": "Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 62 alat web di robindocs.com, dan build TestFlight internal iOS.",
+      "description": "Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 65 alat web di robindocs.com, dan build TestFlight internal iOS.",
       "inLanguage": "id",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -193,7 +193,18 @@
 <section class="doc-section">
   <div class="wrap">
     <div class="release-list">
-      <section class="release-entry" id="web-2026-12-06" aria-labelledby="web-2026-12-06-h">
+      <section class="release-entry" id="web-2026-12-06-dot6" aria-labelledby="web-2026-12-06-dot6-h">
+  <div class="release-side">
+    <span class="release-platform">Web (robindocs.com)</span>
+    <span class="release-date"><time datetime="2026-12-06">2026-12-06</time></span>
+    <span class="release-status">Produksi · Aktif</span>
+  </div>
+  <div>
+    <h2 id="web-2026-12-06-dot6-h">Paket 65 alat &amp; pembaruan UX seluler</h2>
+    <ul><li>Meluncurkan 3 alat baru lokal di browser dalam 10 bahasa (total 65 alat: 58 browser/AI + 7 konverter Office khusus RAM, ditambah 1 pusat konverter yang diperluas menjadi 33 konverter [20 ke PDF, 13 dari PDF] = 66 halaman web aktif): scan-to-pdf (kamera diminta ketat saat diklik, tidak pernah saat muat, berhenti saat ditutup/tab tersembunyi, dengan cadangan unggah foto lokal hingga 50 halaman / 100 MB, pelurusan perspektif 4 sudut, dan filter), pdf-inspector (inspeksi baca-saja 6 tab di Ringkasan, Halaman, Font, Warna, Struktur, dan Rincian ukuran dengan batas 500 halaman dan 8.000 objek plus ekspor JSON dan CSV UTF-8 BOM aman rumus), serta pdf-to-pdfa (PDF/A-2b default ISO 19005-2 dan PDF/A-3b ISO 19005-3; PDF/A-1b tidak diaktifkan).</li><li>Menerapkan jaminan ketat tanpa label palsu di pdf-to-pdfa dengan memblokir unduhan kapan pun conforms !== true; diverifikasi lewat veraPDF 1.30.4 pada 2026-12-06 terhadap 533 file sampel dengan tingkat konformitas 97,0% dan 0 label palsu (mencatat batasan RAM ponsel &gt;50 MB dan pembatalan tanda tangan digital).</li><li>Menambahkan 11 mode tergabung di 7 alat induk dengan tautan dalam ?mode=: Balik urutan halaman (?mode=reverse) &amp; Duplikat halaman (reorder-pdf-pages); Ubah kata sandi &amp; Batasi izin (?mode=permissions, protect-pdf); Pisah ganjil (?mode=odd) &amp; Pisah genap (?mode=even, split-pdf); GIF &amp; BMP ke PDF (jpg-to-pdf); Anotasi PDF &amp; Sisipkan tanggal hari ini (?mode=date, edit-pdf); Mode presentasi (?mode=present, pdf-reader); serta Cuplikan PDF PNG 300 DPI (?mode=screenshot, pdf-to-png).</li><li>Merombak navigasi ruang kerja dengan rel desktop 7 grup (flyout Konversi 3 kolom dan mega-flyout Semua alat 5 kolom yang dapat difilter), bilah seluler 5 tab, 58 perbaikan UX seluler serta aksesibilitas, dan pembaruan kebijakan privasi 10 bahasa yang menjelaskan penggunaan kamera browser berbasis klik sementara Android dan iOS tetap nol izin kamera.</li></ul>
+  </div>
+</section>
+<section class="release-entry" id="web-2026-12-06" aria-labelledby="web-2026-12-06-h">
   <div class="release-side">
     <span class="release-platform">Web (robindocs.com)</span>
     <span class="release-date"><time datetime="2026-12-06">2026-12-06</time></span>

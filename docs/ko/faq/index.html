@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs 개발자 FAQ: 오프라인·제한·보안</title>
-<meta name="description" content="Robindocs의 오프라인 지원 범위, 브라우저 저장소 수명 주기, 파일 크기 제한, 증분 PDF 서명, Android 권한 설계 및 봇 무결성 검증에 관한 기술 FAQ입니다.">
+<meta name="description" content="Robindocs의 오프라인 지원 범위, 브라우저 저장소, PDF/A 검증, 파일 크기 제한, 증분 PDF 서명, 카메라 경계 및 앱 권한에 관한 기술 FAQ입니다.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/ko/faq/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/faq/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/faq/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs 개발자 문서">
 <meta property="og:title" content="Robindocs 개발자 FAQ: 오프라인·제한·보안">
-<meta property="og:description" content="Robindocs의 오프라인 지원 범위, 브라우저 저장소 수명 주기, 파일 크기 제한, 증분 PDF 서명, Android 권한 설계 및 봇 무결성 검증에 관한 기술 FAQ입니다.">
+<meta property="og:description" content="Robindocs의 오프라인 지원 범위, 브라우저 저장소, PDF/A 검증, 파일 크기 제한, 증분 PDF 서명, 카메라 경계 및 앱 권한에 관한 기술 FAQ입니다.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/ko/faq/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs 개발자 FAQ: 오프라인·제한·보안">
-<meta name="twitter:description" content="Robindocs의 오프라인 지원 범위, 브라우저 저장소 수명 주기, 파일 크기 제한, 증분 PDF 서명, Android 권한 설계 및 봇 무결성 검증에 관한 기술 FAQ입니다.">
+<meta name="twitter:description" content="Robindocs의 오프라인 지원 범위, 브라우저 저장소, PDF/A 검증, 파일 크기 제한, 증분 PDF 서명, 카메라 경계 및 앱 권한에 관한 기술 FAQ입니다.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -108,7 +108,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/ko/faq/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/ko/faq/",
       "name": "Robindocs 개발자 FAQ: 오프라인·제한·보안",
-      "description": "Robindocs의 오프라인 지원 범위, 브라우저 저장소 수명 주기, 파일 크기 제한, 증분 PDF 서명, Android 권한 설계 및 봇 무결성 검증에 관한 기술 FAQ입니다.",
+      "description": "Robindocs의 오프라인 지원 범위, 브라우저 저장소, PDF/A 검증, 파일 크기 제한, 증분 PDF 서명, 카메라 경계 및 앱 권한에 관한 기술 FAQ입니다.",
       "inLanguage": "ko",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -129,7 +129,7 @@
           "name": "Robindocs의 어떤 도구들이 오프라인으로 작동하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "출시된 Android 앱의 16개 도구 전체는 내장 라틴 OCR을 포함해 네이티브 pdfcore C++ 엔진으로 완전 오프라인 작동합니다. 선택 기능인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 다운로드됩니다. 웹에서는 페이지를 불러온 뒤 55개 브라우저 도구가 로컬로 실행됩니다. pdfcore WebAssembly가 로컬에서 동작하며, HEIC-to-PDF는 3단계(Safari 네이티브 createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, 지연 내장 hpvcd WASM)로 로컬 디코딩되고, PDF 번역 및 AI PDF 요약은 데스크톱 Chrome 138+에서 사용자 클릭 후 모델 가중치를 내려받아 기기 내에서 실행됩니다(그 외에는 로컬 pdf-to-text 또는 ocr-pdf로 대체). 7개 Office-to-PDF 도구만 변환 서버에 연결하기 위해 인터넷 연결이 필요합니다."
+            "text": "출시된 Android 앱의 16개 도구 전체는 내장 라틴 OCR을 포함해 네이티브 pdfcore C++ 엔진으로 완전 오프라인 작동합니다. 선택 기능인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 다운로드됩니다. 웹에서는 페이지를 불러온 뒤 58개 브라우저 도구가 로컬로 실행됩니다. pdfcore WebAssembly가 로컬에서 동작하며(PDF를 PDF/A로 변환은 글꼴이 이미 포함된 경우 추가 글꼴 0 KB를 다운로드하고, 누락된 경우에만 37개 리소스 대체 팩에서 필요한 항목을 지연 가져옴), HEIC-to-PDF는 3단계(Safari 네이티브 createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, 지연 내장 hpvcd WASM)로 로컬 디코딩되고, PDF 번역 및 AI PDF 요약은 데스크톱 Chrome 138+에서 사용자 클릭 후 모델 가중치를 내려받아 기기 내에서 실행됩니다(그 외에는 로컬 pdf-to-text 또는 ocr-pdf로 대체). 7개 Office-to-PDF 도구만 변환 서버에 연결하기 위해 인터넷 연결이 필요합니다."
           }
         },
         {
@@ -137,7 +137,7 @@
           "name": "처리하는 동안 사용자 파일은 어디로 이동하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "55개 브라우저 도구와 16개 Android 앱 도구의 경우 PDF 바이트와 추출 텍스트는 절대 사용자 기기 밖으로 나가지 않습니다. 웹 도구 소개 페이지에서 파일을 선택하면 편집기 작업 공간으로 넘겨지는 짧은 순간에만 로컬 브라우저 저장소에 보관되었다가 작업 공간이 여는 즉시 삭제됩니다. Chrome 138+ 번역·요약 AI API도 기기 내에서만 실행되어 외부 텍스트 업로드가 전혀 없으며, HEIC-to-PDF 역시 3개 계층 모두 탭 내부에서 디코딩됩니다. 7개 Office 변환기(Word, Excel, PowerPoint, ODT, RTF, ODS, ODP)는 HTTPS로 베트남 서버에 전송되어 디스크 쓰기 없이 RAM에만 머무르며, 인터넷이 차단된 격리 컨테이너에서 요청이 완료되거나 실패하는 즉시 삭제됩니다."
+            "text": "58개 브라우저 도구와 16개 Android 앱 도구의 경우 PDF 바이트, 카메라 스캔 프레임, 추출 텍스트는 절대 사용자 기기 밖으로 나가지 않습니다. 웹 도구 소개 페이지에서 파일을 선택하면 편집기 작업 공간으로 넘겨지는 짧은 순간에만 로컬 브라우저 저장소에 보관되었다가 작업 공간이 여는 즉시 삭제됩니다. 스캔하여 PDF 만들기는 카메라 프레임을 로컬 탭 메모리에 유지하며, Chrome 138+ 번역·요약 AI API도 기기 내에서만 실행되어 외부 텍스트 업로드가 전혀 없고, HEIC-to-PDF 역시 3개 계층 모두 탭 내부에서 디코딩됩니다. 7개 Office 변환기(Word, Excel, PowerPoint, ODT, RTF, ODS, ODP)는 HTTPS로 베트남 서버에 전송되어 디스크 쓰기 없이 RAM에만 머무르며, 인터넷이 차단된 격리 컨테이너에서 요청이 완료되거나 실패하는 즉시 삭제됩니다."
           }
         },
         {
@@ -145,7 +145,7 @@
           "name": "지원되는 파일 형식과 크기 제한은 어떻게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "브라우저 WASM 도구는 파일당 최대 100 MB의 PDF, 전자책, 마크업, 압축 파일 및 이미지를 지원합니다(PDF 합치기 및 이미지 PDF 변환은 최대 50개 파일, 합계 100 MB). Office 변환 서버는 .docx, .xlsx, .pptx, .odt, .rtf, .ods, .odp 파일을 비로그인 기준 최대 25 MB, 300페이지, 60초까지 처리하며, XLAB 계정 로그인 또는 Android 보상형 티켓 사용 시 최대 100 MB, 1,000페이지, 120초까지 지원합니다. 매크로 포함 파일, 암호 보호 Office 파일, 구형 .doc/.xls/.ppt 형식은 거부됩니다."
+            "text": "브라우저 WASM 도구는 파일당 최대 100 MB의 PDF, 전자책, 마크업, 압축 파일 및 이미지(jpg-to-pdf의 GIF·BMP 포함)를 지원합니다(PDF 합치기, 이미지 PDF 변환, 스캔하여 PDF 만들기의 사진 업로드는 최대 50개 파일/페이지, 합계 100 MB). PDF 검사기는 읽기 전용 분석을 500페이지 및 8,000개체로 제한하고 JSON 및 수식 안전 UTF-8 BOM CSV 내보내기를 지원하며, PDF를 PDF/A로 변환은 50 MB 초과 모바일 RAM 유의 사항이 있습니다. Office 변환 서버는 .docx, .xlsx, .pptx, .odt, .rtf, .ods, .odp 파일을 비로그인 기준 최대 25 MB, 300페이지, 60초까지 처리하며, XLAB 계정 로그인 또는 Android 보상형 티켓 사용 시 최대 100 MB, 1,000페이지, 120초까지 지원합니다. 매크로 포함 파일, 암호 보호 Office 파일, 구형 .doc/.xls/.ppt 형식은 거부됩니다."
           }
         },
         {
@@ -153,15 +153,23 @@
           "name": "Robindocs는 기존 디지털 서명을 어떻게 처리하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Android 및 iOS 네이티브 앱에서는 원본 EOF 마커 뒤에 수정 내용을 추가하는 pdfcore 증분 추가 모드로 저장하므로, 표준 PDF 검증기에서 이전 암호화 서명을 계속 검증할 수 있으며 서명 이후 문서가 수정되었음을 명확히 표시합니다. 반면 단독 웹 도구와 전체 재작성 작업(합치기, 분할, 압축, 가리기 등)에서는 새 PDF를 기록하므로 이전 서명이 무효화됩니다."
+            "text": "Android 및 iOS 네이티브 앱에서는 원본 EOF 마커 뒤에 수정 내용을 추가하는 pdfcore 증분 추가 모드로 저장하므로, 표준 PDF 검증기에서 이전 암호화 서명을 계속 검증할 수 있으며 서명 이후 문서가 수정되었음을 명확히 표시합니다. 반면 단독 웹 도구와 전체 재작성 작업(합치기, 분할, 압축, 가리기, PDF/A 보관 변환 등)에서는 새 PDF를 기록하므로 이전 서명이 무효화됩니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Android 앱이 저장공간이나 카메라 권한을 전혀 요청하지 않는 이유는 무엇인가요?",
+          "name": "pdfcore WASM에서 PDF/A 변환은 어떻게 작동하며 허위 적합 라벨을 어떻게 막나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Android용 Robindocs는 서명이나 페이지 이미지를 삽입할 때도 Android 시스템 파일 선택기(Storage Access Framework), Android 공유 시트 인텐트, Android 사진 선택기만 전적으로 사용합니다. 광범위한 외부 저장공간 접근, 카메라, 마이크, 위치, 연락처 또는 광고 ID 권한을 절대 요청하지 않습니다."
+            "text": "pdfcore WASM은 fynepdf-pdfa(MIT, commit e6e5976)를 내장해 브라우저 안에서 PDF/A-2b(ISO 19005-2, 기본값) 또는 PDF/A-3b(ISO 19005-3)로 변환하며 PDF/A-1b는 활성화하지 않습니다. 문서 글꼴이 이미 포함되어 있으면 추가 글꼴을 0 KB만 다운로드하고, 필요한 경우에만 37개 리소스 대체 팩에서 해당 항목을 지연 로드합니다(SIL OFL 1.1의 Arimo, Tinos, Cousine, Carlito, Caladea, Noto Sans, Noto Serif; Apache-2.0의 DroidSansFallbackFull; BSD-3-Clause의 Adobe CMap Resources; DejaVu는 제외). conforms !== true일 때 내보내기를 엄격히 차단해 비적합 파일에 잘못된 PDF/A 라벨이 붙지 않으며, 2026-12-06 veraPDF 1.30.4로 533개 표본 파일을 검사한 결과 적합률 97.0%, 허위 라벨 0건을 기록했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Android 및 iOS 앱이 카메라나 저장공간 권한을 전혀 요청하지 않는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android 및 iOS용 Robindocs에는 카메라 스캔 기능이 없으며, 서명이나 페이지 이미지를 삽입할 때도 시스템 파일 선택기(Android에서는 Storage Access Framework), 공유 인텐트, 시스템 사진 선택기만 전적으로 사용합니다. 모바일 앱은 광범위한 외부 저장공간 접근, 카메라, 마이크, 위치, 연락처 또는 광고 ID 권한을 절대 요청하지 않습니다. 웹의 스캔하여 PDF 만들기 도구만 브라우저 카메라 스트림을 사용하며, 카메라 열기를 클릭할 때만 요청하고(마운트 시 미요청) 닫기 또는 탭 숨김 시 즉시 중지합니다."
           }
         },
         {
@@ -248,23 +256,27 @@
     <div class="faq-list">
       <article class="faq-item" id="offline-behavior">
   <h2>Robindocs의 어떤 도구들이 오프라인으로 작동하나요?</h2>
-  <p>출시된 Android 앱의 16개 도구 전체는 내장 라틴 OCR을 포함해 네이티브 pdfcore C++ 엔진으로 완전 오프라인 작동합니다. 선택 기능인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 다운로드됩니다. 웹에서는 페이지를 불러온 뒤 55개 브라우저 도구가 로컬로 실행됩니다. pdfcore WebAssembly가 로컬에서 동작하며, HEIC-to-PDF는 3단계(Safari 네이티브 createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, 지연 내장 hpvcd WASM)로 로컬 디코딩되고, PDF 번역 및 AI PDF 요약은 데스크톱 Chrome 138+에서 사용자 클릭 후 모델 가중치를 내려받아 기기 내에서 실행됩니다(그 외에는 로컬 pdf-to-text 또는 ocr-pdf로 대체). 7개 Office-to-PDF 도구만 변환 서버에 연결하기 위해 인터넷 연결이 필요합니다.</p>
+  <p>출시된 Android 앱의 16개 도구 전체는 내장 라틴 OCR을 포함해 네이티브 pdfcore C++ 엔진으로 완전 오프라인 작동합니다. 선택 기능인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 다운로드됩니다. 웹에서는 페이지를 불러온 뒤 58개 브라우저 도구가 로컬로 실행됩니다. pdfcore WebAssembly가 로컬에서 동작하며(PDF를 PDF/A로 변환은 글꼴이 이미 포함된 경우 추가 글꼴 0 KB를 다운로드하고, 누락된 경우에만 37개 리소스 대체 팩에서 필요한 항목을 지연 가져옴), HEIC-to-PDF는 3단계(Safari 네이티브 createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, 지연 내장 hpvcd WASM)로 로컬 디코딩되고, PDF 번역 및 AI PDF 요약은 데스크톱 Chrome 138+에서 사용자 클릭 후 모델 가중치를 내려받아 기기 내에서 실행됩니다(그 외에는 로컬 pdf-to-text 또는 ocr-pdf로 대체). 7개 Office-to-PDF 도구만 변환 서버에 연결하기 위해 인터넷 연결이 필요합니다.</p>
 </article>
 <article class="faq-item" id="where-files-go">
   <h2>처리하는 동안 사용자 파일은 어디로 이동하나요?</h2>
-  <p>55개 브라우저 도구와 16개 Android 앱 도구의 경우 PDF 바이트와 추출 텍스트는 절대 사용자 기기 밖으로 나가지 않습니다. 웹 도구 소개 페이지에서 파일을 선택하면 편집기 작업 공간으로 넘겨지는 짧은 순간에만 로컬 브라우저 저장소에 보관되었다가 작업 공간이 여는 즉시 삭제됩니다. Chrome 138+ 번역·요약 AI API도 기기 내에서만 실행되어 외부 텍스트 업로드가 전혀 없으며, HEIC-to-PDF 역시 3개 계층 모두 탭 내부에서 디코딩됩니다. 7개 Office 변환기(Word, Excel, PowerPoint, ODT, RTF, ODS, ODP)는 HTTPS로 베트남 서버에 전송되어 디스크 쓰기 없이 RAM에만 머무르며, 인터넷이 차단된 격리 컨테이너에서 요청이 완료되거나 실패하는 즉시 삭제됩니다.</p>
+  <p>58개 브라우저 도구와 16개 Android 앱 도구의 경우 PDF 바이트, 카메라 스캔 프레임, 추출 텍스트는 절대 사용자 기기 밖으로 나가지 않습니다. 웹 도구 소개 페이지에서 파일을 선택하면 편집기 작업 공간으로 넘겨지는 짧은 순간에만 로컬 브라우저 저장소에 보관되었다가 작업 공간이 여는 즉시 삭제됩니다. 스캔하여 PDF 만들기는 카메라 프레임을 로컬 탭 메모리에 유지하며, Chrome 138+ 번역·요약 AI API도 기기 내에서만 실행되어 외부 텍스트 업로드가 전혀 없고, HEIC-to-PDF 역시 3개 계층 모두 탭 내부에서 디코딩됩니다. 7개 Office 변환기(Word, Excel, PowerPoint, ODT, RTF, ODS, ODP)는 HTTPS로 베트남 서버에 전송되어 디스크 쓰기 없이 RAM에만 머무르며, 인터넷이 차단된 격리 컨테이너에서 요청이 완료되거나 실패하는 즉시 삭제됩니다.</p>
 </article>
 <article class="faq-item" id="formats-and-limits">
   <h2>지원되는 파일 형식과 크기 제한은 어떻게 되나요?</h2>
-  <p>브라우저 WASM 도구는 파일당 최대 100 MB의 PDF, 전자책, 마크업, 압축 파일 및 이미지를 지원합니다(PDF 합치기 및 이미지 PDF 변환은 최대 50개 파일, 합계 100 MB). Office 변환 서버는 .docx, .xlsx, .pptx, .odt, .rtf, .ods, .odp 파일을 비로그인 기준 최대 25 MB, 300페이지, 60초까지 처리하며, XLAB 계정 로그인 또는 Android 보상형 티켓 사용 시 최대 100 MB, 1,000페이지, 120초까지 지원합니다. 매크로 포함 파일, 암호 보호 Office 파일, 구형 .doc/.xls/.ppt 형식은 거부됩니다.</p>
+  <p>브라우저 WASM 도구는 파일당 최대 100 MB의 PDF, 전자책, 마크업, 압축 파일 및 이미지(jpg-to-pdf의 GIF·BMP 포함)를 지원합니다(PDF 합치기, 이미지 PDF 변환, 스캔하여 PDF 만들기의 사진 업로드는 최대 50개 파일/페이지, 합계 100 MB). PDF 검사기는 읽기 전용 분석을 500페이지 및 8,000개체로 제한하고 JSON 및 수식 안전 UTF-8 BOM CSV 내보내기를 지원하며, PDF를 PDF/A로 변환은 50 MB 초과 모바일 RAM 유의 사항이 있습니다. Office 변환 서버는 .docx, .xlsx, .pptx, .odt, .rtf, .ods, .odp 파일을 비로그인 기준 최대 25 MB, 300페이지, 60초까지 처리하며, XLAB 계정 로그인 또는 Android 보상형 티켓 사용 시 최대 100 MB, 1,000페이지, 120초까지 지원합니다. 매크로 포함 파일, 암호 보호 Office 파일, 구형 .doc/.xls/.ppt 형식은 거부됩니다.</p>
 </article>
 <article class="faq-item" id="incremental-save-signatures">
   <h2>Robindocs는 기존 디지털 서명을 어떻게 처리하나요?</h2>
-  <p>Android 및 iOS 네이티브 앱에서는 원본 EOF 마커 뒤에 수정 내용을 추가하는 pdfcore 증분 추가 모드로 저장하므로, 표준 PDF 검증기에서 이전 암호화 서명을 계속 검증할 수 있으며 서명 이후 문서가 수정되었음을 명확히 표시합니다. 반면 단독 웹 도구와 전체 재작성 작업(합치기, 분할, 압축, 가리기 등)에서는 새 PDF를 기록하므로 이전 서명이 무효화됩니다.</p>
+  <p>Android 및 iOS 네이티브 앱에서는 원본 EOF 마커 뒤에 수정 내용을 추가하는 pdfcore 증분 추가 모드로 저장하므로, 표준 PDF 검증기에서 이전 암호화 서명을 계속 검증할 수 있으며 서명 이후 문서가 수정되었음을 명확히 표시합니다. 반면 단독 웹 도구와 전체 재작성 작업(합치기, 분할, 압축, 가리기, PDF/A 보관 변환 등)에서는 새 PDF를 기록하므로 이전 서명이 무효화됩니다.</p>
+</article>
+<article class="faq-item" id="pdfa-wasm-validation">
+  <h2>pdfcore WASM에서 PDF/A 변환은 어떻게 작동하며 허위 적합 라벨을 어떻게 막나요?</h2>
+  <p>pdfcore WASM은 fynepdf-pdfa(MIT, commit e6e5976)를 내장해 브라우저 안에서 PDF/A-2b(ISO 19005-2, 기본값) 또는 PDF/A-3b(ISO 19005-3)로 변환하며 PDF/A-1b는 활성화하지 않습니다. 문서 글꼴이 이미 포함되어 있으면 추가 글꼴을 0 KB만 다운로드하고, 필요한 경우에만 37개 리소스 대체 팩에서 해당 항목을 지연 로드합니다(SIL OFL 1.1의 Arimo, Tinos, Cousine, Carlito, Caladea, Noto Sans, Noto Serif; Apache-2.0의 DroidSansFallbackFull; BSD-3-Clause의 Adobe CMap Resources; DejaVu는 제외). conforms !== true일 때 내보내기를 엄격히 차단해 비적합 파일에 잘못된 PDF/A 라벨이 붙지 않으며, 2026-12-06 veraPDF 1.30.4로 533개 표본 파일을 검사한 결과 적합률 97.0%, 허위 라벨 0건을 기록했습니다.</p>
 </article>
 <article class="faq-item" id="android-permissions">
-  <h2>Android 앱이 저장공간이나 카메라 권한을 전혀 요청하지 않는 이유는 무엇인가요?</h2>
-  <p>Android용 Robindocs는 서명이나 페이지 이미지를 삽입할 때도 Android 시스템 파일 선택기(Storage Access Framework), Android 공유 시트 인텐트, Android 사진 선택기만 전적으로 사용합니다. 광범위한 외부 저장공간 접근, 카메라, 마이크, 위치, 연락처 또는 광고 ID 권한을 절대 요청하지 않습니다.</p>
+  <h2>Android 및 iOS 앱이 카메라나 저장공간 권한을 전혀 요청하지 않는 이유는 무엇인가요?</h2>
+  <p>Android 및 iOS용 Robindocs에는 카메라 스캔 기능이 없으며, 서명이나 페이지 이미지를 삽입할 때도 시스템 파일 선택기(Android에서는 Storage Access Framework), 공유 인텐트, 시스템 사진 선택기만 전적으로 사용합니다. 모바일 앱은 광범위한 외부 저장공간 접근, 카메라, 마이크, 위치, 연락처 또는 광고 ID 권한을 절대 요청하지 않습니다. 웹의 스캔하여 PDF 만들기 도구만 브라우저 카메라 스트림을 사용하며, 카메라 열기를 클릭할 때만 요청하고(마운트 시 미요청) 닫기 또는 탭 숨김 시 즉시 중지합니다.</p>
 </article>
 <article class="faq-item" id="why-five-server-tools">
   <h2>PDF를 Word로 변환은 로컬인데 왜 7개 Office 도구만 서버를 쓰나요?</h2>

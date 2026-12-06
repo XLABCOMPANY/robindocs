@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dokumentasi Pengembang Robindocs: Arsitektur &amp; Rilis</title>
-<meta name="description" content="Ringkasan teknis Robindocs: 62 alat PDF web (55 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
+<meta name="description" content="Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/id/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dokumentasi Pengembang Robindocs">
 <meta property="og:title" content="Dokumentasi Pengembang Robindocs: Arsitektur &amp; Rilis">
-<meta property="og:description" content="Ringkasan teknis Robindocs: 62 alat PDF web (55 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
+<meta property="og:description" content="Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/id/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dokumentasi Pengembang Robindocs: Arsitektur &amp; Rilis">
-<meta name="twitter:description" content="Ringkasan teknis Robindocs: 62 alat PDF web (55 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
+<meta name="twitter:description" content="Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/id/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/id/",
       "name": "Dokumentasi Pengembang Robindocs: Arsitektur & Rilis",
-      "description": "Ringkasan teknis Robindocs: 62 alat PDF web (55 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.",
+      "description": "Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.",
       "inLanguage": "id",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -155,7 +155,7 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Dokumentasi pengembang Robindocs</h1>
-    <p class="lead">Robindocs adalah pembaca, editor, dan konverter PDF buatan XLAB yang berjalan di atas pdfcore, mesin C++20 internal berbasis PDFium dan qpdf. Platform webnya menjalankan 62 alat PDF aktif ditambah 1 pusat konversi format (63 halaman, 31 konverter) dalam 10 bahasa, sedangkan aplikasi Android menyediakan 16 alat luring di Google Play dan versi iOS sedang disiapkan.</p>
+    <p class="lead">Robindocs adalah pembaca, editor, dan konverter PDF buatan XLAB yang berjalan di atas pdfcore, mesin C++20 internal berbasis PDFium dan qpdf. Platform webnya menjalankan 65 alat PDF aktif ditambah 1 pusat konversi format (66 halaman, 33 konverter) dalam 10 bahasa, sedangkan aplikasi Android menyediakan 16 alat luring di Google Play dan versi iOS sedang disiapkan.</p>
     <div class="action-row">
       <a class="btn btn-primary" href="../id/architecture/">Arsitektur sistem<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.xlab.robindocs&amp;referrer=utm_source%3Dxlabcompany.github.io%26utm_medium%3Dweb%26utm_campaign%3Did_home%26utm_content%3Dhero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2a1 1 0 0 1 1.5-.86l12 7.8a1 1 0 0 1 0 1.72l-12 7.8A1 1 0 0 1 6.5 19.8V4.2z"/></svg><span>Unduh app Android di Google Play</span></a>
@@ -167,9 +167,9 @@
   <div class="wrap">
     <div class="spec-strip">
       <div class="spec-cell">
-  <p class="spec-val num">62 + 1</p>
+  <p class="spec-val num">65 + 1</p>
   <p class="spec-lbl">Alat web aktif + pusat konversi</p>
-  <p class="spec-detail">55 berjalan di WASM/AI browser, 7 konverter Office berjalan di RAM server</p>
+  <p class="spec-detail">58 berjalan di WASM/AI browser, 7 konverter Office berjalan di RAM server</p>
 </div>
 <div class="spec-cell">
   <p class="spec-val num">16</p>
@@ -223,8 +223,8 @@
           <tr>
   <td><strong>Web (robindocs.com)</strong></td>
   <td>Astro, React 19, pdfcore WebAssembly, Chrome AI</td>
-  <td>55 alat berjalan lokal di memori browser atau Chrome AI (hingga 100 MB); 7 alat Office dikonversi di RAM server</td>
-  <td>Aktif (63 halaman dalam 10 bahasa)</td>
+  <td>58 alat berjalan lokal di memori browser atau Chrome AI (hingga 100 MB); 7 alat Office dikonversi di RAM server</td>
+  <td>Aktif (66 halaman dalam 10 bahasa)</td>
 </tr>
 <tr>
   <td><strong>Android (com.xlab.robindocs)</strong></td>
@@ -266,7 +266,7 @@
 <article class="doc-link-item">
   <div>
     <h3>Lisensi sumber terbuka</h3>
-    <p>Daftar lengkap komponen permisif di seluruh pdfcore (PDFium, qpdf, HarfBuzz, Zopfli), hpvcd WASM vendored, DOMPurify, paket web, font OFL, dan Material Symbols.</p>
+    <p>Daftar lengkap komponen permisif di seluruh pdfcore (PDFium, qpdf, fynepdf-pdfa, HarfBuzz, Zopfli), hpvcd WASM vendored, DOMPurify, paket web, font OFL/Apache/BSD, dan Material Symbols.</p>
   </div>
   <a class="doc-link-cta" href="../id/licenses/"><span>Lihat lisensi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </article>
