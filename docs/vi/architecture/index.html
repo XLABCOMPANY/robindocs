@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiến trúc Robindocs: pdfcore WASM &amp; RAM máy chủ</title>
-<meta name="description" content="Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 16 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.">
+<meta name="description" content="Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 52 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/vi/architecture/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tài liệu kỹ thuật Robindocs">
 <meta property="og:title" content="Kiến trúc Robindocs: pdfcore WASM &amp; RAM máy chủ">
-<meta property="og:description" content="Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 16 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.">
+<meta property="og:description" content="Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 52 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/vi/architecture/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kiến trúc Robindocs: pdfcore WASM &amp; RAM máy chủ">
-<meta name="twitter:description" content="Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 16 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.">
+<meta name="twitter:description" content="Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 52 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/vi/architecture/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/vi/architecture/",
       "name": "Kiến trúc Robindocs: pdfcore WASM & RAM máy chủ",
-      "description": "Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 16 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.",
+      "description": "Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 52 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.",
       "inLanguage": "vi",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -187,7 +187,7 @@
   </ol>
 </nav>
     <h1>Kiến trúc hệ thống Robindocs</h1>
-    <p class="lead">Robindocs tách việc xử lý tài liệu thành hai luồng xác định rõ theo yêu cầu định dạng. Toàn bộ 58 công cụ PDF và Chrome AI trên trình duyệt cùng 16 công cụ đã phát hành trên Android chạy cục bộ tại thiết bị không tải tệp lên, trong khi 7 công cụ chuyển Office sang PDF chạy qua RAM máy chủ tách biệt và xoá ngay khi xong.</p>
+    <p class="lead">Robindocs tách việc xử lý tài liệu thành hai luồng xác định rõ theo yêu cầu định dạng. Toàn bộ 58 công cụ PDF và Chrome AI trên trình duyệt cùng 52 công cụ đã phát hành trên Android chạy cục bộ tại thiết bị không tải tệp lên, trong khi 7 công cụ chuyển Office sang PDF chạy qua RAM máy chủ tách biệt và xoá ngay khi xong.</p>
   </div>
 </section>
 
@@ -224,7 +224,7 @@
 
     <!-- Left Path: Local Device & Browser -->
     <rect x="16" y="16" width="408" height="378" rx="12" class="svg-panel-local"/>
-    <text x="36" y="48" class="svg-title">Luồng A · Thiết bị &amp; Trình duyệt (58 Web + 16 Android)</text>
+    <text x="36" y="48" class="svg-title">Luồng A · Thiết bị &amp; Trình duyệt (58 Web + 45 Android)</text>
     <text x="36" y="70" class="svg-sub">Không tải lên · Chạy offline sau khi nạp</text>
 
     <rect x="36" y="96" width="368" height="68" rx="8" class="svg-card"/>
@@ -271,7 +271,7 @@
     <section id="pdfcore-local">
       <h2>Cách pdfcore thực thi tác vụ PDF cục bộ</h2>
       <p>pdfcore là engine C++20 với API C ổn định xây dựng trên nhánh PDFium tuỳ chỉnh (BSD-3-Clause) và qpdf (Apache-2.0). Trên web, engine được biên dịch sang WebAssembly chạy trong bộ nhớ trình duyệt; trên Android và iOS, engine biên dịch thành thư viện arm64 gốc.</p>
-      <ul><li>Dựng trang theo ô lưới, tìm chữ, điền biểu mẫu, định hình chữ tiếng Việt và CJK, che nội dung và mã hoá AES-256 đều chạy bên trong tiến trình máy khách.</li><li>Tính năng trích xuất PDF sang Word cũng chạy cục bộ trong pdfcore thay vì gọi máy chủ chuyển đổi.</li><li>Trên web, 58 công cụ nhận tệp tới 100 MB mỗi tài liệu (tối đa 50 tệp và tổng 100 MB cho Ghép PDF và ảnh sang PDF), chỉ giới hạn bởi RAM của tab.</li><li>PDF sang PDF/A (pdf-to-pdfa) biên dịch trực tiếp fynepdf-pdfa (MIT) vào pdfcore WASM (9,14 MB thô, +230 KiB brotli), dùng lại qpdf, PDFium, lcms2 và OpenJPEG cho chuẩn PDF/A-2b (ISO 19005-2, mặc định) và PDF/A-3b (ISO 19005-3; không bật PDF/A-1b). Công cụ tải lười bộ 37 tài nguyên font thay thế (tải 0 KB nếu PDF đã nhúng sẵn font) và chặn cứng nút tải xuống khi conforms !== true (kiểm thử veraPDF 1.30.4 ngày 2026-12-06 trên 533 tệp mẫu: đạt 97,0% tuân thủ và 0 nhãn sai; lưu ý giới hạn RAM điện thoại với tệp &gt;50 MB).</li><li>Scan sang PDF chỉ xin quyền camera khi người dùng bấm nút (không bao giờ xin lúc mở trang, tự tắt khi đóng hoặc ẩn tab), kèm phương án tải ảnh từ thiết bị (tối đa 50 trang / 100 MB) hỗ trợ căn chỉnh 4 góc phối cảnh và bộ lọc; trong khi Kiểm tra PDF (pdf-inspector) chạy chỉ đọc qua 6 tab với giới hạn 500 trang và 8.000 đối tượng cùng xuất JSON và CSV có UTF-8 BOM chống lỗi công thức.</li><li>HEIC sang PDF giải mã cục bộ qua luồng 3 tầng: createImageBitmap gốc trên Safari, bộ tách ISOBMFF kết hợp WebCodecs VideoDecoder (chuyển Display P3 sang sRGB), và nhánh dự phòng WebAssembly hpvcd (v0.3.6) lưu nội bộ tải lười khi cả HEIC gốc lẫn WebCodecs HEVC đều không khả dụng.</li><li>Dịch PDF và Tóm tắt PDF bằng AI chạy trên thiết bị ở Chrome 138+ máy tính qua các API tích hợp Translator, LanguageDetector và Summarizer (chỉ tải trọng số mô hình khi người dùng bấm và không gửi văn bản ra ngoài), đồng thời có phương án dự phòng sang pdf-to-text hoặc ocr-pdf trên trình duyệt khác.</li><li>Trong ứng dụng Android, cả 16 công cụ đều chạy offline; chỉ có gói OCR tiếng Việt tuỳ chọn và bộ phông biểu mẫu CJK mở rộng tải một lần ở lần dùng đầu.</li></ul>
+      <ul><li>Dựng trang theo ô lưới, tìm chữ, điền biểu mẫu, định hình chữ tiếng Việt và CJK, che nội dung và mã hoá AES-256 đều chạy bên trong tiến trình máy khách.</li><li>Tính năng trích xuất PDF sang Word cũng chạy cục bộ trong pdfcore thay vì gọi máy chủ chuyển đổi.</li><li>Trên web, 58 công cụ nhận tệp tới 100 MB mỗi tài liệu (tối đa 50 tệp và tổng 100 MB cho Ghép PDF và ảnh sang PDF), chỉ giới hạn bởi RAM của tab.</li><li>PDF sang PDF/A (pdf-to-pdfa) biên dịch trực tiếp fynepdf-pdfa (MIT) vào pdfcore WASM (9,14 MB thô, +230 KiB brotli), dùng lại qpdf, PDFium, lcms2 và OpenJPEG cho chuẩn PDF/A-2b (ISO 19005-2, mặc định) và PDF/A-3b (ISO 19005-3; không bật PDF/A-1b). Công cụ tải lười bộ 37 tài nguyên font thay thế (tải 0 KB nếu PDF đã nhúng sẵn font) và chặn cứng nút tải xuống khi conforms !== true (kiểm thử veraPDF 1.30.4 ngày 2026-12-06 trên 533 tệp mẫu: đạt 97,0% tuân thủ và 0 nhãn sai; lưu ý giới hạn RAM điện thoại với tệp &gt;50 MB).</li><li>Scan sang PDF chỉ xin quyền camera khi người dùng bấm nút (không bao giờ xin lúc mở trang, tự tắt khi đóng hoặc ẩn tab), kèm phương án tải ảnh từ thiết bị (tối đa 50 trang / 100 MB) hỗ trợ căn chỉnh 4 góc phối cảnh và bộ lọc; trong khi Kiểm tra PDF (pdf-inspector) chạy chỉ đọc qua 6 tab với giới hạn 500 trang và 8.000 đối tượng cùng xuất JSON và CSV có UTF-8 BOM chống lỗi công thức.</li><li>HEIC sang PDF giải mã cục bộ qua luồng 3 tầng: createImageBitmap gốc trên Safari, bộ tách ISOBMFF kết hợp WebCodecs VideoDecoder (chuyển Display P3 sang sRGB), và nhánh dự phòng WebAssembly hpvcd (v0.3.6) lưu nội bộ tải lười khi cả HEIC gốc lẫn WebCodecs HEVC đều không khả dụng.</li><li>Dịch PDF và Tóm tắt PDF bằng AI chạy trên thiết bị ở Chrome 138+ máy tính qua các API tích hợp Translator, LanguageDetector và Summarizer (chỉ tải trọng số mô hình khi người dùng bấm và không gửi văn bản ra ngoài), đồng thời có phương án dự phòng sang pdf-to-text hoặc ocr-pdf trên trình duyệt khác.</li><li>Trong ứng dụng Android, cả 52 công cụ đều chạy offline; chỉ có gói OCR tiếng Việt tuỳ chọn và bộ phông biểu mẫu CJK mở rộng tải một lần ở lần dùng đầu.</li></ul>
     </section>
 
     <section id="incremental-save">

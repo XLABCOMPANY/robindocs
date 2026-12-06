@@ -67,7 +67,7 @@ export default {
 
   common: {
     playCtaHome: 'Get Android app on Google Play',
-    playCtaChangelog: 'Install Android 1.0.3 on Google Play',
+    playCtaChangelog: 'Install Android 1.1.0 on Google Play',
     allChangesLink: 'Full release history',
     readMoreArchitecture: 'Read pdfcore and server architecture',
     readMoreLicenses: 'Inspect permissive dependency list',
@@ -84,10 +84,10 @@ export default {
     // 49 chars (limit <= 60)
     title: 'Robindocs Developer Docs: Architecture & Releases',
     // 137 chars (limit 110-158)
-    description: 'Technical overview of Robindocs: 65 web PDF tools (58 browser, 7 server), 16 offline Android tools, architecture, releases, and licenses.',
+    description: 'Technical overview of Robindocs: 65 web PDF tools (58 browser, 7 server), 52 Android tools, architecture, releases, and licenses.',
     h1: 'Robindocs developer documentation',
     // Answer-first L0 immediately under H1 (~65 words, E-A-V structured, zero links/widgets interrupting first 400 chars)
-    lead: 'Robindocs is a PDF viewer, editor, and converter developed by XLAB on pdfcore, an in-house C++20 engine built over PDFium and qpdf. The production web platform runs 65 live PDF tools plus 1 format conversion hub (66 pages, 33 converters) across 10 languages, while the Android app ships 16 offline tools on Google Play and an iOS release is in preparation.',
+    lead: 'Robindocs is a PDF viewer, editor, and converter developed by XLAB on pdfcore, an in-house C++20 engine built over PDFium and qpdf. The production web platform runs 65 live PDF tools plus 1 format conversion hub (66 pages, 33 converters) across 10 languages, while the Android app ships 52 tools (45 on-device + 7 server) on Google Play and an iOS release is in preparation.',
     actions: {
       architecture: 'System architecture',
       changelog: 'Release changelog',
@@ -95,13 +95,13 @@ export default {
     metricsAriaLabel: 'Technical specifications',
     metrics: [
       { value: '65 + 1', label: 'Live web tools + converter hub', detail: '58 run in browser WASM/AI, 7 Office converters run in server RAM' },
-      { value: '16', label: 'Offline Android tools', detail: 'Android 7.0+ (arm64-v8a), version 1.0.3 (build 7)' },
+      { value: '52', label: 'Offline Android tools', detail: 'Android 7.0+ (arm64-v8a), version 1.1.0 (build 9)' },
       { value: '10', label: 'Supported languages', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Permissive-only stack', detail: 'BSD, MIT, Apache-2.0, zlib, and SIL OFL 1.1 only' },
     ],
     latestRelease: {
       heading: 'Latest mobile release',
-      version: 'Android 1.0.3 (build 7)',
+      version: 'Android 1.1.0 (build 9)',
       date: '2026-12-05',
       summary: 'Resolves real document provider paths in file details and stops Play Store or launcher intent referrers from persisting across file opens.',
       bullets: [
@@ -130,8 +130,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin, Jetpack Compose, Material 3, JNI pdfcore',
-          execution: '16 released tools run offline on-device; zero storage or camera permissions',
-          status: 'Live on Google Play (1.0.3, build 7)',
+          execution: '45 on-device tools run offline on-device; zero storage or camera permissions',
+          status: 'Live on Google Play (1.1.0, build 9)',
         },
         {
           surface: 'iOS & Apple silicon Mac',
@@ -160,7 +160,7 @@ export default {
         {
           key: 'changelog',
           title: 'Release changelog',
-          summary: 'Verified version history covering Android 1.0.0 to 1.0.3, web launches on robindocs.com, and iOS TestFlight internal milestones.',
+          summary: 'Verified version history covering Android 1.0.0 to 1.1.0, web launches on robindocs.com, and iOS TestFlight internal milestones.',
           href: 'changelog/',
           cta: 'View changelog',
         },
@@ -190,14 +190,14 @@ export default {
     // 49 chars (limit <= 60)
     title: 'Robindocs Architecture: pdfcore WASM & Office RAM',
     // 138 chars (limit 110-158)
-    description: 'Explore how Robindocs runs 58 browser and 16 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.',
+    description: 'Explore how Robindocs runs 58 browser and 45 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.',
     h1: 'Robindocs system architecture',
-    lead: 'Robindocs splits document execution into two deterministic paths based on format requirements. All 58 browser PDF and Chrome AI tools and all 16 released Android app tools run locally on-device with zero document upload, whereas 7 Office-to-PDF converters stream files through isolated server RAM and delete them on completion.',
+    lead: 'Robindocs splits document execution into two deterministic paths based on format requirements. All 58 browser PDF and Chrome AI tools and all 45 on-device Android app tools run locally on-device with zero document upload, whereas 7 Office-to-PDF converters stream files through isolated server RAM and delete them on completion.',
     diagram: {
       heading: 'Document processing flow',
       caption: 'Figure 1: Local pdfcore execution path versus isolated RAM-only Office conversion pipeline.',
       ariaLabel: 'Architectural flow diagram showing local pdfcore processing in browser or Android alongside the isolated Go and Gotenberg Office-to-PDF RAM pipeline',
-      localTitle: 'Path A · On-Device & Browser (58 Web + 16 Android)',
+      localTitle: 'Path A · On-Device & Browser (58 Web + 45 Android)',
       localSub: 'Zero file upload · Runs offline after load',
       localStep1: '1. File input',
       localStep1Detail: 'System picker / Browser drop (<= 100 MB)',
@@ -227,7 +227,7 @@ export default {
           'Scan to PDF requests camera access only on user click (never on mount, stopping on close or tab hide), includes a local photo upload fallback (up to 50 pages / 100 MB) with 4-corner perspective warp and filters, while PDF Inspector runs read-only across 6 tabs with 500-page and 8,000-object caps plus JSON and formula-safe UTF-8 BOM CSV export.',
           'HEIC-to-PDF decodes locally via a 3-tier pipeline: Safari native createImageBitmap, an ISOBMFF parser paired with WebCodecs VideoDecoder (converting Display P3 to sRGB), and a lazy-loaded vendored hpvcd (v0.3.6) WASM fallback when neither native HEIC nor WebCodecs HEVC is available.',
           'Translate PDF and AI PDF Summarizer run on-device in desktop Chrome 138+ via the built-in Translator, LanguageDetector, and Summarizer APIs (downloading weights only on user click, with zero external text upload) and fall back to local pdf-to-text or ocr-pdf elsewhere.',
-          'In the Android app, all 16 released tools work offline; only the optional Vietnamese OCR pack and extra CJK form fonts download on first use.',
+          'In the Android app, all 45 on-device tools work offline; only the optional Vietnamese OCR pack and extra CJK form fonts download on first use.',
         ],
       },
       {
@@ -286,7 +286,7 @@ export default {
     // 48 chars (limit <= 60)
     title: 'Robindocs Changelog: Android, Web & iOS Releases',
     // 139 chars (limit 110-158)
-    description: 'Versioned release history for Robindocs across Android 1.0.0 to 1.0.3, 65 web tools on robindocs.com, and internal iOS TestFlight builds.',
+    description: 'Versioned release history for Robindocs across Android 1.0.0 to 1.1.0, 65 web tools on robindocs.com, and internal iOS TestFlight builds.',
     h1: 'Robindocs release changelog',
     lead: 'This changelog records verified production Android releases on Google Play, web platform milestones on robindocs.com, and internal iOS TestFlight builds. All dates follow GMT+7 and reflect actual repository release tags and commits.',
     introLinkPrefix: 'Install details and supported Android device requirements are maintained on the ',
@@ -294,6 +294,28 @@ export default {
     introLinkText: 'Google Play release details on robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'android-1-1-0',
+        platform: 'Android',
+        version: '1.1.0 (build 9)',
+        date: '2026-12-06',
+        status: 'Internal Testing · Google Play',
+        items: [
+          'Added 20 new tools (52 total Android tools: 45 on-device and 7 RAM-only Office-to-PDF server converters): Flatten PDF, Remove metadata, Word counter, Add margins, Edit metadata, Grayscale PDF, Repair PDF, PDF to WebP, PDF to TIFF, Text to PDF, CSV to PDF, ZIP to PDF, Resize PDF, Booklet PDF, Bates numbering, PDF Inspector, Extract images, PDF to HTML, ODS to PDF, and ODP to PDF.',
+          'Redesigned the Tools screen into a grouped category grid with search across all 10 languages.',
+          'Added signed entitlement token forwarding for server conversions and stability fixes.',
+        ],
+      },
+      {
+        id: 'android-1-0-4',
+        platform: 'Android',
+        version: '1.0.4 (build 8)',
+        date: '2026-12-05',
+        status: 'Production · Google Play',
+        items: [
+          'Added one-phone-per-plan handling, live in-app language switch fixes, and Delete Robindocs data wiring in Settings.',
+        ],
+      },
       {
         id: 'web-2026-12-06-organize-og',
         platform: 'Web (robindocs.com)',

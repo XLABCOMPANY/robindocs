@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arquitetura Robindocs: pdfcore WASM e RAM do Servidor</title>
-<meta name="description" content="Veja como o Robindocs executa 58 ferramentas web e 16 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.">
+<meta name="description" content="Veja como o Robindocs executa 58 ferramentas web e 52 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/pt-br/architecture/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Documentação de Desenvolvedores Robindocs">
 <meta property="og:title" content="Arquitetura Robindocs: pdfcore WASM e RAM do Servidor">
-<meta property="og:description" content="Veja como o Robindocs executa 58 ferramentas web e 16 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.">
+<meta property="og:description" content="Veja como o Robindocs executa 58 ferramentas web e 52 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/pt-br/architecture/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Arquitetura Robindocs: pdfcore WASM e RAM do Servidor">
-<meta name="twitter:description" content="Veja como o Robindocs executa 58 ferramentas web e 16 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.">
+<meta name="twitter:description" content="Veja como o Robindocs executa 58 ferramentas web e 52 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/pt-br/architecture/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/pt-br/architecture/",
       "name": "Arquitetura Robindocs: pdfcore WASM e RAM do Servidor",
-      "description": "Veja como o Robindocs executa 58 ferramentas web e 16 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.",
+      "description": "Veja como o Robindocs executa 58 ferramentas web e 52 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.",
       "inLanguage": "pt-BR",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -187,7 +187,7 @@
   </ol>
 </nav>
     <h1>Arquitetura do sistema Robindocs</h1>
-    <p class="lead">O Robindocs divide a execução de documentos em dois caminhos determinísticos conforme os requisitos de formato. Todas as 58 ferramentas PDF e de IA do Chrome no navegador e as 16 ferramentas lançadas no app Android rodam localmente no dispositivo sem enviar arquivos, enquanto 7 conversores Office para PDF processam arquivos na RAM isolada do servidor e os apagam ao concluir.</p>
+    <p class="lead">O Robindocs divide a execução de documentos em dois caminhos determinísticos conforme os requisitos de formato. Todas as 58 ferramentas PDF e de IA do Chrome no navegador e as 52 ferramentas lançadas no app Android rodam localmente no dispositivo sem enviar arquivos, enquanto 7 conversores Office para PDF processam arquivos na RAM isolada do servidor e os apagam ao concluir.</p>
   </div>
 </section>
 
@@ -224,7 +224,7 @@
 
     <!-- Left Path: Local Device & Browser -->
     <rect x="16" y="16" width="408" height="378" rx="12" class="svg-panel-local"/>
-    <text x="36" y="48" class="svg-title">Caminho A · Dispositivo e Navegador (58 Web + 16 Android)</text>
+    <text x="36" y="48" class="svg-title">Caminho A · Dispositivo e Navegador (58 Web + 45 Android)</text>
     <text x="36" y="70" class="svg-sub">Zero envio de arquivos · Roda offline após carregar</text>
 
     <rect x="36" y="96" width="368" height="68" rx="8" class="svg-card"/>
@@ -271,7 +271,7 @@
     <section id="pdfcore-local">
       <h2>Como o pdfcore executa operações de PDF localmente</h2>
       <p>O pdfcore é um motor C++20 com API C estável construído sobre um fork corrigido do PDFium (BSD-3-Clause) e qpdf (Apache-2.0). Na web ele compila para WebAssembly na memória do navegador; no Android e iOS compila para bibliotecas nativas arm64.</p>
-      <ul><li>Renderização em blocos, busca de texto, preenchimento de formulários, conformação de glifos vietnamitas e CJK, tarjamento permanente e criptografia AES-256 rodam dentro do processo do cliente.</li><li>A extração de PDF para Word também roda localmente no pdfcore sem acionar o servidor de conversão.</li><li>Na web, 58 ferramentas aceitam arquivos de até 100 MB por documento (até 50 arquivos e 100 MB combinados em Juntar PDF e imagens para PDF), limitadas apenas pela memória da aba.</li><li>PDF para PDF/A (pdf-to-pdfa) compila o fynepdf-pdfa (MIT) diretamente no pdfcore WASM (9,14 MB brutos, +230 KiB brotli), reutilizando qpdf, PDFium, lcms2 e OpenJPEG para PDF/A-2b (ISO 19005-2, padrão) e PDF/A-3b (ISO 19005-3; PDF/A-1b não habilitado). Ele carrega sob demanda um pacote de 37 ativos de fontes substitutas (0 KB baixado quando as fontes do PDF já estão incorporadas) e bloqueia estritamente o download sempre que conforms !== true (testado no veraPDF 1.30.4 em 2026-12-06 com 533 arquivos de amostra: 97,0% de conformidade e 0 rótulos falsos; ressalva de RAM em celulares para arquivos &gt;50 MB).</li><li>Digitalizar para PDF solicita acesso à câmera apenas ao clique do usuário (nunca ao montar a página, encerrando ao fechar ou ocultar a aba), inclui alternativa de envio de fotos locais (até 50 páginas / 100 MB) com ajuste de perspectiva em 4 cantos e filtros, enquanto o Inspetor de PDF funciona somente leitura em 6 abas com limites de 500 páginas e 8.000 objetos além de exportação JSON e CSV UTF-8 BOM protegido contra fórmulas.</li><li>HEIC para PDF decodifica localmente em um fluxo de 3 camadas: createImageBitmap nativo no Safari, analisador ISOBMFF junto ao WebCodecs VideoDecoder (convertendo Display P3 para sRGB) e um fallback WebAssembly hpvcd (v0.3.6) incorporado e carregado sob demanda quando nem HEIC nativo nem WebCodecs HEVC estão disponíveis.</li><li>Traduzir PDF e Resumir PDF com IA rodam no dispositivo no Chrome 138+ para desktop pelas APIs integradas Translator, LanguageDetector e Summarizer (baixando pesos do modelo somente ao clique do usuário, com zero envio externo de texto) e recorrem ao pdf-to-text ou ocr-pdf local nos demais navegadores.</li><li>No aplicativo Android, todas as 16 ferramentas lançadas funcionam offline; apenas o pacote opcional de OCR vietnamita e fontes extras CJK para formulários são baixados no primeiro uso.</li></ul>
+      <ul><li>Renderização em blocos, busca de texto, preenchimento de formulários, conformação de glifos vietnamitas e CJK, tarjamento permanente e criptografia AES-256 rodam dentro do processo do cliente.</li><li>A extração de PDF para Word também roda localmente no pdfcore sem acionar o servidor de conversão.</li><li>Na web, 58 ferramentas aceitam arquivos de até 100 MB por documento (até 50 arquivos e 100 MB combinados em Juntar PDF e imagens para PDF), limitadas apenas pela memória da aba.</li><li>PDF para PDF/A (pdf-to-pdfa) compila o fynepdf-pdfa (MIT) diretamente no pdfcore WASM (9,14 MB brutos, +230 KiB brotli), reutilizando qpdf, PDFium, lcms2 e OpenJPEG para PDF/A-2b (ISO 19005-2, padrão) e PDF/A-3b (ISO 19005-3; PDF/A-1b não habilitado). Ele carrega sob demanda um pacote de 37 ativos de fontes substitutas (0 KB baixado quando as fontes do PDF já estão incorporadas) e bloqueia estritamente o download sempre que conforms !== true (testado no veraPDF 1.30.4 em 2026-12-06 com 533 arquivos de amostra: 97,0% de conformidade e 0 rótulos falsos; ressalva de RAM em celulares para arquivos &gt;50 MB).</li><li>Digitalizar para PDF solicita acesso à câmera apenas ao clique do usuário (nunca ao montar a página, encerrando ao fechar ou ocultar a aba), inclui alternativa de envio de fotos locais (até 50 páginas / 100 MB) com ajuste de perspectiva em 4 cantos e filtros, enquanto o Inspetor de PDF funciona somente leitura em 6 abas com limites de 500 páginas e 8.000 objetos além de exportação JSON e CSV UTF-8 BOM protegido contra fórmulas.</li><li>HEIC para PDF decodifica localmente em um fluxo de 3 camadas: createImageBitmap nativo no Safari, analisador ISOBMFF junto ao WebCodecs VideoDecoder (convertendo Display P3 para sRGB) e um fallback WebAssembly hpvcd (v0.3.6) incorporado e carregado sob demanda quando nem HEIC nativo nem WebCodecs HEVC estão disponíveis.</li><li>Traduzir PDF e Resumir PDF com IA rodam no dispositivo no Chrome 138+ para desktop pelas APIs integradas Translator, LanguageDetector e Summarizer (baixando pesos do modelo somente ao clique do usuário, com zero envio externo de texto) e recorrem ao pdf-to-text ou ocr-pdf local nos demais navegadores.</li><li>No aplicativo Android, todas as 52 ferramentas lançadas funcionam offline; apenas o pacote opcional de OCR vietnamita e fontes extras CJK para formulários são baixados no primeiro uso.</li></ul>
     </section>
 
     <section id="incremental-save">

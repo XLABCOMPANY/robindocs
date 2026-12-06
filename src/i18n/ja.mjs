@@ -60,7 +60,7 @@ export default {
 
   common: {
     playCtaHome: 'Google Play で Android 版を入手',
-    playCtaChangelog: 'Google Play で Android 1.0.3 をインストール',
+    playCtaChangelog: 'Google Play で Android 1.1.0 をインストール',
     allChangesLink: 'すべてのリリース履歴',
     readMoreArchitecture: 'pdfcore とサーバー設計を読む',
     readMoreLicenses: '許容型ライセンス一覧を確認',
@@ -75,9 +75,9 @@ export default {
 
   home: {
     title: 'Robindocs 開発者ドキュメント：設計とリリース',
-    description: 'pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、16 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。',
+    description: 'pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、52 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。',
     h1: 'Robindocs 開発者ドキュメント',
-    lead: 'Robindocs は、XLAB が PDFium と qpdf をベースに開発した C++20 エンジン pdfcore 上で動作する PDF ビューア・編集・変換プラットフォームです。Web 版は 10 言語対応の 65 ツールと 1 つの変換ハブ (66 ページ、33 変換) を提供し、Android 版は Google Play で 16 のオフラインツールを配信しており、iOS 版も準備中です。',
+    lead: 'Robindocs は、XLAB が PDFium と qpdf をベースに開発した C++20 エンジン pdfcore 上で動作する PDF ビューア・編集・変換プラットフォームです。Web 版は 10 言語対応の 65 ツールと 1 つの変換ハブ (66 ページ、33 変換) を提供し、Android 版は Google Play で 52 のオフラインツールを配信しており、iOS 版も準備中です。',
     actions: {
       architecture: 'システムアーキテクチャ',
       changelog: 'リリース履歴',
@@ -85,13 +85,13 @@ export default {
     metricsAriaLabel: '技術仕様',
     metrics: [
       { value: '65 + 1', label: 'Web ツール + 変換ハブ', detail: '58 ツールはブラウザ WASM/AI、7 つの Office 変換はサーバー RAM で処理' },
-      { value: '16', label: 'オフライン Android ツール', detail: 'Android 7.0+ (arm64-v8a)、バージョン 1.0.3 (build 7)' },
+      { value: '52', label: 'オフライン Android ツール', detail: 'Android 7.0+ (arm64-v8a)、バージョン 1.1.0 (build 9)' },
       { value: '10', label: '対応言語', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: '許容型ライセンスのみ', detail: 'BSD、MIT、Apache-2.0、zlib、SIL OFL 1.1 のみで構成' },
     ],
     latestRelease: {
       heading: '最新のモバイルリリース',
-      version: 'Android 1.0.3 (build 7)',
+      version: 'Android 1.1.0 (build 9)',
       date: '2026-12-05',
       summary: 'ファイル詳細画面でドキュメントプロバイダーの実パスを解決し、Play ストアやランチャーのインテント参照元が別のファイルを開いた後も残らないよう修正しました。',
       bullets: [
@@ -120,8 +120,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin、Jetpack Compose、Material 3、JNI pdfcore',
-          execution: '公開済み 16 ツールが端末内でオフライン動作、ストレージ・カメラ権限不要',
-          status: 'Google Play で公開中 (1.0.3, build 7)',
+          execution: '公開済み 52 ツールが端末内でオフライン動作、ストレージ・カメラ権限不要',
+          status: 'Google Play で公開中 (1.1.0, build 9)',
         },
         {
           surface: 'iOS および Apple シリコン Mac',
@@ -150,7 +150,7 @@ export default {
         {
           key: 'changelog',
           title: 'リリース変更履歴',
-          summary: 'Android 1.0.0 から 1.0.3 までの検証済みリリース履歴、robindocs.com の Web 公開情報、および iOS TestFlight の社内マイルストーンを記録しています。',
+          summary: 'Android 1.0.0 から 1.1.0 までの検証済みリリース履歴、robindocs.com の Web 公開情報、および iOS TestFlight の社内マイルストーンを記録しています。',
           href: 'changelog/',
           cta: '変更履歴を見る',
         },
@@ -178,9 +178,9 @@ export default {
 
   architecture: {
     title: 'Robindocs アーキテクチャ：WASM と RAM 変換',
-    description: '58 のブラウザ PDF ツールと 16 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。',
+    description: '58 のブラウザ PDF ツールと 52 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。',
     h1: 'Robindocs システムアーキテクチャ',
-    lead: 'Robindocs は処理する形式の要件に応じて文書実行経路を 2 つの確定的なパスに分離しています。58 のブラウザ PDF・Chrome AI ツールと公開中の 16 の Android アプリツールはアップロードなしで端末内実行され、7 つの Office から PDF への変換のみが隔離されたサーバー RAM を経由して完了後に即時削除されます。',
+    lead: 'Robindocs は処理する形式の要件に応じて文書実行経路を 2 つの確定的なパスに分離しています。58 のブラウザ PDF・Chrome AI ツールと公開中の 52 の Android アプリツールはアップロードなしで端末内実行され、7 つの Office から PDF への変換のみが隔離されたサーバー RAM を経由して完了後に即時削除されます。',
     diagram: {
       heading: '文書処理フロー',
       caption: '図 1：端末・ブラウザ内のローカル pdfcore 実行パスと、隔離された RAM 専用 Office 変換パイプラインの比較。',
@@ -215,7 +215,7 @@ export default {
           'スキャンして PDF 作成はユーザー操作時のみカメラを要求し（マウント時は起動せず、終了やタブ非表示で停止）、ローカル写真アップロード（最大 50 ページ / 100 MB）と 4 点透視補正・フィルターを備えます。PDF インスペクターは 6 タブの読み取り専用検査を最大 500 ページ・8,000 オブジェクトまで実行し、JSON および数式インジェクション対策済み UTF-8 BOM 付き CSV で書き出せます。',
           'HEIC から PDF は 3 段階のローカルパイプラインでデコードします。Safari ネイティブの createImageBitmap、ISOBMFF パーサーと WebCodecs VideoDecoder (Display P3 から sRGB への色空間変換付き)、およびネイティブ HEIC と WebCodecs HEVC の両方が使えない場合の遅延ロード版 hpvcd (v0.3.6) WASM フォールバックに対応します。',
           'PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ の組み込み Translator、LanguageDetector、Summarizer API を用いて端末内のみで動作し（モデルの重みはユーザー操作時のみダウンロードし、本文は外部へ一切送信しません）、非対応環境ではローカルの pdf-to-text または ocr-pdf へフォールバックします。',
-          'Android アプリでは公開済み 16 ツールすべてがオフラインで動作し、任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回利用時にダウンロードされます。',
+          'Android アプリでは公開済み 52 ツールすべてがオフラインで動作し、任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回利用時にダウンロードされます。',
         ],
       },
       {
@@ -272,7 +272,7 @@ export default {
 
   changelog: {
     title: 'Robindocs 変更履歴：Android・Web・iOS リリース',
-    description: 'Google Play で公開中の Android 1.0.0〜1.0.3、robindocs.com の 65 の Web ツール、社内 iOS TestFlight ビルドのバージョン別リリース履歴です。',
+    description: 'Google Play で公開中の Android 1.0.0〜1.1.0、robindocs.com の 65 の Web ツール、社内 iOS TestFlight ビルドのバージョン別リリース履歴です。',
     h1: 'Robindocs リリース変更履歴',
     lead: 'この変更履歴には、Google Play で配信された本番 Android リリース、robindocs.com の Web プラットフォーム更新、および社内 iOS TestFlight ビルドを記録しています。日付はすべて GMT+7 基準で、実際のタグとコミットに基づいています。',
     introLinkPrefix: 'インストール手順や対応 Android 端末の要件は ',
@@ -280,6 +280,28 @@ export default {
     introLinkText: 'robindocs.com の Google Play リリース案内',
     introLinkSuffix: ' を参照してください。',
     releases: [
+      {
+        id: 'android-1-1-0',
+        platform: 'Android',
+        version: '1.1.0 (build 9)',
+        date: '2026-12-06',
+        status: '内部テスト · Google Play',
+        items: [
+          '20種類の新ツールを追加（Android版は合計52ツール: 端末内45種＋サーバーRAMでのOffice変換7種）。統合、メタデータ編集/削除、文字数カウント、余白追加、グレースケール、修復、WebP/TIFF/HTML変換、テキスト/CSV/ZIP/ODS/ODPからPDF、サイズ変更、小冊子、ベイツ番号、PDFインスペクター、画像抽出に対応。',
+          '10言語すべてでカテゴリ別グリッドと検索を備えた新しいツール画面を採用。',
+          'サーバー変換向けの署名付きエンタイトルメントトークン送信と安定性の改善。',
+        ],
+      },
+      {
+        id: 'android-1-0-4',
+        platform: 'Android',
+        version: '1.0.4 (build 8)',
+        date: '2026-12-05',
+        status: '公開版 · Google Play',
+        items: [
+          'プランごとの1端末管理、アプリ内言語切替の修正、設定でのRobindocsデータ削除機能を追加。',
+        ],
+      },
       {
         id: 'web-2026-12-06-organize-og',
         platform: 'Web (robindocs.com)',

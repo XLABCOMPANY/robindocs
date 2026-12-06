@@ -23,14 +23,14 @@ Robindocs lets users read, annotate, fill forms, sign, organize, compress, and c
 ## Platform scope
 
 - **Web (`robindocs.com`)**: `65` live PDF tools (`58` client-side browser WebAssembly / Chrome AI tools + `7` isolated RAM-only Office-to-PDF converters) plus `1` [browser PDF format conversion catalog](https://robindocs.com/pdf-converter) (`66` live pages, `33` converters: `20` to-PDF + `13` from-PDF) across 10 languages.
-- **Android (`com.xlab.robindocs`)**: `16` offline tools on Android 7.0+ (`arm64-v8a`) running natively via JNI `pdfcore`, with zero storage, camera, microphone, location, contacts, or advertising ID permissions (does not include camera scan).
+- **Android (`com.xlab.robindocs`)**: `52` tools in v1.1.0 (`45` on-device tools running natively via JNI `pdfcore` + `7` Office-to-PDF server converters) on Android 7.0+ (`arm64-v8a`), with zero storage, camera, microphone, location, contacts, or advertising ID permissions (does not include camera scan).
 - **iOS & Apple silicon Mac**: Native SwiftUI/UIKit + PencilKit client currently in internal TestFlight builds `1–5` (coming soon to the App Store; zero camera permissions).
 
 ## Architecture summary
 
 Robindocs separates document processing into two paths:
 
-1. **On-device & browser (`pdfcore` C++20 / WASM / Chrome AI)**: `58` browser tools (up to 100 MB per file, including `fynepdf-pdfa` PDF/A-2b/3b archival conversion with lazy 37-asset substitute font loading and strict `conforms !== true` download blocking, `scan-to-pdf` with click-gated local camera and 50-page/100 MB photo fallback, `pdf-inspector` read-only 6-tab inspection, 3-tier local HEIC decoding with lazy `hpvcd` WASM fallback, and desktop Chrome 138+ built-in AI for translation/summarization) and all `16` released Android tools process files locally without uploading document bytes. Native apps use incremental append-only saves so earlier digital signatures remain verifiable while flagging subsequent edits.
+1. **On-device & browser (`pdfcore` C++20 / WASM / Chrome AI)**: `58` browser tools (up to 100 MB per file, including `fynepdf-pdfa` PDF/A-2b/3b archival conversion with lazy 37-asset substitute font loading and strict `conforms !== true` download blocking, `scan-to-pdf` with click-gated local camera and 50-page/100 MB photo fallback, `pdf-inspector` read-only 6-tab inspection, 3-tier local HEIC decoding with lazy `hpvcd` WASM fallback, and desktop Chrome 138+ built-in AI for translation/summarization) and all `45` on-device Android tools process files locally without uploading document bytes. Native apps use incremental append-only saves so earlier digital signatures remain verifiable while flagging subsequent edits.
 2. **Isolated Office conversion in RAM (`7` server tools)**: Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF conversions verify callers with Cloudflare Turnstile (web) or Firebase App Check (Play Integrity / App Attest), hold uploads strictly in RAM with zero disk writes inside isolated Gotenberg containers without internet access, and delete input and output immediately when the request ends.
 
 Full architecture diagram and lifecycle details: [Robindocs engine and server architecture](https://xlabcompany.github.io/robindocs/architecture/).
@@ -53,6 +53,16 @@ Full architecture diagram and lifecycle details: [Robindocs engine and server ar
 
 - Added 18 new live tools across 10 languages (`55` browser/AI + `7` RAM-only Office converters including `ods-to-pdf` and `odp-to-pdf`, plus the `pdf-converter` hub expanded to 31 converters = `63` live pages).
 - Added 3-tier local HEIC decoding (`hpvcd v0.3.6` vendored WASM fallback) and desktop Chrome 138+ on-device AI (`Translator`, `LanguageDetector`, `Summarizer`).
+
+**Android 1.1.0 (build 9) · 2026-12-06**
+
+- Added 20 new tools (bringing Android to `52` tools: `45` on-device + `7` RAM-only Office-to-PDF server converters): Flatten PDF, Remove metadata, Word counter, Add margins, Edit metadata, Grayscale PDF, Repair PDF, PDF to WebP, PDF to TIFF, Text to PDF, CSV to PDF, ZIP to PDF, Resize PDF, Booklet PDF, Bates numbering, PDF Inspector, Extract images, PDF to HTML, ODS to PDF, and ODP to PDF.
+- Redesigned the Tools screen into a grouped category grid with search across all 10 languages.
+- Added Billing entitlement token header support and sign-in/conversion stability fixes.
+
+**Android 1.0.4 (build 8) · 2026-12-05**
+
+- Added one-phone-per-plan checks, live in-app language switching fixes, and Settings cleanup including Robindocs data deletion.
 
 **Android 1.0.3 (build 7) · 2026-12-05**
 

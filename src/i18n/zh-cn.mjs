@@ -60,7 +60,7 @@ export default {
 
   common: {
     playCtaHome: '前往 Google Play 获取 Android 应用',
-    playCtaChangelog: '在 Google Play 安装 Android 1.0.3',
+    playCtaChangelog: '在 Google Play 安装 Android 1.1.0',
     allChangesLink: '查看完整发布记录',
     readMoreArchitecture: '阅读 pdfcore 与服务端架构',
     readMoreLicenses: '查看宽松许可依赖清单',
@@ -75,9 +75,9 @@ export default {
 
   home: {
     title: 'Robindocs 开发者文档：架构设计与发布记录',
-    description: 'Robindocs 技术概览：基于 pdfcore WebAssembly 的 65 个网页 PDF 工具（58 个浏览器端、7 个服务端）、16 个离线 Android 工具、系统架构、发布历史与开源许可清单。',
+    description: 'Robindocs 技术概览：基于 pdfcore WebAssembly 的 65 个网页 PDF 工具（58 个浏览器端、7 个服务端）、52 个离线 Android 工具、系统架构、发布历史与开源许可清单。',
     h1: 'Robindocs 开发者文档',
-    lead: 'Robindocs 是由 XLAB 基于自研 C++20 引擎 pdfcore（构建于 PDFium 与 qpdf 之上）开发的 PDF 阅读、编辑与转换平台。生产环境网页端面向 10 种语言提供 65 个在线 PDF 工具与 1 个格式转换中心（66 个页面，33 个转换器），Android 版已在 Google Play 上线 16 个离线工具，iOS 版本正在筹备发布。',
+    lead: 'Robindocs 是由 XLAB 基于自研 C++20 引擎 pdfcore（构建于 PDFium 与 qpdf 之上）开发的 PDF 阅读、编辑与转换平台。生产环境网页端面向 10 种语言提供 65 个在线 PDF 工具与 1 个格式转换中心（66 个页面，33 个转换器），Android 版已在 Google Play 上线 52 个离线工具，iOS 版本正在筹备发布。',
     actions: {
       architecture: '系统架构',
       changelog: '发布更新日志',
@@ -85,13 +85,13 @@ export default {
     metricsAriaLabel: '技术规格',
     metrics: [
       { value: '65 + 1', label: '网页工具 + 格式转换中心', detail: '58 个在浏览器 WASM/AI 本地运行，7 个 Office 转换在服务端内存处理' },
-      { value: '16', label: '离线 Android 工具', detail: 'Android 7.0+ (arm64-v8a)，版本 1.0.3 (build 7)' },
+      { value: '52', label: '离线 Android 工具', detail: 'Android 7.0+ (arm64-v8a)，版本 1.1.0 (build 9)' },
       { value: '10', label: '支持语言', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: '全宽松许可技术栈', detail: '仅采用 BSD、MIT、Apache-2.0、zlib 与 SIL OFL 1.1' },
     ],
     latestRelease: {
       heading: '最新移动端发布',
-      version: 'Android 1.0.3 (build 7)',
+      version: 'Android 1.1.0 (build 9)',
       date: '2026-12-05',
       summary: '在文件详情面板中解析真实的文档提供方路径，并防止 Play 商店或桌面启动器的 Intent 来源信息在后续打开文件时残留。',
       bullets: [
@@ -120,8 +120,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin、Jetpack Compose、Material 3、JNI pdfcore',
-          execution: '已发布 16 个设备端离线运行工具；零存储和相机权限',
-          status: '已在 Google Play 上线 (1.0.3, build 7)',
+          execution: '已发布 52 个设备端离线运行工具；零存储和相机权限',
+          status: '已在 Google Play 上线 (1.1.0, build 9)',
         },
         {
           surface: 'iOS 与 Apple 芯片 Mac',
@@ -150,7 +150,7 @@ export default {
         {
           key: 'changelog',
           title: '版本更新日志',
-          summary: '记录经过验证的 Android 1.0.0 至 1.0.3 版本、robindocs.com 网页端上线里程碑以及 iOS TestFlight 内部构建进度。',
+          summary: '记录经过验证的 Android 1.0.0 至 1.1.0 版本、robindocs.com 网页端上线里程碑以及 iOS TestFlight 内部构建进度。',
           href: 'changelog/',
           cta: '查看更新日志',
         },
@@ -178,14 +178,14 @@ export default {
 
   architecture: {
     title: 'Robindocs 架构：WASM 与纯内存转换',
-    description: '深入了解 Robindocs 如何通过 pdfcore 在本地运行 58 个浏览器工具和 16 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。',
+    description: '深入了解 Robindocs 如何通过 pdfcore 在本地运行 58 个浏览器工具和 52 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。',
     h1: 'Robindocs 系统架构',
-    lead: 'Robindocs 根据文档格式的处理需求将执行路径划分为两条确定性管线。全部 58 个浏览器 PDF 与 Chrome AI 工具及已发布的 16 个 Android 应用工具均在设备本地运行且零文件上传；仅 7 个 Office 转 PDF 工具通过隔离的服务端内存流式转换并在完成后立即清除。',
+    lead: 'Robindocs 根据文档格式的处理需求将执行路径划分为两条确定性管线。全部 58 个浏览器 PDF 与 Chrome AI 工具及已发布的 52 个 Android 应用工具均在设备本地运行且零文件上传；仅 7 个 Office 转 PDF 工具通过隔离的服务端内存流式转换并在完成后立即清除。',
     diagram: {
       heading: '文档处理流程',
       caption: '图 1：本地 pdfcore 执行路径与隔离的纯内存 Office 转换管道对比。',
       ariaLabel: '展示浏览器或 Android 本地 pdfcore 处理流程以及基于 Go 和 Gotenberg 的隔离 Office 转 PDF 纯内存管道的架构流程图',
-      localTitle: '路径 A · 设备与浏览器（58 网页 + 16 Android）',
+      localTitle: '路径 A · 设备与浏览器（58 网页 + 52 Android）',
       localSub: '零文件上传 · 加载后支持离线运行',
       localStep1: '1. 文件输入',
       localStep1Detail: '系统选择器 / 浏览器拖放 (<= 100 MB)',
@@ -215,7 +215,7 @@ export default {
           '扫描转 PDF 仅在用户点击时请求相机权限（绝不在页面挂载时调用，关闭或隐藏标签页即停止），提供本地照片上传回退（最多 50 页 / 100 MB）、四角透视矫正与滤镜；PDF 检查器支持只读 6 标签页检测，上限 500 页与 8,000 个对象，并可导出 JSON 及防公式注入的 UTF-8 BOM CSV。',
           'HEIC 转 PDF 通过三层本地管线解码：Safari 原生 createImageBitmap、ISOBMFF 解析器配合 WebCodecs VideoDecoder（执行 Display P3 到 sRGB 转换），以及当原生 HEIC 与 WebCodecs HEVC 均不可用时按需加载的内嵌 hpvcd (v0.3.6) WASM 回退方案。',
           '翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中通过内置 Translator、LanguageDetector 与 Summarizer API 于设备本地运行（仅在用户点击时下载模型权重，绝不向外部上传文本），其他浏览器回退至本地 pdf-to-text 或 ocr-pdf。',
-          '在 Android 应用中，已上线的 16 个工具全部可离线使用，仅可选的越南语 OCR 语言包和额外中日韩表单字体会在首次使用时按需下载。',
+          '在 Android 应用中，已上线的 52 个工具全部可离线使用，仅可选的越南语 OCR 语言包和额外中日韩表单字体会在首次使用时按需下载。',
         ],
       },
       {
@@ -272,7 +272,7 @@ export default {
 
   changelog: {
     title: 'Robindocs 更新日志：Android、网页与 iOS 发布',
-    description: '涵盖 Google Play 上 Android 1.0.0 至 1.0.3 版本、robindocs.com 65 个网页工具以及 iOS TestFlight 内部构建的已验证发布历史。',
+    description: '涵盖 Google Play 上 Android 1.0.0 至 1.1.0 版本、robindocs.com 65 个网页工具以及 iOS TestFlight 内部构建的已验证发布历史。',
     h1: 'Robindocs 发布更新日志',
     lead: '本更新日志记录已在 Google Play 正式发布的 Android 版本、robindocs.com 网页端重要里程碑以及 iOS 内部 TestFlight 构建。所有日期均按 GMT+7 时区记录并对应真实代码仓库标签与提交。',
     introLinkPrefix: '安装包说明与受支持的 Android 设备要求维护在 ',
@@ -280,6 +280,28 @@ export default {
     introLinkText: 'robindocs.com 的 Google Play 发布详情页',
     introLinkSuffix: '。',
     releases: [
+      {
+        id: 'android-1-1-0',
+        platform: 'Android',
+        version: '1.1.0 (build 9)',
+        date: '2026-12-06',
+        status: '内部测试 · Google Play',
+        items: [
+          '新增 20 项工具（Android 共 52 项工具：45 项设备本地 + 7 项服务器内存 Office 转 PDF）：拼合、编辑或移除元数据、字数统计、添加页边距、转灰度、修复 PDF、PDF 转 WebP/TIFF/HTML、文本/CSV/ZIP/ODS/ODP 转 PDF、调整页面尺寸、小册子、贝茨编号、PDF 检查器和提取图片。',
+          '全新分类工具网格布局，支持 10 种语言快速搜索。',
+          '为服务器转换增加已签名权益令牌传递及稳定性修复。',
+        ],
+      },
+      {
+        id: 'android-1-0-4',
+        platform: 'Android',
+        version: '1.0.4 (build 8)',
+        date: '2026-12-05',
+        status: '正式版 · Google Play',
+        items: [
+          '新增单套餐单设备管理、应用内即时语言切换修复以及设置中的删除 Robindocs 数据功能。',
+        ],
+      },
       {
         id: 'web-2026-12-06-organize-og',
         platform: 'Web (robindocs.com)',

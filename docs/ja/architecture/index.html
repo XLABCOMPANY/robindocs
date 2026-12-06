@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs アーキテクチャ：WASM と RAM 変換</title>
-<meta name="description" content="58 のブラウザ PDF ツールと 16 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。">
+<meta name="description" content="58 のブラウザ PDF ツールと 52 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/ja/architecture/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/architecture/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/architecture/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs 開発者ドキュメント">
 <meta property="og:title" content="Robindocs アーキテクチャ：WASM と RAM 変換">
-<meta property="og:description" content="58 のブラウザ PDF ツールと 16 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。">
+<meta property="og:description" content="58 のブラウザ PDF ツールと 52 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/ja/architecture/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs アーキテクチャ：WASM と RAM 変換">
-<meta name="twitter:description" content="58 のブラウザ PDF ツールと 16 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。">
+<meta name="twitter:description" content="58 のブラウザ PDF ツールと 52 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
@@ -108,7 +108,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/ja/architecture/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/ja/architecture/",
       "name": "Robindocs アーキテクチャ：WASM と RAM 変換",
-      "description": "58 のブラウザ PDF ツールと 16 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。",
+      "description": "58 のブラウザ PDF ツールと 52 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。",
       "inLanguage": "ja",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -185,7 +185,7 @@
   </ol>
 </nav>
     <h1>Robindocs システムアーキテクチャ</h1>
-    <p class="lead">Robindocs は処理する形式の要件に応じて文書実行経路を 2 つの確定的なパスに分離しています。58 のブラウザ PDF・Chrome AI ツールと公開中の 16 の Android アプリツールはアップロードなしで端末内実行され、7 つの Office から PDF への変換のみが隔離されたサーバー RAM を経由して完了後に即時削除されます。</p>
+    <p class="lead">Robindocs は処理する形式の要件に応じて文書実行経路を 2 つの確定的なパスに分離しています。58 のブラウザ PDF・Chrome AI ツールと公開中の 52 の Android アプリツールはアップロードなしで端末内実行され、7 つの Office から PDF への変換のみが隔離されたサーバー RAM を経由して完了後に即時削除されます。</p>
   </div>
 </section>
 
@@ -269,7 +269,7 @@
     <section id="pdfcore-local">
       <h2>pdfcore による PDF 処理のローカル実行仕組み</h2>
       <p>pdfcore はパッチ済み PDFium フォーク (BSD-3-Clause) と qpdf (Apache-2.0) の上に安定した C API を備えた C++20 エンジンです。Web では WebAssembly にコンパイルされてブラウザメモリ内で動作し、Android と iOS ではネイティブ arm64 ライブラリとして動作します。</p>
-      <ul><li>タイル描画、文字検索、フォーム入力値の書き込み、日本語・中国語・韓国語・ベトナム語のグリフ整形、墨消し、AES-256 暗号化はすべてクライアントプロセス内で完結します。</li><li>PDF から Word への抽出処理も変換サーバーを呼ばず、pdfcore がローカルで実行します。</li><li>Web では 58 ツールが 1 ファイル最大 100 MB (PDF 結合および画像から PDF は最大 50 ファイル・合計 100 MB) まで対応し、上限はタブのメモリ容量のみに依存します。</li><li>PDF から PDF/A への変換 (pdf-to-pdfa) は fynepdf-pdfa (MIT) を pdfcore WASM へ直接組み込み（生 9.14 MB、Brotli +230 KiB）、qpdf、PDFium、lcms2、OpenJPEG を再利用して PDF/A-2b（ISO 19005-2、既定）および PDF/A-3b（ISO 19005-3、PDF/A-1b は無効）を生成します。37 点の代替フォントパックは必要時のみ遅延取得し（フォント埋め込み済みの場合は 0 KB ダウンロード）、conforms !== true の場合はダウンロードを厳格に遮断します（2026-12-06 に veraPDF 1.30.4 で 533 件を検証し、適合率 97.0%・誤ラベル 0 件。50 MB 超ではモバイル RAM 上限の注意あり）。</li><li>スキャンして PDF 作成はユーザー操作時のみカメラを要求し（マウント時は起動せず、終了やタブ非表示で停止）、ローカル写真アップロード（最大 50 ページ / 100 MB）と 4 点透視補正・フィルターを備えます。PDF インスペクターは 6 タブの読み取り専用検査を最大 500 ページ・8,000 オブジェクトまで実行し、JSON および数式インジェクション対策済み UTF-8 BOM 付き CSV で書き出せます。</li><li>HEIC から PDF は 3 段階のローカルパイプラインでデコードします。Safari ネイティブの createImageBitmap、ISOBMFF パーサーと WebCodecs VideoDecoder (Display P3 から sRGB への色空間変換付き)、およびネイティブ HEIC と WebCodecs HEVC の両方が使えない場合の遅延ロード版 hpvcd (v0.3.6) WASM フォールバックに対応します。</li><li>PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ の組み込み Translator、LanguageDetector、Summarizer API を用いて端末内のみで動作し（モデルの重みはユーザー操作時のみダウンロードし、本文は外部へ一切送信しません）、非対応環境ではローカルの pdf-to-text または ocr-pdf へフォールバックします。</li><li>Android アプリでは公開済み 16 ツールすべてがオフラインで動作し、任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回利用時にダウンロードされます。</li></ul>
+      <ul><li>タイル描画、文字検索、フォーム入力値の書き込み、日本語・中国語・韓国語・ベトナム語のグリフ整形、墨消し、AES-256 暗号化はすべてクライアントプロセス内で完結します。</li><li>PDF から Word への抽出処理も変換サーバーを呼ばず、pdfcore がローカルで実行します。</li><li>Web では 58 ツールが 1 ファイル最大 100 MB (PDF 結合および画像から PDF は最大 50 ファイル・合計 100 MB) まで対応し、上限はタブのメモリ容量のみに依存します。</li><li>PDF から PDF/A への変換 (pdf-to-pdfa) は fynepdf-pdfa (MIT) を pdfcore WASM へ直接組み込み（生 9.14 MB、Brotli +230 KiB）、qpdf、PDFium、lcms2、OpenJPEG を再利用して PDF/A-2b（ISO 19005-2、既定）および PDF/A-3b（ISO 19005-3、PDF/A-1b は無効）を生成します。37 点の代替フォントパックは必要時のみ遅延取得し（フォント埋め込み済みの場合は 0 KB ダウンロード）、conforms !== true の場合はダウンロードを厳格に遮断します（2026-12-06 に veraPDF 1.30.4 で 533 件を検証し、適合率 97.0%・誤ラベル 0 件。50 MB 超ではモバイル RAM 上限の注意あり）。</li><li>スキャンして PDF 作成はユーザー操作時のみカメラを要求し（マウント時は起動せず、終了やタブ非表示で停止）、ローカル写真アップロード（最大 50 ページ / 100 MB）と 4 点透視補正・フィルターを備えます。PDF インスペクターは 6 タブの読み取り専用検査を最大 500 ページ・8,000 オブジェクトまで実行し、JSON および数式インジェクション対策済み UTF-8 BOM 付き CSV で書き出せます。</li><li>HEIC から PDF は 3 段階のローカルパイプラインでデコードします。Safari ネイティブの createImageBitmap、ISOBMFF パーサーと WebCodecs VideoDecoder (Display P3 から sRGB への色空間変換付き)、およびネイティブ HEIC と WebCodecs HEVC の両方が使えない場合の遅延ロード版 hpvcd (v0.3.6) WASM フォールバックに対応します。</li><li>PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ の組み込み Translator、LanguageDetector、Summarizer API を用いて端末内のみで動作し（モデルの重みはユーザー操作時のみダウンロードし、本文は外部へ一切送信しません）、非対応環境ではローカルの pdf-to-text または ocr-pdf へフォールバックします。</li><li>Android アプリでは公開済み 52 ツールすべてがオフラインで動作し、任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回利用時にダウンロードされます。</li></ul>
     </section>
 
     <section id="incremental-save">

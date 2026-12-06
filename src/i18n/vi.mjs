@@ -63,7 +63,7 @@ export default {
 
   common: {
     playCtaHome: 'Tải app Android trên Google Play',
-    playCtaChangelog: 'Cài Android 1.0.3 từ Google Play',
+    playCtaChangelog: 'Cài Android 1.1.0 từ Google Play',
     allChangesLink: 'Toàn bộ lịch sử phát hành',
     readMoreArchitecture: 'Đọc kiến trúc pdfcore và máy chủ',
     readMoreLicenses: 'Xem danh sách thư viện nguồn mở',
@@ -80,9 +80,9 @@ export default {
     // 50 chars (<= 60)
     title: 'Tài liệu kỹ thuật Robindocs: Kiến trúc & Phiên bản',
     // 141 chars (110-158)
-    description: 'Tổng quan kỹ thuật Robindocs: 65 công cụ PDF web (58 trình duyệt, 7 máy chủ), 16 công cụ Android offline, kiến trúc, phát hành và giấy phép.',
+    description: 'Tổng quan kỹ thuật Robindocs: 65 công cụ PDF web (58 trình duyệt, 7 máy chủ), 52 công cụ Android offline, kiến trúc, phát hành và giấy phép.',
     h1: 'Tài liệu nhà phát triển Robindocs',
-    lead: 'Robindocs là trình đọc, chỉnh sửa và chuyển đổi PDF do XLAB phát triển trên pdfcore, engine C++20 tự xây dựng dựa trên PDFium và qpdf. Nền tảng web chạy 65 công cụ PDF cùng 1 trang hub chuyển đổi (66 trang hoạt động, 33 trình chuyển định dạng) qua 10 ngôn ngữ, ứng dụng Android cung cấp 16 công cụ ngoại tuyến trên Google Play và bản iOS đang được chuẩn bị.',
+    lead: 'Robindocs là trình đọc, chỉnh sửa và chuyển đổi PDF do XLAB phát triển trên pdfcore, engine C++20 tự xây dựng dựa trên PDFium và qpdf. Nền tảng web chạy 65 công cụ PDF cùng 1 trang hub chuyển đổi (66 trang hoạt động, 33 trình chuyển định dạng) qua 10 ngôn ngữ, ứng dụng Android cung cấp 52 công cụ ngoại tuyến trên Google Play và bản iOS đang được chuẩn bị.',
     actions: {
       architecture: 'Kiến trúc hệ thống',
       changelog: 'Nhật ký phát hành',
@@ -90,13 +90,13 @@ export default {
     metricsAriaLabel: 'Thông số kỹ thuật',
     metrics: [
       { value: '65 + 1', label: 'Công cụ web + hub chuyển đổi', detail: '58 chạy bằng WASM/AI tại trình duyệt, 7 công cụ Office chạy trong RAM máy chủ' },
-      { value: '16', label: 'Công cụ Android offline', detail: 'Android 7.0+ (arm64-v8a), phiên bản 1.0.3 (build 7)' },
+      { value: '52', label: 'Công cụ Android offline', detail: 'Android 7.0+ (arm64-v8a), phiên bản 1.1.0 (build 9)' },
       { value: '10', label: 'Ngôn ngữ hỗ trợ', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Thư viện giấy phép thoáng', detail: 'Chỉ dùng BSD, MIT, Apache-2.0, zlib và SIL OFL 1.1' },
     ],
     latestRelease: {
       heading: 'Phiên bản di động mới nhất',
-      version: 'Android 1.0.3 (build 7)',
+      version: 'Android 1.1.0 (build 9)',
       date: '2026-12-05',
       summary: 'Phân giải đúng đường dẫn thư mục trong Chi tiết tệp và chặn referrer của Play Store hoặc trình khởi chạy bám theo các lần mở tệp sau.',
       bullets: [
@@ -125,8 +125,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin, Jetpack Compose, Material 3, JNI pdfcore',
-          execution: '16 công cụ phát hành chạy offline trên máy; không xin quyền bộ nhớ hay máy ảnh',
-          status: 'Có mặt trên Google Play (1.0.3, build 7)',
+          execution: '52 công cụ phát hành chạy offline trên máy; không xin quyền bộ nhớ hay máy ảnh',
+          status: 'Có mặt trên Google Play (1.1.0, build 9)',
         },
         {
           surface: 'iOS và Mac Apple silicon',
@@ -155,7 +155,7 @@ export default {
         {
           key: 'changelog',
           title: 'Nhật ký phát hành',
-          summary: 'Lịch sử phiên bản đã xác minh gồm Android 1.0.0 đến 1.0.3, các mốc triển khai web trên robindocs.com và các bản TestFlight nội bộ cho iOS.',
+          summary: 'Lịch sử phiên bản đã xác minh gồm Android 1.0.0 đến 1.1.0, các mốc triển khai web trên robindocs.com và các bản TestFlight nội bộ cho iOS.',
           href: 'changelog/',
           cta: 'Xem nhật ký',
         },
@@ -185,14 +185,14 @@ export default {
     // 47 chars (<= 60)
     title: 'Kiến trúc Robindocs: pdfcore WASM & RAM máy chủ',
     // 141 chars (110-158)
-    description: 'Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 16 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.',
+    description: 'Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 52 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.',
     h1: 'Kiến trúc hệ thống Robindocs',
-    lead: 'Robindocs tách việc xử lý tài liệu thành hai luồng xác định rõ theo yêu cầu định dạng. Toàn bộ 58 công cụ PDF và Chrome AI trên trình duyệt cùng 16 công cụ đã phát hành trên Android chạy cục bộ tại thiết bị không tải tệp lên, trong khi 7 công cụ chuyển Office sang PDF chạy qua RAM máy chủ tách biệt và xoá ngay khi xong.',
+    lead: 'Robindocs tách việc xử lý tài liệu thành hai luồng xác định rõ theo yêu cầu định dạng. Toàn bộ 58 công cụ PDF và Chrome AI trên trình duyệt cùng 52 công cụ đã phát hành trên Android chạy cục bộ tại thiết bị không tải tệp lên, trong khi 7 công cụ chuyển Office sang PDF chạy qua RAM máy chủ tách biệt và xoá ngay khi xong.',
     diagram: {
       heading: 'Luồng xử lý tài liệu',
       caption: 'Hình 1: Luồng thực thi cục bộ pdfcore đối chiếu với luồng chuyển đổi Office trong RAM tách biệt.',
       ariaLabel: 'Sơ đồ kiến trúc minh hoạ luồng xử lý pdfcore cục bộ trên trình duyệt hoặc Android song song với luồng Go và Gotenberg chạy trong RAM cho Office sang PDF',
-      localTitle: 'Luồng A · Thiết bị & Trình duyệt (58 Web + 16 Android)',
+      localTitle: 'Luồng A · Thiết bị & Trình duyệt (58 Web + 45 Android)',
       localSub: 'Không tải lên · Chạy offline sau khi nạp',
       localStep1: '1. Đầu vào tệp',
       localStep1Detail: 'Bộ chọn hệ thống / Thả tệp (<= 100 MB)',
@@ -222,7 +222,7 @@ export default {
           'Scan sang PDF chỉ xin quyền camera khi người dùng bấm nút (không bao giờ xin lúc mở trang, tự tắt khi đóng hoặc ẩn tab), kèm phương án tải ảnh từ thiết bị (tối đa 50 trang / 100 MB) hỗ trợ căn chỉnh 4 góc phối cảnh và bộ lọc; trong khi Kiểm tra PDF (pdf-inspector) chạy chỉ đọc qua 6 tab với giới hạn 500 trang và 8.000 đối tượng cùng xuất JSON và CSV có UTF-8 BOM chống lỗi công thức.',
           'HEIC sang PDF giải mã cục bộ qua luồng 3 tầng: createImageBitmap gốc trên Safari, bộ tách ISOBMFF kết hợp WebCodecs VideoDecoder (chuyển Display P3 sang sRGB), và nhánh dự phòng WebAssembly hpvcd (v0.3.6) lưu nội bộ tải lười khi cả HEIC gốc lẫn WebCodecs HEVC đều không khả dụng.',
           'Dịch PDF và Tóm tắt PDF bằng AI chạy trên thiết bị ở Chrome 138+ máy tính qua các API tích hợp Translator, LanguageDetector và Summarizer (chỉ tải trọng số mô hình khi người dùng bấm và không gửi văn bản ra ngoài), đồng thời có phương án dự phòng sang pdf-to-text hoặc ocr-pdf trên trình duyệt khác.',
-          'Trong ứng dụng Android, cả 16 công cụ đều chạy offline; chỉ có gói OCR tiếng Việt tuỳ chọn và bộ phông biểu mẫu CJK mở rộng tải một lần ở lần dùng đầu.',
+          'Trong ứng dụng Android, cả 52 công cụ đều chạy offline; chỉ có gói OCR tiếng Việt tuỳ chọn và bộ phông biểu mẫu CJK mở rộng tải một lần ở lần dùng đầu.',
         ],
       },
       {
@@ -281,7 +281,7 @@ export default {
     // 48 chars (<= 60)
     title: 'Nhật ký phát hành Robindocs: Android, Web và iOS',
     // 141 chars (110-158)
-    description: 'Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.0.3, 65 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.',
+    description: 'Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.1.0, 65 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.',
     h1: 'Nhật ký phát hành Robindocs',
     lead: 'Nhật ký này ghi lại các bản phát hành Android chính thức trên Google Play, các mốc nền tảng web trên robindocs.com và các bản TestFlight iOS nội bộ. Mọi mốc ngày dùng giờ GMT+7 và khớp với tag phát hành trong kho mã nguồn.',
     introLinkPrefix: 'Thông tin cài đặt và cấu hình Android hỗ trợ được duy trì tại ',
@@ -289,6 +289,28 @@ export default {
     introLinkText: 'trang tải ứng dụng Android chính thức trên robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'android-1-1-0',
+        platform: 'Android',
+        version: '1.1.0 (build 9)',
+        date: '2026-12-06',
+        status: 'Thử nghiệm nội bộ · Google Play',
+        items: [
+          'Thêm 20 công cụ mới (nâng tổng số trên Android lên 52 công cụ: 45 trên thiết bị và 7 chuyển Office sang PDF trên RAM máy chủ): Làm phẳng PDF, Xóa siêu dữ liệu, Đếm từ PDF, Thêm lề PDF, Sửa siêu dữ liệu, PDF thang xám, Sửa tệp PDF, PDF sang WebP/TIFF/HTML, Văn bản/CSV/ZIP/ODS/ODP sang PDF, Đổi khổ trang PDF, Sách nhỏ PDF, Đánh số Bates, Kiểm tra PDF và Trích xuất ảnh.',
+          'Thiết kế lại màn hình Công cụ dạng lưới theo nhóm kèm tìm kiếm trên cả 10 ngôn ngữ.',
+          'Bổ sung gửi mã quyền lợi đã ký cho chuyển đổi máy chủ và sửa lỗi ổn định.',
+        ],
+      },
+      {
+        id: 'android-1-0-4',
+        platform: 'Android',
+        version: '1.0.4 (build 8)',
+        date: '2026-12-05',
+        status: 'Sản phẩm · Google Play',
+        items: [
+          'Hỗ trợ giới hạn một thiết bị mỗi gói, sửa lỗi đổi ngôn ngữ trực tiếp trong ứng dụng và nối nút xóa dữ liệu Robindocs trong Cài đặt.',
+        ],
+      },
       {
         id: 'web-2026-12-06-organize-og',
         platform: 'Web (robindocs.com)',

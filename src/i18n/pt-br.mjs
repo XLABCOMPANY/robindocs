@@ -63,7 +63,7 @@ export default {
 
   common: {
     playCtaHome: 'Baixar app Android no Google Play',
-    playCtaChangelog: 'Instalar Android 1.0.3 no Google Play',
+    playCtaChangelog: 'Instalar Android 1.1.0 no Google Play',
     allChangesLink: 'Histórico completo de versões',
     readMoreArchitecture: 'Ler arquitetura do pdfcore e servidor',
     readMoreLicenses: 'Inspecionar lista de dependências permissivas',
@@ -80,9 +80,9 @@ export default {
     // 55 chars (<= 60)
     title: 'Documentação Técnica Robindocs: Arquitetura e Versões',
     // 143 chars (110-158)
-    description: 'Visão técnica do Robindocs: 65 ferramentas PDF web (58 navegador, 7 servidor), 16 ferramentas Android offline, arquitetura, versões e licenças.',
+    description: 'Visão técnica do Robindocs: 65 ferramentas PDF web (58 navegador, 7 servidor), 52 ferramentas Android offline, arquitetura, versões e licenças.',
     h1: 'Documentação para desenvolvedores Robindocs',
-    lead: 'O Robindocs é um leitor, editor e conversor de PDF desenvolvido pela XLAB sobre o pdfcore, um motor interno em C++20 construído sobre PDFium e qpdf. A plataforma web executa 65 ferramentas PDF ativas mais 1 central de conversão de formatos (66 páginas, 33 conversores) em 10 idiomas, enquanto o aplicativo Android entrega 16 ferramentas offline no Google Play e a versão iOS está em preparação.',
+    lead: 'O Robindocs é um leitor, editor e conversor de PDF desenvolvido pela XLAB sobre o pdfcore, um motor interno em C++20 construído sobre PDFium e qpdf. A plataforma web executa 65 ferramentas PDF ativas mais 1 central de conversão de formatos (66 páginas, 33 conversores) em 10 idiomas, enquanto o aplicativo Android entrega 52 ferramentas offline no Google Play e a versão iOS está em preparação.',
     actions: {
       architecture: 'Arquitetura do sistema',
       changelog: 'Histórico de versões',
@@ -90,13 +90,13 @@ export default {
     metricsAriaLabel: 'Especificações técnicas',
     metrics: [
       { value: '65 + 1', label: 'Ferramentas web + conversor central', detail: '58 rodam em WASM/IA no navegador, 7 conversores Office rodam na RAM do servidor' },
-      { value: '16', label: 'Ferramentas Android offline', detail: 'Android 7.0+ (arm64-v8a), versão 1.0.3 (build 7)' },
+      { value: '52', label: 'Ferramentas Android offline', detail: 'Android 7.0+ (arm64-v8a), versão 1.1.0 (build 9)' },
       { value: '10', label: 'Idiomas suportados', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Pilha 100% permissiva', detail: 'Somente BSD, MIT, Apache-2.0, zlib e SIL OFL 1.1' },
     ],
     latestRelease: {
       heading: 'Último lançamento móvel',
-      version: 'Android 1.0.3 (build 7)',
+      version: 'Android 1.1.0 (build 9)',
       date: '2026-12-05',
       summary: 'Resolve caminhos reais do provedor de documentos nos detalhes do arquivo e impede que referenciadores de intent da Play Store ou do launcher persistam em aberturas futuras.',
       bullets: [
@@ -125,8 +125,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin, Jetpack Compose, Material 3, JNI pdfcore',
-          execution: '16 ferramentas lançadas rodam offline no aparelho; zero permissões de armazenamento ou câmera',
-          status: 'No ar no Google Play (1.0.3, build 7)',
+          execution: '52 ferramentas lançadas rodam offline no aparelho; zero permissões de armazenamento ou câmera',
+          status: 'No ar no Google Play (1.1.0, build 9)',
         },
         {
           surface: 'iOS e Mac Apple silicon',
@@ -155,7 +155,7 @@ export default {
         {
           key: 'changelog',
           title: 'Histórico de versões',
-          summary: 'Registro versionado cobrindo Android 1.0.0 a 1.0.3, lançamentos web em robindocs.com e marcos internos de TestFlight no iOS.',
+          summary: 'Registro versionado cobrindo Android 1.0.0 a 1.1.0, lançamentos web em robindocs.com e marcos internos de TestFlight no iOS.',
           href: 'changelog/',
           cta: 'Ver histórico',
         },
@@ -185,14 +185,14 @@ export default {
     // 53 chars (<= 60)
     title: 'Arquitetura Robindocs: pdfcore WASM e RAM do Servidor',
     // 139 chars (110-158)
-    description: 'Veja como o Robindocs executa 58 ferramentas web e 16 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.',
+    description: 'Veja como o Robindocs executa 58 ferramentas web e 52 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.',
     h1: 'Arquitetura do sistema Robindocs',
-    lead: 'O Robindocs divide a execução de documentos em dois caminhos determinísticos conforme os requisitos de formato. Todas as 58 ferramentas PDF e de IA do Chrome no navegador e as 16 ferramentas lançadas no app Android rodam localmente no dispositivo sem enviar arquivos, enquanto 7 conversores Office para PDF processam arquivos na RAM isolada do servidor e os apagam ao concluir.',
+    lead: 'O Robindocs divide a execução de documentos em dois caminhos determinísticos conforme os requisitos de formato. Todas as 58 ferramentas PDF e de IA do Chrome no navegador e as 52 ferramentas lançadas no app Android rodam localmente no dispositivo sem enviar arquivos, enquanto 7 conversores Office para PDF processam arquivos na RAM isolada do servidor e os apagam ao concluir.',
     diagram: {
       heading: 'Fluxo de processamento de documentos',
       caption: 'Figura 1: Caminho de execução local pdfcore versus fluxo de conversão Office isolado somente em RAM.',
       ariaLabel: 'Diagrama de fluxo arquitetural mostrando o processamento local do pdfcore no navegador ou Android ao lado do fluxo isolado Go e Gotenberg em RAM para Office para PDF',
-      localTitle: 'Caminho A · Dispositivo e Navegador (58 Web + 16 Android)',
+      localTitle: 'Caminho A · Dispositivo e Navegador (58 Web + 45 Android)',
       localSub: 'Zero envio de arquivos · Roda offline após carregar',
       localStep1: '1. Entrada do arquivo',
       localStep1Detail: 'Seletor do sistema / Arrastar (<= 100 MB)',
@@ -222,7 +222,7 @@ export default {
           'Digitalizar para PDF solicita acesso à câmera apenas ao clique do usuário (nunca ao montar a página, encerrando ao fechar ou ocultar a aba), inclui alternativa de envio de fotos locais (até 50 páginas / 100 MB) com ajuste de perspectiva em 4 cantos e filtros, enquanto o Inspetor de PDF funciona somente leitura em 6 abas com limites de 500 páginas e 8.000 objetos além de exportação JSON e CSV UTF-8 BOM protegido contra fórmulas.',
           'HEIC para PDF decodifica localmente em um fluxo de 3 camadas: createImageBitmap nativo no Safari, analisador ISOBMFF junto ao WebCodecs VideoDecoder (convertendo Display P3 para sRGB) e um fallback WebAssembly hpvcd (v0.3.6) incorporado e carregado sob demanda quando nem HEIC nativo nem WebCodecs HEVC estão disponíveis.',
           'Traduzir PDF e Resumir PDF com IA rodam no dispositivo no Chrome 138+ para desktop pelas APIs integradas Translator, LanguageDetector e Summarizer (baixando pesos do modelo somente ao clique do usuário, com zero envio externo de texto) e recorrem ao pdf-to-text ou ocr-pdf local nos demais navegadores.',
-          'No aplicativo Android, todas as 16 ferramentas lançadas funcionam offline; apenas o pacote opcional de OCR vietnamita e fontes extras CJK para formulários são baixados no primeiro uso.',
+          'No aplicativo Android, todas as 52 ferramentas lançadas funcionam offline; apenas o pacote opcional de OCR vietnamita e fontes extras CJK para formulários são baixados no primeiro uso.',
         ],
       },
       {
@@ -281,7 +281,7 @@ export default {
     // 50 chars (<= 60)
     title: 'Histórico de Versões Robindocs: Android, Web e iOS',
     // 139 chars (110-158)
-    description: 'Histórico versionado de lançamentos do Robindocs abrangendo Android 1.0.0 a 1.0.3, 65 ferramentas web em robindocs.com e TestFlight iOS.',
+    description: 'Histórico versionado de lançamentos do Robindocs abrangendo Android 1.0.0 a 1.1.0, 65 ferramentas web em robindocs.com e TestFlight iOS.',
     h1: 'Histórico de lançamentos do Robindocs',
     lead: 'Este registro documenta lançamentos verificados em produção no Google Play para Android, marcos da plataforma web em robindocs.com e compilações internas de TestFlight no iOS. Todas as datas seguem GMT+7 e refletem tags e commits reais do repositório.',
     introLinkPrefix: 'Instruções de instalação e requisitos de aparelhos Android compatíveis ficam na ',
@@ -289,6 +289,28 @@ export default {
     introLinkText: 'página de download e detalhes do app Android no robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'android-1-1-0',
+        platform: 'Android',
+        version: '1.1.0 (build 9)',
+        date: '2026-12-06',
+        status: 'Teste interno · Google Play',
+        items: [
+          'Adicionadas 20 novas ferramentas (total de 52 ferramentas no Android: 45 no dispositivo e 7 conversores Office para PDF na RAM do servidor): achatar, editar ou remover metadados, contador de palavras, adicionar margens, tons de cinza, reparar PDF, PDF para WebP/TIFF/HTML, Texto/CSV/ZIP/ODS/ODP para PDF, redimensionar, livreto, numeração Bates, inspetor PDF e extrair imagens.',
+          'Nova grade de Ferramentas agrupada por categorias com busca nos 10 idiomas.',
+          'Envio de token de direitos assinado nas conversões de servidor e correções de estabilidade.',
+        ],
+      },
+      {
+        id: 'android-1-0-4',
+        platform: 'Android',
+        version: '1.0.4 (build 8)',
+        date: '2026-12-05',
+        status: 'Produção · Google Play',
+        items: [
+          'Suporte a um aparelho por plano, correções na troca de idioma ao vivo e exclusão de dados do Robindocs nas Configurações.',
+        ],
+      },
       {
         id: 'web-2026-12-06-organize-og',
         platform: 'Web (robindocs.com)',

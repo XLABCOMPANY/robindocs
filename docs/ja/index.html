@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs 開発者ドキュメント：設計とリリース</title>
-<meta name="description" content="pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、16 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。">
+<meta name="description" content="pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、52 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/ja/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs 開発者ドキュメント">
 <meta property="og:title" content="Robindocs 開発者ドキュメント：設計とリリース">
-<meta property="og:description" content="pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、16 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。">
+<meta property="og:description" content="pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、52 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/ja/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs 開発者ドキュメント：設計とリリース">
-<meta name="twitter:description" content="pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、16 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。">
+<meta name="twitter:description" content="pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、52 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
@@ -108,7 +108,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/ja/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/ja/",
       "name": "Robindocs 開発者ドキュメント：設計とリリース",
-      "description": "pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、16 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。",
+      "description": "pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、52 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。",
       "inLanguage": "ja",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -153,7 +153,7 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Robindocs 開発者ドキュメント</h1>
-    <p class="lead">Robindocs は、XLAB が PDFium と qpdf をベースに開発した C++20 エンジン pdfcore 上で動作する PDF ビューア・編集・変換プラットフォームです。Web 版は 10 言語対応の 65 ツールと 1 つの変換ハブ (66 ページ、33 変換) を提供し、Android 版は Google Play で 16 のオフラインツールを配信しており、iOS 版も準備中です。</p>
+    <p class="lead">Robindocs は、XLAB が PDFium と qpdf をベースに開発した C++20 エンジン pdfcore 上で動作する PDF ビューア・編集・変換プラットフォームです。Web 版は 10 言語対応の 65 ツールと 1 つの変換ハブ (66 ページ、33 変換) を提供し、Android 版は Google Play で 52 のオフラインツールを配信しており、iOS 版も準備中です。</p>
     <div class="action-row">
       <a class="btn btn-primary" href="../ja/architecture/">システムアーキテクチャ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.xlab.robindocs&amp;referrer=utm_source%3Dxlabcompany.github.io%26utm_medium%3Dweb%26utm_campaign%3Dja_home%26utm_content%3Dhero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2a1 1 0 0 1 1.5-.86l12 7.8a1 1 0 0 1 0 1.72l-12 7.8A1 1 0 0 1 6.5 19.8V4.2z"/></svg><span>Google Play で Android 版を入手</span></a>
@@ -170,9 +170,9 @@
   <p class="spec-detail">58 ツールはブラウザ WASM/AI、7 つの Office 変換はサーバー RAM で処理</p>
 </div>
 <div class="spec-cell">
-  <p class="spec-val num">16</p>
+  <p class="spec-val num">52</p>
   <p class="spec-lbl">オフライン Android ツール</p>
-  <p class="spec-detail">Android 7.0+ (arm64-v8a)、バージョン 1.0.3 (build 7)</p>
+  <p class="spec-detail">Android 7.0+ (arm64-v8a)、バージョン 1.1.0 (build 9)</p>
 </div>
 <div class="spec-cell">
   <p class="spec-val num">10</p>
@@ -193,7 +193,7 @@
     <h2 id="latest-release-h">最新のモバイルリリース</h2>
     <div class="release-panel">
       <div>
-        <p class="release-meta-ver">Android 1.0.3 (build 7)</p>
+        <p class="release-meta-ver">Android 1.1.0 (build 9)</p>
         <p class="release-meta-date"><time datetime="2026-12-05">2026-12-05</time></p>
         <a class="doc-link-cta" href="../ja/changelog/"><span>すべてのリリース履歴</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       </div>
@@ -227,8 +227,8 @@
 <tr>
   <td><strong>Android (com.xlab.robindocs)</strong></td>
   <td>Kotlin、Jetpack Compose、Material 3、JNI pdfcore</td>
-  <td>公開済み 16 ツールが端末内でオフライン動作、ストレージ・カメラ権限不要</td>
-  <td>Google Play で公開中 (1.0.3, build 7)</td>
+  <td>公開済み 52 ツールが端末内でオフライン動作、ストレージ・カメラ権限不要</td>
+  <td>Google Play で公開中 (1.1.0, build 9)</td>
 </tr>
 <tr>
   <td><strong>iOS および Apple シリコン Mac</strong></td>
@@ -257,7 +257,7 @@
 <article class="doc-link-item">
   <div>
     <h3>リリース変更履歴</h3>
-    <p>Android 1.0.0 から 1.0.3 までの検証済みリリース履歴、robindocs.com の Web 公開情報、および iOS TestFlight の社内マイルストーンを記録しています。</p>
+    <p>Android 1.0.0 から 1.1.0 までの検証済みリリース履歴、robindocs.com の Web 公開情報、および iOS TestFlight の社内マイルストーンを記録しています。</p>
   </div>
   <a class="doc-link-cta" href="../ja/changelog/"><span>変更履歴を見る</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </article>

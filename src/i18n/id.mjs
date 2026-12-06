@@ -63,7 +63,7 @@ export default {
 
   common: {
     playCtaHome: 'Unduh app Android di Google Play',
-    playCtaChangelog: 'Pasang Android 1.0.3 di Google Play',
+    playCtaChangelog: 'Pasang Android 1.1.0 di Google Play',
     allChangesLink: 'Riwayat rilis lengkap',
     readMoreArchitecture: 'Baca arsitektur pdfcore dan server',
     readMoreLicenses: 'Periksa daftar pustaka permisif',
@@ -80,9 +80,9 @@ export default {
     // 55 chars (<= 60)
     title: 'Dokumentasi Pengembang Robindocs: Arsitektur & Rilis',
     // 134 chars (110-158)
-    description: 'Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.',
+    description: 'Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 52 alat Android luring, arsitektur, riwayat rilis, dan lisensi.',
     h1: 'Dokumentasi pengembang Robindocs',
-    lead: 'Robindocs adalah pembaca, editor, dan konverter PDF buatan XLAB yang berjalan di atas pdfcore, mesin C++20 internal berbasis PDFium dan qpdf. Platform webnya menjalankan 65 alat PDF aktif ditambah 1 pusat konversi format (66 halaman, 33 konverter) dalam 10 bahasa, sedangkan aplikasi Android menyediakan 16 alat luring di Google Play dan versi iOS sedang disiapkan.',
+    lead: 'Robindocs adalah pembaca, editor, dan konverter PDF buatan XLAB yang berjalan di atas pdfcore, mesin C++20 internal berbasis PDFium dan qpdf. Platform webnya menjalankan 65 alat PDF aktif ditambah 1 pusat konversi format (66 halaman, 33 konverter) dalam 10 bahasa, sedangkan aplikasi Android menyediakan 52 alat luring di Google Play dan versi iOS sedang disiapkan.',
     actions: {
       architecture: 'Arsitektur sistem',
       changelog: 'Catatan rilis',
@@ -90,13 +90,13 @@ export default {
     metricsAriaLabel: 'Spesifikasi teknis',
     metrics: [
       { value: '65 + 1', label: 'Alat web aktif + pusat konversi', detail: '58 berjalan di WASM/AI browser, 7 konverter Office berjalan di RAM server' },
-      { value: '16', label: 'Alat Android luring', detail: 'Android 7.0+ (arm64-v8a), versi 1.0.3 (build 7)' },
+      { value: '52', label: 'Alat Android luring', detail: 'Android 7.0+ (arm64-v8a), versi 1.1.0 (build 9)' },
       { value: '10', label: 'Bahasa yang didukung', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Tumpukan lisensi permisif', detail: 'Hanya BSD, MIT, Apache-2.0, zlib, dan SIL OFL 1.1' },
     ],
     latestRelease: {
       heading: 'Rilis seluler terbaru',
-      version: 'Android 1.0.3 (build 7)',
+      version: 'Android 1.1.0 (build 9)',
       date: '2026-12-05',
       summary: 'Menampilkan jalur penyedia dokumen asli di rincian file serta menghentikan perujuk intent Play Store atau peluncur terbawa ke pembukaan file berikutnya.',
       bullets: [
@@ -125,8 +125,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin, Jetpack Compose, Material 3, JNI pdfcore',
-          execution: '16 alat rilis berjalan luring di perangkat; nol izin penyimpanan atau kamera',
-          status: 'Tersedia di Google Play (1.0.3, build 7)',
+          execution: '52 alat rilis berjalan luring di perangkat; nol izin penyimpanan atau kamera',
+          status: 'Tersedia di Google Play (1.1.0, build 9)',
         },
         {
           surface: 'iOS & Mac Apple silicon',
@@ -155,7 +155,7 @@ export default {
         {
           key: 'changelog',
           title: 'Catatan rilis',
-          summary: 'Riwayat versi terverifikasi mencakup Android 1.0.0 hingga 1.0.3, peluncuran web di robindocs.com, dan pencapaian TestFlight internal iOS.',
+          summary: 'Riwayat versi terverifikasi mencakup Android 1.0.0 hingga 1.1.0, peluncuran web di robindocs.com, dan pencapaian TestFlight internal iOS.',
           href: 'changelog/',
           cta: 'Lihat catatan rilis',
         },
@@ -185,14 +185,14 @@ export default {
     // 47 chars (<= 60)
     title: 'Arsitektur Robindocs: pdfcore WASM & RAM Server',
     // 144 chars (110-158)
-    description: 'Pelajari cara Robindocs menjalankan 58 alat browser dan 16 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.',
+    description: 'Pelajari cara Robindocs menjalankan 58 alat browser dan 52 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.',
     h1: 'Arsitektur sistem Robindocs',
-    lead: 'Robindocs membagi pemrosesan dokumen menjadi dua jalur deterministik berdasarkan kebutuhan format. Seluruh 58 alat PDF dan Chrome AI browser serta 16 alat aplikasi Android berjalan lokal di perangkat tanpa mengunggah file, sedangkan 7 konverter Office ke PDF memproses file lewat RAM server terisolasi dan langsung menghapusnya setelah selesai.',
+    lead: 'Robindocs membagi pemrosesan dokumen menjadi dua jalur deterministik berdasarkan kebutuhan format. Seluruh 58 alat PDF dan Chrome AI browser serta 52 alat aplikasi Android berjalan lokal di perangkat tanpa mengunggah file, sedangkan 7 konverter Office ke PDF memproses file lewat RAM server terisolasi dan langsung menghapusnya setelah selesai.',
     diagram: {
       heading: 'Alur pemrosesan dokumen',
       caption: 'Gambar 1: Jalur eksekusi lokal pdfcore versus jalur konversi Office khusus RAM yang terisolasi.',
       ariaLabel: 'Diagram alur arsitektur yang menunjukkan pemrosesan lokal pdfcore di browser atau Android berdampingan dengan jalur RAM Go dan Gotenberg untuk Office ke PDF',
-      localTitle: 'Jalur A · Perangkat & Browser (58 Web + 16 Android)',
+      localTitle: 'Jalur A · Perangkat & Browser (58 Web + 45 Android)',
       localSub: 'Nol unggahan file · Luring setelah dimuat',
       localStep1: '1. Input file',
       localStep1Detail: 'Pemilih sistem / Letakkan file (<= 100 MB)',
@@ -222,7 +222,7 @@ export default {
           'Pindai ke PDF hanya meminta akses kamera saat pengguna mengeklik (tidak pernah saat halaman dimuat, dan berhenti saat ditutup atau tab disembunyikan), dilengkapi cadangan unggah foto lokal (hingga 50 halaman / 100 MB) dengan pelurusan perspektif 4 sudut dan filter, sedangkan PDF Inspector berjalan baca-saja di 6 tab dengan batas 500 halaman dan 8.000 objek serta ekspor JSON dan CSV UTF-8 BOM yang aman terhadap rumus.',
           'HEIC ke PDF mendekode secara lokal lewat jalur 3 tingkat: createImageBitmap asli Safari, pengurai ISOBMFF bersama WebCodecs VideoDecoder (mengonversi Display P3 ke sRGB), serta cadangan WebAssembly hpvcd (v0.3.6) vendored muat tunda saat HEIC asli maupun WebCodecs HEVC tidak tersedia.',
           'Terjemahkan PDF dan Ringkas PDF AI berjalan di perangkat pada Chrome 138+ desktop melalui API bawaan Translator, LanguageDetector, dan Summarizer (mengunduh bobot model hanya saat diklik pengguna, tanpa unggahan teks eksternal) dan beralih ke pdf-to-text atau ocr-pdf lokal di browser lain.',
-          'Di aplikasi Android, seluruh 16 alat rilis bekerja luring; hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh pada pemakaian pertama.',
+          'Di aplikasi Android, seluruh 52 alat rilis bekerja luring; hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh pada pemakaian pertama.',
         ],
       },
       {
@@ -281,7 +281,7 @@ export default {
     // 43 chars (<= 60)
     title: 'Catatan Rilis Robindocs: Android, Web & iOS',
     // 141 chars (110-158)
-    description: 'Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.0.3, 65 alat web di robindocs.com, dan build TestFlight internal iOS.',
+    description: 'Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.1.0, 65 alat web di robindocs.com, dan build TestFlight internal iOS.',
     h1: 'Catatan rilis Robindocs',
     lead: 'Catatan rilis ini mendokumentasikan rilis produksi Android di Google Play, pencapaian platform web di robindocs.com, dan build TestFlight internal iOS. Semua tanggal mengikuti GMT+7 dan mencerminkan tag rilis serta komit repositori yang sebenarnya.',
     introLinkPrefix: 'Rincian pemasangan dan persyaratan perangkat Android yang didukung dikelola di ',
@@ -289,6 +289,28 @@ export default {
     introLinkText: 'halaman unduhan dan rincian rilis Android robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'android-1-1-0',
+        platform: 'Android',
+        version: '1.1.0 (build 9)',
+        date: '2026-12-06',
+        status: 'Uji Internal · Google Play',
+        items: [
+          'Menambahkan 20 alat baru (total 52 alat Android: 45 di perangkat dan 7 konverter Office ke PDF di RAM server): Ratakan PDF, Edit/Hapus metadata, Penghitung kata, Tambah margin, Skala abu-abu, Perbaiki PDF, PDF ke WebP/TIFF/HTML, Teks/CSV/ZIP/ODS/ODP ke PDF, Ubah ukuran, Buklet, Penomoran Bates, Inspektur PDF, dan Ekstrak gambar.',
+          'Tata letak kisi Alat baru berdasarkan kategori dengan pencarian di seluruh 10 bahasa.',
+          'Pengiriman token hak akses bertanda tangan untuk konversi server dan perbaikan stabilitas.',
+        ],
+      },
+      {
+        id: 'android-1-0-4',
+        platform: 'Android',
+        version: '1.0.4 (build 8)',
+        date: '2026-12-05',
+        status: 'Produksi · Google Play',
+        items: [
+          'Dukungan satu ponsel per paket, perbaikan ganti bahasa langsung, dan penghapusan data Robindocs di Pengaturan.',
+        ],
+      },
       {
         id: 'web-2026-12-06-organize-og',
         platform: 'Web (robindocs.com)',

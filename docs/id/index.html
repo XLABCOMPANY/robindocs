@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dokumentasi Pengembang Robindocs: Arsitektur &amp; Rilis</title>
-<meta name="description" content="Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
+<meta name="description" content="Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 52 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/id/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dokumentasi Pengembang Robindocs">
 <meta property="og:title" content="Dokumentasi Pengembang Robindocs: Arsitektur &amp; Rilis">
-<meta property="og:description" content="Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
+<meta property="og:description" content="Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 52 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/id/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dokumentasi Pengembang Robindocs: Arsitektur &amp; Rilis">
-<meta name="twitter:description" content="Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
+<meta name="twitter:description" content="Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 52 alat Android luring, arsitektur, riwayat rilis, dan lisensi.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
@@ -110,7 +110,7 @@
       "@id": "https://xlabcompany.github.io/robindocs/id/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/id/",
       "name": "Dokumentasi Pengembang Robindocs: Arsitektur & Rilis",
-      "description": "Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 16 alat Android luring, arsitektur, riwayat rilis, dan lisensi.",
+      "description": "Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 52 alat Android luring, arsitektur, riwayat rilis, dan lisensi.",
       "inLanguage": "id",
       "dateModified": "2026-12-06",
       "isPartOf": {
@@ -155,7 +155,7 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Dokumentasi pengembang Robindocs</h1>
-    <p class="lead">Robindocs adalah pembaca, editor, dan konverter PDF buatan XLAB yang berjalan di atas pdfcore, mesin C++20 internal berbasis PDFium dan qpdf. Platform webnya menjalankan 65 alat PDF aktif ditambah 1 pusat konversi format (66 halaman, 33 konverter) dalam 10 bahasa, sedangkan aplikasi Android menyediakan 16 alat luring di Google Play dan versi iOS sedang disiapkan.</p>
+    <p class="lead">Robindocs adalah pembaca, editor, dan konverter PDF buatan XLAB yang berjalan di atas pdfcore, mesin C++20 internal berbasis PDFium dan qpdf. Platform webnya menjalankan 65 alat PDF aktif ditambah 1 pusat konversi format (66 halaman, 33 konverter) dalam 10 bahasa, sedangkan aplikasi Android menyediakan 52 alat luring di Google Play dan versi iOS sedang disiapkan.</p>
     <div class="action-row">
       <a class="btn btn-primary" href="../id/architecture/">Arsitektur sistem<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.xlab.robindocs&amp;referrer=utm_source%3Dxlabcompany.github.io%26utm_medium%3Dweb%26utm_campaign%3Did_home%26utm_content%3Dhero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2a1 1 0 0 1 1.5-.86l12 7.8a1 1 0 0 1 0 1.72l-12 7.8A1 1 0 0 1 6.5 19.8V4.2z"/></svg><span>Unduh app Android di Google Play</span></a>
@@ -172,9 +172,9 @@
   <p class="spec-detail">58 berjalan di WASM/AI browser, 7 konverter Office berjalan di RAM server</p>
 </div>
 <div class="spec-cell">
-  <p class="spec-val num">16</p>
+  <p class="spec-val num">52</p>
   <p class="spec-lbl">Alat Android luring</p>
-  <p class="spec-detail">Android 7.0+ (arm64-v8a), versi 1.0.3 (build 7)</p>
+  <p class="spec-detail">Android 7.0+ (arm64-v8a), versi 1.1.0 (build 9)</p>
 </div>
 <div class="spec-cell">
   <p class="spec-val num">10</p>
@@ -195,7 +195,7 @@
     <h2 id="latest-release-h">Rilis seluler terbaru</h2>
     <div class="release-panel">
       <div>
-        <p class="release-meta-ver">Android 1.0.3 (build 7)</p>
+        <p class="release-meta-ver">Android 1.1.0 (build 9)</p>
         <p class="release-meta-date"><time datetime="2026-12-05">2026-12-05</time></p>
         <a class="doc-link-cta" href="../id/changelog/"><span>Riwayat rilis lengkap</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       </div>
@@ -229,8 +229,8 @@
 <tr>
   <td><strong>Android (com.xlab.robindocs)</strong></td>
   <td>Kotlin, Jetpack Compose, Material 3, JNI pdfcore</td>
-  <td>16 alat rilis berjalan luring di perangkat; nol izin penyimpanan atau kamera</td>
-  <td>Tersedia di Google Play (1.0.3, build 7)</td>
+  <td>52 alat rilis berjalan luring di perangkat; nol izin penyimpanan atau kamera</td>
+  <td>Tersedia di Google Play (1.1.0, build 9)</td>
 </tr>
 <tr>
   <td><strong>iOS &amp; Mac Apple silicon</strong></td>
@@ -259,7 +259,7 @@
 <article class="doc-link-item">
   <div>
     <h3>Catatan rilis</h3>
-    <p>Riwayat versi terverifikasi mencakup Android 1.0.0 hingga 1.0.3, peluncuran web di robindocs.com, dan pencapaian TestFlight internal iOS.</p>
+    <p>Riwayat versi terverifikasi mencakup Android 1.0.0 hingga 1.1.0, peluncuran web di robindocs.com, dan pencapaian TestFlight internal iOS.</p>
   </div>
   <a class="doc-link-cta" href="../id/changelog/"><span>Lihat catatan rilis</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </article>

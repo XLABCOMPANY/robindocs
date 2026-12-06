@@ -60,7 +60,7 @@ export default {
 
   common: {
     playCtaHome: 'Google Play에서 Android 앱 받기',
-    playCtaChangelog: 'Google Play에서 Android 1.0.3 설치',
+    playCtaChangelog: 'Google Play에서 Android 1.1.0 설치',
     allChangesLink: '전체 출시 내역 보기',
     readMoreArchitecture: 'pdfcore 및 서버 아키텍처 읽기',
     readMoreLicenses: '허용형 오픈소스 목록 확인',
@@ -77,7 +77,7 @@ export default {
     title: 'Robindocs 개발자 문서: 아키텍처 및 출시 기록',
     description: '웹 PDF 도구 65종(브라우저 58종, 서버 7종), 오프라인 Android 도구 16종, 시스템 아키텍처, 버전별 출시 내역 및 오픈소스 라이선스 기술 개요입니다.',
     h1: 'Robindocs 개발자 문서',
-    lead: 'Robindocs는 XLAB이 PDFium과 qpdf를 기반으로 자체 개발한 C++20 엔진 pdfcore 위에서 동작하는 PDF 뷰어·편집기·변환기입니다. 웹 플랫폼은 10개 언어로 65개 도구와 1개 변환 허브(66페이지, 변환기 33종)를 제공하며, Android 앱은 Google Play에서 16개 오프라인 도구를 제공하고 iOS 버전도 출시를 준비 중입니다.',
+    lead: 'Robindocs는 XLAB이 PDFium과 qpdf를 기반으로 자체 개발한 C++20 엔진 pdfcore 위에서 동작하는 PDF 뷰어·편집기·변환기입니다. 웹 플랫폼은 10개 언어로 65개 도구와 1개 변환 허브(66페이지, 변환기 33종)를 제공하며, Android 앱은 Google Play에서 52개 오프라인 도구를 제공하고 iOS 버전도 출시를 준비 중입니다.',
     actions: {
       architecture: '시스템 아키텍처',
       changelog: '출시 변경 내역',
@@ -85,13 +85,13 @@ export default {
     metricsAriaLabel: '기술 사양',
     metrics: [
       { value: '65 + 1', label: '라이브 웹 도구 + 변환 허브', detail: '58개는 브라우저 WASM/AI, 7개 Office 변환은 서버 RAM에서 처리' },
-      { value: '16', label: '오프라인 Android 도구', detail: 'Android 7.0+ (arm64-v8a), 버전 1.0.3 (build 7)' },
+      { value: '52', label: '오프라인 Android 도구', detail: 'Android 7.0+ (arm64-v8a), 버전 1.1.0 (build 9)' },
       { value: '10', label: '지원 언어', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: '허용형 라이선스만 사용', detail: 'BSD, MIT, Apache-2.0, zlib, SIL OFL 1.1로만 구성' },
     ],
     latestRelease: {
       heading: '최신 모바일 출시',
-      version: 'Android 1.0.3 (build 7)',
+      version: 'Android 1.1.0 (build 9)',
       date: '2026-12-05',
       summary: '파일 세부 정보 패널에서 실제 문서 공급자 경로를 해석해 표시하고, Play 스토어나 런처 인텐트 참조 정보가 이후 파일을 열 때도 남지 않도록 개선했습니다.',
       bullets: [
@@ -120,8 +120,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin, Jetpack Compose, Material 3, JNI pdfcore',
-          execution: '출시된 16개 도구가 기기 내 오프라인 작동, 저장공간·카메라 권한 미요구',
-          status: 'Google Play 출시 (1.0.3, build 7)',
+          execution: '출시된 52개 도구가 기기 내 오프라인 작동, 저장공간·카메라 권한 미요구',
+          status: 'Google Play 출시 (1.1.0, build 9)',
         },
         {
           surface: 'iOS 및 Apple Silicon Mac',
@@ -150,7 +150,7 @@ export default {
         {
           key: 'changelog',
           title: '출시 변경 내역',
-          summary: 'Android 1.0.0부터 1.0.3까지의 검증된 출시 기록, robindocs.com 웹 출시 내역, iOS TestFlight 내부 마일스톤을 정리했습니다.',
+          summary: 'Android 1.0.0부터 1.1.0까지의 검증된 출시 기록, robindocs.com 웹 출시 내역, iOS TestFlight 내부 마일스톤을 정리했습니다.',
           href: 'changelog/',
           cta: '변경 내역 보기',
         },
@@ -178,9 +178,9 @@ export default {
 
   architecture: {
     title: 'Robindocs 아키텍처: WASM과 서버 RAM',
-    description: '58개 브라우저 PDF 및 Chrome AI 도구와 16개 Android 도구가 pdfcore로 기기 내 로컬 실행되고 7개 Office 변환기만 격리된 서버 RAM에서 작동하는 구조를 설명합니다.',
+    description: '58개 브라우저 PDF 및 Chrome AI 도구와 52개 Android 도구가 pdfcore로 기기 내 로컬 실행되고 7개 Office 변환기만 격리된 서버 RAM에서 작동하는 구조를 설명합니다.',
     h1: 'Robindocs 시스템 아키텍처',
-    lead: 'Robindocs는 문서 형식 요구 사항에 따라 실행 경로를 두 가지 결정적 파이프라인으로 분리합니다. 58개 브라우저 PDF 및 Chrome AI 도구와 16개 Android 앱 도구는 업로드 없이 기기 내에서 로컬 실행되며, 7개 Office-to-PDF 변환기만 격리된 서버 RAM을 거쳐 완료 즉시 삭제됩니다.',
+    lead: 'Robindocs는 문서 형식 요구 사항에 따라 실행 경로를 두 가지 결정적 파이프라인으로 분리합니다. 58개 브라우저 PDF 및 Chrome AI 도구와 52개 Android 앱 도구는 업로드 없이 기기 내에서 로컬 실행되며, 7개 Office-to-PDF 변환기만 격리된 서버 RAM을 거쳐 완료 즉시 삭제됩니다.',
     diagram: {
       heading: '문서 처리 흐름',
       caption: '그림 1: 기기·브라우저 내 로컬 pdfcore 실행 경로와 격리된 RAM 전용 Office 변환 파이프라인 비교.',
@@ -215,7 +215,7 @@ export default {
           '스캔하여 PDF 만들기는 사용자 클릭 시에만 카메라를 요청하고(마운트 시 절대 요청하지 않으며 창 닫기나 탭 숨김 시 즉시 중지) 4모서리 원근 보정과 필터가 포함된 로컬 사진 업로드 대체(최대 50페이지 / 100 MB)를 제공합니다. PDF 검사기는 6개 탭에서 500페이지·8,000개체 한도 내 읽기 전용 검사와 JSON 및 수식 안전 UTF-8 BOM CSV 내보내기를 지원합니다.',
           'HEIC-to-PDF는 3단계 로컬 파이프라인으로 디코딩합니다. Safari 네이티브 createImageBitmap, ISOBMFF 파서와 WebCodecs VideoDecoder(Display P3→sRGB 변환 포함), 그리고 네이티브 HEIC와 WebCodecs HEVC가 모두 불가능할 때 지연 로드되는 내장 hpvcd(v0.3.6) WASM 폴백을 순차 적용합니다.',
           'PDF 번역과 AI PDF 요약은 데스크톱 Chrome 138+의 내장 Translator, LanguageDetector, Summarizer API로 기기 내에서만 실행되며(사용자 클릭 시에만 모델 가중치를 내려받고 외부 텍스트 전송은 없음), 미지원 환경에서는 로컬 pdf-to-text 또는 ocr-pdf로 대체됩니다.',
-          'Android 앱에서는 출시된 16개 도구 전체가 오프라인으로 작동하며, 선택 항목인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 내려받습니다.',
+          'Android 앱에서는 출시된 52개 도구 전체가 오프라인으로 작동하며, 선택 항목인 베트남어 OCR 팩과 추가 CJK 양식 글꼴만 처음 사용할 때 한 번 내려받습니다.',
         ],
       },
       {
@@ -272,7 +272,7 @@ export default {
 
   changelog: {
     title: 'Robindocs 변경 내역: Android·웹·iOS 출시 기록',
-    description: 'Google Play의 Android 1.0.0~1.0.3, robindocs.com 웹 도구 65종, 사내 iOS TestFlight 빌드의 버전별 검증된 출시 기록입니다.',
+    description: 'Google Play의 Android 1.0.0~1.1.0, robindocs.com 웹 도구 65종, 사내 iOS TestFlight 빌드의 버전별 검증된 출시 기록입니다.',
     h1: 'Robindocs 출시 변경 내역',
     lead: '이 변경 내역은 Google Play에 출시된 정식 Android 버전, robindocs.com 웹 플랫폼 마일스톤, 사내 iOS TestFlight 빌드를 기록합니다. 모든 날짜는 GMT+7 기준이며 실제 저장소 태그와 커밋을 반영합니다.',
     introLinkPrefix: '설치 안내 및 지원 Android 기기 요구 사항은 ',
@@ -280,6 +280,28 @@ export default {
     introLinkText: 'robindocs.com의 Google Play 출시 안내',
     introLinkSuffix: ' 페이지에서 유지 관리됩니다.',
     releases: [
+      {
+        id: 'android-1-1-0',
+        platform: 'Android',
+        version: '1.1.0 (build 9)',
+        date: '2026-12-06',
+        status: '내부 테스트 · Google Play',
+        items: [
+          '새 도구 20종 추가(Android 총 52개 도구: 기기 내 45종 + 서버 RAM Office 변환 7종): 평탄화, 메타데이터 편집/제거, 단어 수 세기, 여백 추가, 흑백 변환, 복구, WebP/TIFF/HTML 변환, 텍스트/CSV/ZIP/ODS/ODP를 PDF로 변환, 크기 조정, 소책자, 베이츠 번호, PDF 검사기, 이미지 추출.',
+          '10개 언어 전체에서 검색과 카테고리별 그리드를 제공하는 새 도구 화면 적용.',
+          '서버 변환용 서명된 권한 토큰 전달 및 안정성 수정.',
+        ],
+      },
+      {
+        id: 'android-1-0-4',
+        platform: 'Android',
+        version: '1.0.4 (build 8)',
+        date: '2026-12-05',
+        status: '정식 출시 · Google Play',
+        items: [
+          '플랜당 1기기 지원, 실시간 언어 전환 수정, 설정의 Robindocs 데이터 삭제 연동 추가.',
+        ],
+      },
       {
         id: 'web-2026-12-06-organize-og',
         platform: 'Web (robindocs.com)',
