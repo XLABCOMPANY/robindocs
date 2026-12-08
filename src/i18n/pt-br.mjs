@@ -21,6 +21,7 @@ export default {
     onThisPage: 'Nesta página',
     lastUpdatedLabel: 'Atualizado',
     lastUpdatedDate: '2026-12-07',
+    pageUpdatedDates: { 'changelog/': '2026-12-08' },
   },
 
   nav: {
@@ -289,6 +290,21 @@ export default {
     introLinkText: 'página de download e detalhes do app Android no robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-08-in-place-text-edit',
+        platform: 'Web (robindocs.com)',
+        version: 'Edição direta de texto em PDF estilo Word em /edit-pdf',
+        date: '2026-12-08',
+        status: 'Produção · No ar',
+        items: [
+          'Lançou a edição direta de texto em PDF no estilo Word em /edit-pdf (com pdfcore 0.13): abre na aba padrão "Editar texto" para clicar em parágrafos existentes e editar no local com refluxo automático dentro dos quadros.',
+          'Adicionou correspondência de fontes em 4 níveis sob demanda (OFL/Apache, fora do pacote WASM): reutiliza fontes incorporadas primeiro, depois 30 famílias abertas (Be Vietnam Pro, Roboto, Inter e outras), pacotes de métrica equivalente (Liberation, Carlito, Caladea, Gelasio, Selawik) e reserva Noto com aviso de substituição.',
+          'Adicionou barra de formatação estilo Word (Fonte, Tamanho da fonte, Negrito, Itálico, Sublinhado, Tachado, Cor do texto, alinhamento, Espaçamento entre linhas, listas com marcadores e numeradas), adicionar/mover/redimensionar/excluir blocos, Conectar quadros / Desconectar quadro e Fluir texto entre páginas.',
+          'Adicionou edição de Célula da tabela, Localizar e substituir em todo o documento (pulando trechos que causariam estouro) e Reconhecer texto para editar (OCR) em páginas digitalizadas.',
+          'Adicionou proteção contra estouro ao vivo que bloqueia o salvamento até o texto caber, além de aviso de assinatura digital ("Editar mesmo assim") antes de alterar documentos assinados.',
+          'Apps Android e iOS: edição direta de texto em PDF em breve.',
+        ],
+      },
       {
         id: 'web-2026-12-07-desktop-workspace',
         platform: 'Web (robindocs.com)',

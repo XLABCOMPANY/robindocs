@@ -16,7 +16,7 @@
 
 ---
 
-Robindocs lets users read, annotate, fill forms, sign, organize, compress, and convert PDF files across the web and mobile devices. It is developed and operated by [XLAB](https://xlabcompany.com/) on `pdfcore`, an in-house C++20 engine built over PDFium and qpdf. This repository holds the public developer documentation, architecture diagrams, release changelog, and static build scripts.
+Robindocs lets users read, edit text in place (on the web), annotate, fill forms, sign, organize, compress, and convert PDF files across the web and mobile devices. It is developed and operated by [XLAB](https://xlabcompany.com/) on `pdfcore`, an in-house C++20 engine built over PDFium and qpdf. This repository holds the public developer documentation, architecture diagrams, release changelog, and static build scripts.
 
 > **Official channel.** Robindocs for Android is [distributed on Google Play](https://play.google.com/store/apps/details?id=com.xlab.robindocs&referrer=utm_source%3Dgithub.com%26utm_medium%3Dweb%26utm_campaign%3Drobindocs%26utm_content%3Dreadme), its official distribution channel. This repository does not offer an APK download.
 
@@ -36,6 +36,13 @@ Robindocs separates document processing into two paths:
 Full architecture diagram and lifecycle details: [Robindocs engine and server architecture](https://xlabcompany.github.io/robindocs/architecture/).
 
 ## Latest release
+
+**Web (`robindocs.com`) Word-like in-place PDF text editing · 2026-12-08**
+
+- Shipped Word-like in-place PDF text editing on `/edit-pdf` (powered by `pdfcore 0.13`): opens on the default **Edit text** tab so users can click existing paragraphs to rewrite text directly with automatic reflow inside frames.
+- Added 4-tier lazy font matching (OFL/Apache, not bundled into WASM): embedded document fonts first, then 30 open-source font families (Be Vietnam Pro, Roboto, Inter, and more), metric-compatible packs (Liberation, Carlito, Caladea, Gelasio, Selawik), and Noto fallback with substitution notices.
+- Added full Word-style text formatting, Link frames & flow across pages, Add/move/resize/delete text blocks, table cell editing, whole-document Find & Replace, OCR-to-edit on scanned pages, overflow protection, and digital signature warnings (`Edit anyway`).
+- Android & iOS apps: in-place PDF text editing is coming soon.
 
 **Web (`robindocs.com`) Desktop workspace overhaul · 2026-12-07**
 

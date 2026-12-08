@@ -110,7 +110,7 @@
       "name": "Robindocs 更新日志：Android、网页与 iOS 发布",
       "description": "涵盖 Google Play 上 Android 1.0.0 至 1.1.0 版本、robindocs.com 65 个网页工具以及 iOS TestFlight 内部构建的已验证发布历史。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-08",
       "isPartOf": {
         "@id": "https://xlabcompany.github.io/robindocs/#website"
       },
@@ -191,7 +191,18 @@
 <section class="doc-section">
   <div class="wrap">
     <div class="release-list">
-      <section class="release-entry" id="web-2026-12-07-desktop-workspace" aria-labelledby="web-2026-12-07-desktop-workspace-h">
+      <section class="release-entry" id="web-2026-12-08-in-place-text-edit" aria-labelledby="web-2026-12-08-in-place-text-edit-h">
+  <div class="release-side">
+    <span class="release-platform">Web (robindocs.com)</span>
+    <span class="release-date"><time datetime="2026-12-08">2026-12-08</time></span>
+    <span class="release-status">生产环境 · 已上线</span>
+  </div>
+  <div>
+    <h2 id="web-2026-12-08-in-place-text-edit-h">/edit-pdf 上线类 Word 的 PDF 原地文字编辑</h2>
+    <ul><li>在 /edit-pdf 上线类 Word 的 PDF 原地文字编辑（基于 pdfcore 0.13）：默认进入“编辑文字”标签页，点击现有段落即可原地改字并在文本框内自动换行重排。</li><li>新增 4 级懒加载字体匹配（OFL/Apache 许可，不打入 WASM 包体积）：优先复用文档内嵌字体，依次匹配 30 套开源字体家族（Be Vietnam Pro、Roboto、Inter 等）、度量兼容字体包（Liberation、Carlito、Caladea、Gelasio、Selawik）及 Noto 备选字体，并提供替代提示。</li><li>提供类 Word 格式工具栏（字体、字号、加粗、斜体、下划线、删除线、文字颜色、对齐、行距、项目符号与编号列表），支持添加/移动/缩放/删除文字块、链接文本框 / 取消链接以及跨页续排文字。</li><li>新增表格单元格编辑、全文档查找和替换（自动跳过会导致溢出的匹配项）以及面向扫描页的识别文字以便编辑 (OCR)。</li><li>加入防溢出保护（实时警告并在超出可用空间时阻止保存）及数字签名提醒（“继续编辑”确认）。</li><li>Android 与 iOS 应用：PDF 原地文字编辑即将推出。</li></ul>
+  </div>
+</section>
+<section class="release-entry" id="web-2026-12-07-desktop-workspace" aria-labelledby="web-2026-12-07-desktop-workspace-h">
   <div class="release-side">
     <span class="release-platform">Web (robindocs.com)</span>
     <span class="release-date"><time datetime="2026-12-07">2026-12-07</time></span>

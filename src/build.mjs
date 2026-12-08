@@ -735,11 +735,23 @@ function renderFaqBody({ spec, copy, rel }) {
 </section>`;
 }
 
+/**
+ * Returns the true last-modified date (YYYY-MM-DD) for a specific page slug.
+ * 💡 WHY: Prevents date-spoofing untouched pages in JSON-LD `dateModified` and
+ *    `sitemap.xml` `<lastmod>` when only specific routes (such as `changelog/`) changed.
+ * @param {object} copy - Locale copy dictionary
+ * @param {string} slug - Relative page slug ('' | 'architecture/' | 'changelog/' | ...)
+ * @returns {string}
+ */
+function pageUpdatedDate(copy, slug) {
+  return copy.meta.pageUpdatedDates?.[slug] || copy.meta.lastUpdatedDate || '2026-12-05';
+}
+
 function buildSitemap(activeLocales) {
   const urls = [];
   for (const loc of activeLocales) {
-    const lastmod = loc.copy.meta.lastUpdatedDate || '2026-12-05';
     for (const slug of PAGE_SLUGS) {
+      const lastmod = pageUpdatedDate(loc.copy, slug);
       const locUrl = `${SITE_URL}${pagePath(loc.spec.prefix, slug)}`;
       const altLinks = activeLocales
         .map((alt) => `    <xhtml:link rel="alternate" hreflang="${esc(alt.spec.hreflang)}" href="${esc(`${SITE_URL}${pagePath(alt.spec.prefix, slug)}`)}"/>`)
@@ -858,7 +870,7 @@ async function build() {
         name: cfg.title,
         description: cfg.description,
         inLanguage: spec.hreflang,
-        dateModified: copy.meta.lastUpdatedDate,
+        dateModified: pageUpdatedDate(copy, cfg.slug),
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': ANDROID_APP_ID },
         publisher: { '@id': ORG_ID },

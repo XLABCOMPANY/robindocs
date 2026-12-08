@@ -112,7 +112,7 @@
       "name": "Robindocs Changelog: Android, Web & iOS Releases",
       "description": "Versioned release history for Robindocs across Android 1.0.0 to 1.1.0, 65 web tools on robindocs.com, and internal iOS TestFlight builds.",
       "inLanguage": "en",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-08",
       "isPartOf": {
         "@id": "https://xlabcompany.github.io/robindocs/#website"
       },
@@ -193,7 +193,18 @@
 <section class="doc-section">
   <div class="wrap">
     <div class="release-list">
-      <section class="release-entry" id="web-2026-12-07-desktop-workspace" aria-labelledby="web-2026-12-07-desktop-workspace-h">
+      <section class="release-entry" id="web-2026-12-08-in-place-text-edit" aria-labelledby="web-2026-12-08-in-place-text-edit-h">
+  <div class="release-side">
+    <span class="release-platform">Web (robindocs.com)</span>
+    <span class="release-date"><time datetime="2026-12-08">2026-12-08</time></span>
+    <span class="release-status">Production · Live</span>
+  </div>
+  <div>
+    <h2 id="web-2026-12-08-in-place-text-edit-h">Word-like in-place PDF text editing on /edit-pdf</h2>
+    <ul><li>Shipped Word-like in-place PDF text editing on /edit-pdf (powered by pdfcore 0.13): opens on the default &quot;Edit text&quot; tab so you can click existing paragraphs to rewrite text directly with automatic line reflow inside frames.</li><li>Added 4-tier lazy font matching (OFL/Apache, never bundled into WASM): reuses embedded document fonts first, then matches 30 open-source font families (Be Vietnam Pro, Roboto, Inter, and more), metric-compatible packs (Liberation, Carlito, Caladea, Gelasio, Selawik), or Noto fallback with a substitution notice.</li><li>Added a Word-style formatting toolbar (Font, Font size, Bold, Italic, Underline, Strikethrough, Text colour, alignment, Line spacing, Bulleted and Numbered lists), Add/move/resize/delete text blocks, Link frames / Unlink frame, and Flow text across pages.</li><li>Added Table cell editing, whole-document Find &amp; Replace (with overflow-safe match skipping), and Recognize text to edit (OCR) on scanned pages.</li><li>Added live overflow warnings with save blocking until text fits, plus a digital signature warning (&quot;Edit anyway&quot;) before modifying signed documents.</li><li>Android &amp; iOS apps: in-place PDF text editing is coming soon.</li></ul>
+  </div>
+</section>
+<section class="release-entry" id="web-2026-12-07-desktop-workspace" aria-labelledby="web-2026-12-07-desktop-workspace-h">
   <div class="release-side">
     <span class="release-platform">Web (robindocs.com)</span>
     <span class="release-date"><time datetime="2026-12-07">2026-12-07</time></span>

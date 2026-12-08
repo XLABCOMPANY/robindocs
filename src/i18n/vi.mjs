@@ -21,6 +21,7 @@ export default {
     onThisPage: 'Trên trang này',
     lastUpdatedLabel: 'Cập nhật',
     lastUpdatedDate: '2026-12-07',
+    pageUpdatedDates: { 'changelog/': '2026-12-08' },
   },
 
   nav: {
@@ -289,6 +290,21 @@ export default {
     introLinkText: 'trang tải ứng dụng Android chính thức trên robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-08-in-place-text-edit',
+        platform: 'Web (robindocs.com)',
+        version: 'Sửa chữ PDF tại chỗ như Word trên /edit-pdf',
+        date: '2026-12-08',
+        status: 'Chính thức · Đang chạy',
+        items: [
+          'Phát hành tính năng sửa chữ PDF tại chỗ như Word trên /edit-pdf (chạy trên pdfcore 0.13): mở mặc định ở tab "Sửa chữ", bấm thẳng vào đoạn văn có sẵn để sửa nội dung với chế độ tự xuống dòng trong khung.',
+          'Bổ sung khớp phông 4 tầng tải lười (giấy phép OFL/Apache, không nhúng vào gói WASM): ưu tiên dùng lại phông nhúng trong tệp, sau đó khớp 30 họ phông mở (Be Vietnam Pro, Roboto, Inter…), gói phông cùng độ rộng (Liberation, Carlito, Caladea, Gelasio, Selawik) và Noto dự phòng kèm thông báo khi thay phông.',
+          'Thêm thanh định dạng kiểu Word (Phông chữ, Cỡ chữ, In đậm, In nghiêng, Gạch chân, Gạch ngang, Màu chữ, căn lề, Giãn dòng, danh sách chấm đầu dòng và đánh số), thêm/dời/đổi cỡ/xoá đoạn, Nối khung / Bỏ nối khung và Chảy chữ sang trang kế tiếp.',
+          'Bổ sung sửa Ô bảng, Tìm & Thay toàn tài liệu (tự bỏ qua vị trí gây tràn khung) và Nhận dạng chữ để sửa (OCR) ngay trên trang scan.',
+          'Thêm cảnh báo tràn khung trực tiếp kèm chặn lưu cho tới khi vừa khung, và cảnh báo chữ ký số ("Vẫn sửa") trước khi thay đổi nội dung tệp đã ký.',
+          'Ứng dụng Android & iOS: tính năng sửa chữ PDF tại chỗ sắp có.',
+        ],
+      },
       {
         id: 'web-2026-12-07-desktop-workspace',
         platform: 'Web (robindocs.com)',

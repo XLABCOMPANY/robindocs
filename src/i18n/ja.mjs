@@ -21,6 +21,7 @@ export default {
     onThisPage: 'このページの内容',
     lastUpdatedLabel: '更新日',
     lastUpdatedDate: '2026-12-07',
+    pageUpdatedDates: { 'changelog/': '2026-12-08' },
   },
 
   nav: {
@@ -280,6 +281,21 @@ export default {
     introLinkText: 'robindocs.com の Google Play リリース案内',
     introLinkSuffix: ' を参照してください。',
     releases: [
+      {
+        id: 'web-2026-12-08-in-place-text-edit',
+        platform: 'Web (robindocs.com)',
+        version: '/edit-pdf で Word 風の PDF 本文直接編集を公開',
+        date: '2026-12-08',
+        status: '本番公開中・稼働中',
+        items: [
+          '/edit-pdf で Word 風の PDF 本文直接編集を公開しました（pdfcore 0.13 搭載）。既定の「文字を編集」タブから既存段落をクリックし、枠内の自動折り返し付きでその場で書き換えられます。',
+          '4 段階の遅延ロードフォント照合を追加（OFL/Apache、WASM 本体に未同梱）：埋め込みフォントを最優先し、30 種類のオープンソース書体（Be Vietnam Pro、Roboto、Inter 等）、メトリック互換パック（Liberation、Carlito、Caladea、Gelasio、Selawik）、Noto フォールバックの順に照合し代替通知を表示します。',
+          'Word 風書式ツールバー（フォント、フォントサイズ、太字、斜体、下線、取り消し線、文字色、揃え、行間、箇条書き・番号付きリスト）、文字ブロックの追加・移動・リサイズ・削除、枠を連結 / 連結を解除、ページをまたいで文字を流す機能を搭載しました。',
+          '表のセル編集、文書全体の検索と置換（はみ出す箇所を自動スキップ）、スキャンページ向けの文字認識して編集する (OCR) を追加しました。',
+          'はみ出し時のリアルタイム警告と保存ブロック、さらに電子署名付き PDF の編集前確認（「このまま編集」）を追加しました。',
+          'Android・iOS アプリ：PDF 本文の直接編集は近日対応予定です。',
+        ],
+      },
       {
         id: 'web-2026-12-07-desktop-workspace',
         platform: 'Web (robindocs.com)',

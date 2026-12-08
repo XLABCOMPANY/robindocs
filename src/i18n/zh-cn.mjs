@@ -21,6 +21,7 @@ export default {
     onThisPage: '本页目录',
     lastUpdatedLabel: '更新于',
     lastUpdatedDate: '2026-12-07',
+    pageUpdatedDates: { 'changelog/': '2026-12-08' },
   },
 
   nav: {
@@ -280,6 +281,21 @@ export default {
     introLinkText: 'robindocs.com 的 Google Play 发布详情页',
     introLinkSuffix: '。',
     releases: [
+      {
+        id: 'web-2026-12-08-in-place-text-edit',
+        platform: 'Web (robindocs.com)',
+        version: '/edit-pdf 上线类 Word 的 PDF 原地文字编辑',
+        date: '2026-12-08',
+        status: '生产环境 · 已上线',
+        items: [
+          '在 /edit-pdf 上线类 Word 的 PDF 原地文字编辑（基于 pdfcore 0.13）：默认进入“编辑文字”标签页，点击现有段落即可原地改字并在文本框内自动换行重排。',
+          '新增 4 级懒加载字体匹配（OFL/Apache 许可，不打入 WASM 包体积）：优先复用文档内嵌字体，依次匹配 30 套开源字体家族（Be Vietnam Pro、Roboto、Inter 等）、度量兼容字体包（Liberation、Carlito、Caladea、Gelasio、Selawik）及 Noto 备选字体，并提供替代提示。',
+          '提供类 Word 格式工具栏（字体、字号、加粗、斜体、下划线、删除线、文字颜色、对齐、行距、项目符号与编号列表），支持添加/移动/缩放/删除文字块、链接文本框 / 取消链接以及跨页续排文字。',
+          '新增表格单元格编辑、全文档查找和替换（自动跳过会导致溢出的匹配项）以及面向扫描页的识别文字以便编辑 (OCR)。',
+          '加入防溢出保护（实时警告并在超出可用空间时阻止保存）及数字签名提醒（“继续编辑”确认）。',
+          'Android 与 iOS 应用：PDF 原地文字编辑即将推出。',
+        ],
+      },
       {
         id: 'web-2026-12-07-desktop-workspace',
         platform: 'Web (robindocs.com)',

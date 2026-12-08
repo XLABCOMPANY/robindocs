@@ -21,6 +21,7 @@ export default {
     onThisPage: '이 페이지 목차',
     lastUpdatedLabel: '업데이트',
     lastUpdatedDate: '2026-12-07',
+    pageUpdatedDates: { 'changelog/': '2026-12-08' },
   },
 
   nav: {
@@ -280,6 +281,21 @@ export default {
     introLinkText: 'robindocs.com의 Google Play 출시 안내',
     introLinkSuffix: ' 페이지에서 유지 관리됩니다.',
     releases: [
+      {
+        id: 'web-2026-12-08-in-place-text-edit',
+        platform: 'Web (robindocs.com)',
+        version: '/edit-pdf에서 Word 스타일 PDF 본문 직접 편집 출시',
+        date: '2026-12-08',
+        status: '정식 운영 중 · 라이브',
+        items: [
+          '/edit-pdf에 Word 스타일 PDF 본문 직접 편집 기능을 출시했습니다(pdfcore 0.13 기반). 기본 "텍스트 편집" 탭에서 기존 문단을 클릭해 상자 안 자동 줄바꿈으로 바로 고칠 수 있습니다.',
+          '4단계 지연 로드 글꼴 매칭 추가(OFL/Apache, WASM 번들 미포함): 문서 포함 글꼴을 최우선 재사용하고 30개 오픈소스 글꼴군(Be Vietnam Pro, Roboto, Inter 등), 메트릭 호환 팩(Liberation, Carlito, Caladea, Gelasio, Selawik), Noto 대체 글꼴 순으로 맞추며 대체 안내를 표시합니다.',
+          'Word 스타일 서식 도구 모음(글꼴, 글꼴 크기, 굵게, 기울임꼴, 밑줄, 취소선, 글자색, 정렬, 줄 간격, 글머리 기호 및 번호 매기기 목록), 텍스트 블록 추가/이동/크기 조절/삭제, 프레임 연결 / 연결 해제, 페이지 간 텍스트 이어쓰기를 추가했습니다.',
+          '표 셀 편집, 문서 전체 찾기 및 바꾸기(넘침이 생기는 항목 자동 건너뛰기), 스캔 페이지용 글자 인식 후 편집하기 (OCR)를 지원합니다.',
+          '실시간 넘침 경고와 저장 차단 보호, 전자 서명된 PDF 수정 전 확인("계속 편집") 경고를 추가했습니다.',
+          'Android 및 iOS 앱: PDF 본문 직접 편집 기능은 곧 출시 예정입니다.',
+        ],
+      },
       {
         id: 'web-2026-12-07-desktop-workspace',
         platform: 'Web (robindocs.com)',

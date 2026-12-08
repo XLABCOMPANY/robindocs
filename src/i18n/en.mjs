@@ -23,6 +23,7 @@ export default {
     onThisPage: 'On this page',
     lastUpdatedLabel: 'Updated',
     lastUpdatedDate: '2026-12-07',
+    pageUpdatedDates: { 'changelog/': '2026-12-08' },
   },
 
   nav: {
@@ -294,6 +295,21 @@ export default {
     introLinkText: 'Google Play release details on robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-08-in-place-text-edit',
+        platform: 'Web (robindocs.com)',
+        version: 'Word-like in-place PDF text editing on /edit-pdf',
+        date: '2026-12-08',
+        status: 'Production · Live',
+        items: [
+          'Shipped Word-like in-place PDF text editing on /edit-pdf (powered by pdfcore 0.13): opens on the default "Edit text" tab so you can click existing paragraphs to rewrite text directly with automatic line reflow inside frames.',
+          'Added 4-tier lazy font matching (OFL/Apache, never bundled into WASM): reuses embedded document fonts first, then matches 30 open-source font families (Be Vietnam Pro, Roboto, Inter, and more), metric-compatible packs (Liberation, Carlito, Caladea, Gelasio, Selawik), or Noto fallback with a substitution notice.',
+          'Added a Word-style formatting toolbar (Font, Font size, Bold, Italic, Underline, Strikethrough, Text colour, alignment, Line spacing, Bulleted and Numbered lists), Add/move/resize/delete text blocks, Link frames / Unlink frame, and Flow text across pages.',
+          'Added Table cell editing, whole-document Find & Replace (with overflow-safe match skipping), and Recognize text to edit (OCR) on scanned pages.',
+          'Added live overflow warnings with save blocking until text fits, plus a digital signature warning ("Edit anyway") before modifying signed documents.',
+          'Android & iOS apps: in-place PDF text editing is coming soon.',
+        ],
+      },
       {
         id: 'web-2026-12-07-desktop-workspace',
         platform: 'Web (robindocs.com)',

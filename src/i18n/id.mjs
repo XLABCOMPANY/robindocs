@@ -21,6 +21,7 @@ export default {
     onThisPage: 'Di halaman ini',
     lastUpdatedLabel: 'Diperbarui',
     lastUpdatedDate: '2026-12-07',
+    pageUpdatedDates: { 'changelog/': '2026-12-08' },
   },
 
   nav: {
@@ -289,6 +290,21 @@ export default {
     introLinkText: 'halaman unduhan dan rincian rilis Android robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-08-in-place-text-edit',
+        platform: 'Web (robindocs.com)',
+        version: 'Edit teks PDF langsung bergaya Word di /edit-pdf',
+        date: '2026-12-08',
+        status: 'Produksi · Aktif',
+        items: [
+          'Meluncurkan pengeditan teks PDF langsung bergaya Word di /edit-pdf (ditenagai pdfcore 0.13): terbuka pada tab bawaan "Edit teks" agar Anda dapat mengklik paragraf yang ada dan mengedit langsung dengan aliran ulang otomatis di dalam bingkai.',
+          'Menambahkan pencocokan font 4 tingkat yang dimuat malas (OFL/Apache, tidak dibundel ke WASM): memprioritaskan font tertanam, lalu 30 keluarga font terbuka (Be Vietnam Pro, Roboto, Inter, dll.), paket metrik setara (Liberation, Carlito, Caladea, Gelasio, Selawik), dan cadangan Noto lengkap dengan pemberitahuan penggantian.',
+          'Menambahkan bilah alat format bergaya Word (Font, Ukuran font, Tebal, Miring, Garis bawah, Coret, Warna teks, perataan, Jarak baris, daftar poin dan bernomor), tambah/pindah/ubah ukuran/hapus blok teks, Hubungkan bingkai / Lepas tautan, dan Alirkan teks lintas halaman.',
+          'Menambahkan pengeditan Sel tabel, Cari & Ganti seluruh dokumen (melewati kecocokan yang meluap), serta Kenali teks untuk diedit (OCR) pada halaman pindaian.',
+          'Menambahkan peringatan luapan langsung dengan pemblokiran simpan hingga teks muat, serta peringatan tanda tangan digital ("Tetap edit") sebelum mengubah PDF bertanda tangan.',
+          'Aplikasi Android & iOS: pengeditan teks PDF langsung segera hadir.',
+        ],
+      },
       {
         id: 'web-2026-12-07-desktop-workspace',
         platform: 'Web (robindocs.com)',

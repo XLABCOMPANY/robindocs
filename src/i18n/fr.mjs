@@ -21,6 +21,7 @@ export default {
     onThisPage: 'Sur cette page',
     lastUpdatedLabel: 'Mis à jour',
     lastUpdatedDate: '2026-12-07',
+    pageUpdatedDates: { 'changelog/': '2026-12-08' },
   },
 
   nav: {
@@ -280,6 +281,21 @@ export default {
     introLinkText: 'la fiche de téléchargement Android de Robindocs sur Google Play',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'web-2026-12-08-in-place-text-edit',
+        platform: 'Web (robindocs.com)',
+        version: 'Édition directe de texte PDF façon Word sur /edit-pdf',
+        date: '2026-12-08',
+        status: 'Production · En ligne',
+        items: [
+          'Déploiement de la modification directe de texte PDF façon Word sur /edit-pdf (propulsée par pdfcore 0.13) : ouverture sur l’onglet par défaut « Modifier le texte » pour cliquer sur les paragraphes existants et réécrire sur place avec retour à la ligne automatique.',
+          'Correspondance de polices en 4 niveaux chargées à la demande (OFL/Apache, hors bundle WASM) : réutilisation prioritaire des polices intégrées, puis 30 familles open source (Be Vietnam Pro, Roboto, Inter, etc.), packs à métriques compatibles (Liberation, Carlito, Caladea, Gelasio, Selawik) et secours Noto avec avis de substitution.',
+          'Barre de mise en forme façon Word (Police, Taille de police, Gras, Italique, Souligné, Barré, Couleur du texte, alignement, Interligne, listes à puces et numérotées), ajout/déplacement/redimensionnement/suppression de blocs, Lier les cadres / Délier le cadre et Faire couler le texte entre les pages.',
+          'Édition de Cellule de tableau, Rechercher et remplacer sur tout le document (en ignorant les remplacements qui déborderaient) et Reconnaître le texte pour modifier (OCR) sur les pages scannées.',
+          'Protection anti-débordement avec alerte en direct et blocage de l’enregistrement tant que le texte déborde, plus avertissement de signature numérique (« Modifier quand même ») avant de modifier un PDF signé.',
+          'Applications Android et iOS : modification directe de texte PDF bientôt disponible.',
+        ],
+      },
       {
         id: 'web-2026-12-07-desktop-workspace',
         platform: 'Web (robindocs.com)',
