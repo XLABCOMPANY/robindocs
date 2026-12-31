@@ -4,6 +4,9 @@
  *    URLs from `robindocs-guide/scripts/ref/vi.json` (no trailing slashes), and 100% unique anchor texts.
  */
 
+// RELEASE DATE: set the real day of the Android 1.2.0 release here.
+const RELEASE_DATE = '2026-12-31';
+
 export default {
   meta: {
     code: 'vi',
@@ -20,8 +23,8 @@ export default {
     breadcrumbLabel: 'Đường dẫn',
     onThisPage: 'Trên trang này',
     lastUpdatedLabel: 'Cập nhật',
-    lastUpdatedDate: '2026-12-07',
-    pageUpdatedDates: { 'changelog/': '2026-12-08' },
+    lastUpdatedDate: RELEASE_DATE,
+    pageUpdatedDates: { 'licenses/': '2026-12-07' },
   },
 
   nav: {
@@ -64,7 +67,7 @@ export default {
 
   common: {
     playCtaHome: 'Tải app Android trên Google Play',
-    playCtaChangelog: 'Cài Android 1.1.0 từ Google Play',
+    playCtaChangelog: 'Cài Android 1.2.0 từ Google Play',
     allChangesLink: 'Toàn bộ lịch sử phát hành',
     readMoreArchitecture: 'Đọc kiến trúc pdfcore và máy chủ',
     readMoreLicenses: 'Xem danh sách thư viện nguồn mở',
@@ -81,9 +84,9 @@ export default {
     // 50 chars (<= 60)
     title: 'Tài liệu kỹ thuật Robindocs: Kiến trúc & Phiên bản',
     // 141 chars (110-158)
-    description: 'Tổng quan kỹ thuật Robindocs: 65 công cụ PDF web (58 trình duyệt, 7 máy chủ), 52 công cụ Android offline, kiến trúc, phát hành và giấy phép.',
+    description: 'Tổng quan kỹ thuật Robindocs: 65 công cụ PDF web (58 trình duyệt, 7 máy chủ), 65 công cụ Android, kiến trúc, phát hành và giấy phép.',
     h1: 'Tài liệu nhà phát triển Robindocs',
-    lead: 'Robindocs là trình đọc, chỉnh sửa và chuyển đổi PDF do XLAB phát triển trên pdfcore, engine C++20 tự xây dựng dựa trên PDFium và qpdf. Nền tảng web chạy 65 công cụ PDF cùng 1 trang hub chuyển đổi (66 trang hoạt động, 33 trình chuyển định dạng) qua 10 ngôn ngữ, ứng dụng Android cung cấp 52 công cụ ngoại tuyến trên Google Play và bản iOS đang được chuẩn bị.',
+    lead: 'Robindocs là trình đọc, chỉnh sửa và chuyển đổi PDF do XLAB phát triển trên pdfcore, engine C++20 tự xây dựng dựa trên PDFium và qpdf. Nền tảng web chạy 65 công cụ PDF cùng 1 trang hub chuyển đổi (66 trang hoạt động, 33 trình chuyển định dạng) qua 10 ngôn ngữ. Ứng dụng Android trên Google Play có đủ 65 công cụ đó (58 chạy trên máy và 7 trên máy chủ), và bản iOS đang được chuẩn bị.',
     actions: {
       architecture: 'Kiến trúc hệ thống',
       changelog: 'Nhật ký phát hành',
@@ -91,19 +94,19 @@ export default {
     metricsAriaLabel: 'Thông số kỹ thuật',
     metrics: [
       { value: '65 + 1', label: 'Công cụ web + hub chuyển đổi', detail: '58 chạy bằng WASM/AI tại trình duyệt, 7 công cụ Office chạy trong RAM máy chủ' },
-      { value: '52', label: 'Công cụ Android offline', detail: 'Android 7.0+ (arm64-v8a), phiên bản 1.1.0 (build 9)' },
+      { value: '65', label: 'Công cụ Android', detail: '58 chạy trên điện thoại, 7 công cụ chuyển Office dùng máy chủ. Android 7.0+ (arm64-v8a), phiên bản 1.2.0 (build 11)' },
       { value: '10', label: 'Ngôn ngữ hỗ trợ', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Thư viện giấy phép thoáng', detail: 'Chỉ dùng BSD, MIT, Apache-2.0, zlib và SIL OFL 1.1' },
     ],
     latestRelease: {
       heading: 'Phiên bản di động mới nhất',
-      version: 'Android 1.1.0 (build 9)',
-      date: '2026-12-05',
-      summary: 'Phân giải đúng đường dẫn thư mục trong Chi tiết tệp và chặn referrer của Play Store hoặc trình khởi chạy bám theo các lần mở tệp sau.',
+      version: 'Android 1.2.0 (build 11)',
+      date: RELEASE_DATE,
+      summary: 'Ứng dụng Android nay có đủ 65 công cụ của trang web và sửa được chữ có sẵn trong PDF với gói Pro.',
       bullets: [
-        'Hiển thị đường dẫn thư mục thực tế hoặc nhãn nguồn chia sẻ riêng khi mở PDF từ ứng dụng nhắn tin và email.',
-        'Giới hạn ghi nhận intent referrer chỉ cho các thao tác VIEW, EDIT và SEND có mang URI tệp.',
-        'Tiếp nối Android 1.0.2 (build 6) với phông chữ biểu mẫu CJK tải theo nhu cầu, cảnh báo thiếu ký tự và xác nhận lưu an toàn.',
+        'Thêm Scan thành PDF, So sánh PDF, Dịch PDF và, trên điện thoại có hỗ trợ, Tóm tắt PDF bằng AI.',
+        'Chuyển PDF sang Excel, PowerPoint, PDF/A và EPUB, và chuyển Markdown, HTML, EPUB, TIFF, SVG sang PDF.',
+        'Chỉ xin quyền máy ảnh khi bạn mở máy ảnh trong Scan thành PDF.',
       ],
     },
     platformSection: {
@@ -126,8 +129,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin, Jetpack Compose, Material 3, JNI pdfcore',
-          execution: '52 công cụ phát hành chạy offline trên máy; không xin quyền bộ nhớ hay máy ảnh',
-          status: 'Có mặt trên Google Play (1.1.0, build 9)',
+          execution: '58 công cụ chạy trên điện thoại và 7 công cụ dùng máy chủ; không có quyền bộ nhớ; quyền máy ảnh chỉ dùng cho Scan thành PDF',
+          status: 'Có mặt trên Google Play (1.2.0, build 11)',
         },
         {
           surface: 'iOS và Mac Apple silicon',
@@ -156,7 +159,7 @@ export default {
         {
           key: 'changelog',
           title: 'Nhật ký phát hành',
-          summary: 'Lịch sử phiên bản đã xác minh gồm Android 1.0.0 đến 1.1.0, các mốc triển khai web trên robindocs.com và các bản TestFlight nội bộ cho iOS.',
+          summary: 'Lịch sử phiên bản đã xác minh gồm Android 1.0.0 đến 1.2.0, các mốc triển khai web trên robindocs.com và các bản TestFlight nội bộ cho iOS.',
           href: 'changelog/',
           cta: 'Xem nhật ký',
         },
@@ -186,14 +189,14 @@ export default {
     // 47 chars (<= 60)
     title: 'Kiến trúc Robindocs: pdfcore WASM & RAM máy chủ',
     // 141 chars (110-158)
-    description: 'Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 52 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.',
+    description: 'Tìm hiểu cách Robindocs chạy cục bộ 58 công cụ web và 58 công cụ Android qua pdfcore, còn 7 công cụ Office chạy trong RAM máy chủ tách biệt.',
     h1: 'Kiến trúc hệ thống Robindocs',
-    lead: 'Robindocs tách việc xử lý tài liệu thành hai luồng xác định rõ theo yêu cầu định dạng. Toàn bộ 58 công cụ PDF và Chrome AI trên trình duyệt cùng 52 công cụ đã phát hành trên Android chạy cục bộ tại thiết bị không tải tệp lên, trong khi 7 công cụ chuyển Office sang PDF chạy qua RAM máy chủ tách biệt và xoá ngay khi xong.',
+    lead: 'Robindocs tách việc xử lý tài liệu thành hai luồng xác định rõ theo yêu cầu định dạng. Toàn bộ 58 công cụ PDF và Chrome AI trên trình duyệt cùng 58 công cụ chạy trên máy của ứng dụng Android đều xử lý tại thiết bị và không tải tài liệu lên. 7 công cụ chuyển Office sang PDF chạy qua RAM máy chủ tách biệt và xoá tệp ngay khi xong.',
     diagram: {
       heading: 'Luồng xử lý tài liệu',
       caption: 'Hình 1: Luồng thực thi cục bộ pdfcore đối chiếu với luồng chuyển đổi Office trong RAM tách biệt.',
       ariaLabel: 'Sơ đồ kiến trúc minh hoạ luồng xử lý pdfcore cục bộ trên trình duyệt hoặc Android song song với luồng Go và Gotenberg chạy trong RAM cho Office sang PDF',
-      localTitle: 'Luồng A · Thiết bị & Trình duyệt (58 Web + 45 Android)',
+      localTitle: 'Luồng A · Thiết bị & Trình duyệt (58 Web + 58 Android)',
       localSub: 'Không tải lên · Chạy offline sau khi nạp',
       localStep1: '1. Đầu vào tệp',
       localStep1Detail: 'Bộ chọn hệ thống / Thả tệp (<= 100 MB)',
@@ -223,7 +226,8 @@ export default {
           'Scan sang PDF chỉ xin quyền camera khi người dùng bấm nút (không bao giờ xin lúc mở trang, tự tắt khi đóng hoặc ẩn tab), kèm phương án tải ảnh từ thiết bị (tối đa 50 trang / 100 MB) hỗ trợ căn chỉnh 4 góc phối cảnh và bộ lọc; trong khi Kiểm tra PDF (pdf-inspector) chạy chỉ đọc qua 6 tab với giới hạn 500 trang và 8.000 đối tượng cùng xuất JSON và CSV có UTF-8 BOM chống lỗi công thức.',
           'HEIC sang PDF giải mã cục bộ qua luồng 3 tầng: createImageBitmap gốc trên Safari, bộ tách ISOBMFF kết hợp WebCodecs VideoDecoder (chuyển Display P3 sang sRGB), và nhánh dự phòng WebAssembly hpvcd (v0.3.6) lưu nội bộ tải lười khi cả HEIC gốc lẫn WebCodecs HEVC đều không khả dụng.',
           'Dịch PDF và Tóm tắt PDF bằng AI chạy trên thiết bị ở Chrome 138+ máy tính qua các API tích hợp Translator, LanguageDetector và Summarizer (chỉ tải trọng số mô hình khi người dùng bấm và không gửi văn bản ra ngoài), đồng thời có phương án dự phòng sang pdf-to-text hoặc ocr-pdf trên trình duyệt khác.',
-          'Trong ứng dụng Android, cả 52 công cụ đều chạy offline; chỉ có gói OCR tiếng Việt tuỳ chọn và bộ phông biểu mẫu CJK mở rộng tải một lần ở lần dùng đầu.',
+          'Trong ứng dụng Android, 58 công cụ chạy trên điện thoại. Gói OCR tiếng Việt, phông bổ sung, ngôn ngữ dịch và mô hình tóm tắt cần Internet ở lần tải đầu tiên.',
+          'Trên Android, Dịch PDF và Tóm tắt PDF bằng AI dùng Google ML Kit. Tệp và chữ trong tệp không được gửi cho Google. Công cụ tóm tắt chỉ hiện trên điện thoại có hỗ trợ.',
         ],
       },
       {
@@ -244,7 +248,7 @@ export default {
         bullets: [
           'Lựa chọn giao diện sáng tối, ngôn ngữ hiển thị và trạng thái đồng ý đo lường tại EEA/UK/Thụy Sĩ được lưu cục bộ trên trình duyệt.',
           'Bản sao khôi phục sự cố trên Android nằm trong vùng lưu trữ riêng của ứng dụng và bị loại khỏi sao lưu đám mây thiết bị.',
-          'Scan sang PDF chỉ xin quyền camera trình duyệt khi người dùng bấm Mở camera và giữ các khung hình chụp trong bộ nhớ cục bộ của tab; ứng dụng Android và iOS vẫn không xin bất kỳ quyền camera nào.',
+          'Scan thành PDF chỉ xin quyền camera trình duyệt khi người dùng bấm Mở camera và giữ các khung hình chụp trong bộ nhớ cục bộ của tab. Ứng dụng Android xin quyền máy ảnh khi người dùng mở máy ảnh trong Scan thành PDF, và ảnh nằm lại trên điện thoại. Ứng dụng iOS không xin quyền máy ảnh.',
           'Để xem đầy đủ nội dung pháp lý dành cho người dùng, vui lòng đọc ',
         ],
         linkAfterBullet: {
@@ -282,7 +286,7 @@ export default {
     // 48 chars (<= 60)
     title: 'Nhật ký phát hành Robindocs: Android, Web và iOS',
     // 141 chars (110-158)
-    description: 'Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.1.0, 65 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.',
+    description: 'Lịch sử phát hành theo phiên bản của Robindocs gồm Android 1.0.0 đến 1.2.0, 65 công cụ web trên robindocs.com và bản TestFlight iOS nội bộ.',
     h1: 'Nhật ký phát hành Robindocs',
     lead: 'Nhật ký này ghi lại các bản phát hành Android chính thức trên Google Play, các mốc nền tảng web trên robindocs.com và các bản TestFlight iOS nội bộ. Mọi mốc ngày dùng giờ GMT+7 và khớp với tag phát hành trong kho mã nguồn.',
     introLinkPrefix: 'Thông tin cài đặt và cấu hình Android hỗ trợ được duy trì tại ',
@@ -290,6 +294,22 @@ export default {
     introLinkText: 'trang tải ứng dụng Android chính thức trên robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'android-1-2-0',
+        platform: 'Android',
+        version: '1.2.0 (build 11)',
+        date: RELEASE_DATE,
+        status: 'Chính thức · Google Play',
+        items: [
+          'Thêm 13 công cụ, nên ứng dụng Android nay có đủ 65 công cụ của trang web: 58 chạy trên điện thoại và 7 chuyển tệp Office trên máy chủ. Công cụ mới: Scan thành PDF, So sánh PDF, Dịch PDF, Tóm tắt PDF bằng AI, PDF sang Excel, PDF sang PowerPoint, PDF sang EPUB, Chuyển PDF sang PDF/A, Markdown sang PDF, HTML sang PDF, EPUB sang PDF, TIFF sang PDF và SVG sang PDF.',
+          'Thêm tính năng sửa chữ có sẵn trong PDF. Tính năng này cần gói Pro.',
+          'Scan thành PDF xin quyền máy ảnh khi bạn mở máy ảnh. Đây là phiên bản đầu tiên có quyền máy ảnh. Ảnh nằm lại trên điện thoại.',
+          'Dịch PDF và Tóm tắt PDF bằng AI dùng Google ML Kit trên điện thoại. Mỗi ngôn ngữ dịch được tải một lần. Công cụ tóm tắt chỉ hiện trên điện thoại có hỗ trợ, cho tiếng Anh, tiếng Nhật và tiếng Hàn.',
+          'Gồm 20 công cụ của bản 1.1.0, bản này trước đây chỉ dành cho người thử nghiệm nội bộ.',
+          'Sau khi mua gói bỏ quảng cáo, công cụ không còn mời xem video quảng cáo.',
+          'Sửa lỗi ổn định, đăng nhập và chuyển đổi tệp.',
+        ],
+      },
       {
         id: 'web-2026-12-08-in-place-text-edit',
         platform: 'Web (robindocs.com)',
@@ -302,7 +322,7 @@ export default {
           'Thêm thanh định dạng kiểu Word (Phông chữ, Cỡ chữ, In đậm, In nghiêng, Gạch chân, Gạch ngang, Màu chữ, căn lề, Giãn dòng, danh sách chấm đầu dòng và đánh số), thêm/dời/đổi cỡ/xoá đoạn, Nối khung / Bỏ nối khung và Chảy chữ sang trang kế tiếp.',
           'Bổ sung sửa Ô bảng, Tìm & Thay toàn tài liệu (tự bỏ qua vị trí gây tràn khung) và Nhận dạng chữ để sửa (OCR) ngay trên trang scan.',
           'Thêm cảnh báo tràn khung trực tiếp kèm chặn lưu cho tới khi vừa khung, và cảnh báo chữ ký số ("Vẫn sửa") trước khi thay đổi nội dung tệp đã ký.',
-          'Ứng dụng Android & iOS: tính năng sửa chữ PDF tại chỗ sắp có.',
+          'Ứng dụng Android có tính năng sửa chữ từ phiên bản 1.2.0. Ứng dụng iOS sẽ có sau.',
         ],
       },
       {
@@ -537,12 +557,12 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Những công cụ Robindocs nào hoạt động ngoại tuyến?',
-        a: 'Cả 16 công cụ trong ứng dụng Android đã phát hành đều chạy ngoại tuyến hoàn toàn bằng engine C++ pdfcore gốc, bao gồm OCR chữ Latin có sẵn. Chỉ gói OCR tiếng Việt tuỳ chọn và phông biểu mẫu CJK mở rộng cần tải một lần ở lần dùng đầu tiên. Trên web, tất cả 58 công cụ trình duyệt đều thực thi cục bộ sau khi nạp trang: pdfcore WebAssembly chạy tại máy (PDF sang PDF/A tải 0 KB font bổ sung nếu font đã nhúng sẵn, còn lại chỉ tải lười những mục cần thiết trong bộ 37 tài nguyên thay thế), HEIC sang PDF giải mã cục bộ qua 3 tầng (createImageBitmap gốc Safari, ISOBMFF + WebCodecs VideoDecoder hoặc hpvcd WASM lưu nội bộ tải lười), còn Dịch PDF và Tóm tắt PDF bằng AI chạy AI tích hợp trên thiết bị ở Chrome 138+ máy tính sau khi người dùng bấm tải trọng số mô hình (hoặc dùng dự phòng pdf-to-text hay ocr-pdf). Bảy công cụ Office sang PDF cần kết nối Internet tới máy chủ chuyển đổi.',
+        a: 'Trong ứng dụng Android, 58 trong 65 công cụ chạy trên điện thoại, kể cả OCR chữ Latin. Gói OCR tiếng Việt, phông bổ sung, ngôn ngữ dịch và mô hình tóm tắt cần Internet ở lần tải đầu tiên. Trên web, tất cả 58 công cụ trình duyệt đều thực thi cục bộ sau khi nạp trang: pdfcore WebAssembly chạy tại máy (PDF sang PDF/A tải 0 KB font bổ sung nếu font đã nhúng sẵn, còn lại chỉ tải lười những mục cần thiết trong bộ 37 tài nguyên thay thế), HEIC sang PDF giải mã cục bộ qua 3 tầng (createImageBitmap gốc Safari, ISOBMFF + WebCodecs VideoDecoder hoặc hpvcd WASM lưu nội bộ tải lười), còn Dịch PDF và Tóm tắt PDF bằng AI chạy AI tích hợp trên thiết bị ở Chrome 138+ máy tính sau khi người dùng bấm tải trọng số mô hình (hoặc dùng dự phòng pdf-to-text hay ocr-pdf). Bảy công cụ Office sang PDF cần kết nối Internet tới máy chủ chuyển đổi.',
       },
       {
         id: 'where-files-go',
         q: 'Tệp của người dùng đi đâu trong quá trình xử lý?',
-        a: 'Với 58 công cụ trình duyệt và 16 công cụ ứng dụng Android, dữ liệu byte PDF, khung hình quét camera và văn bản tách xuất không bao giờ rời khỏi thiết bị người dùng. Khi chọn tệp trên trang công cụ web, tệp chỉ nằm tạm trong bộ nhớ trình duyệt cục bộ cho đến lúc không gian làm việc mở tệp lên rồi bị xoá ngay khỏi bộ nhớ tạm; Scan sang PDF giữ các khung hình camera trong bộ nhớ cục bộ của tab, API AI Dịch và Tóm tắt trên Chrome 138+ chạy hoàn toàn trên thiết bị không tải chữ ra ngoài, còn HEIC sang PDF giải mã tại tab qua cả 3 tầng. Với 7 công cụ chuyển Office (Word, Excel, PowerPoint, ODT, RTF, ODS và ODP sang PDF), tệp đi qua HTTPS tới máy chủ tại Việt Nam, chỉ nằm trong RAM không ghi đĩa, chạy trong container tách biệt không có Internet và bị xoá ngay khi yêu cầu xong hoặc lỗi.',
+        a: 'Với 58 công cụ trình duyệt và 58 công cụ chạy trên máy của Android, dữ liệu byte PDF, khung hình quét camera và văn bản tách xuất không bao giờ rời khỏi thiết bị người dùng. Khi chọn tệp trên trang công cụ web, tệp chỉ nằm tạm trong bộ nhớ trình duyệt cục bộ cho đến lúc không gian làm việc mở tệp lên rồi bị xoá ngay khỏi bộ nhớ tạm; Scan sang PDF giữ các khung hình camera trong bộ nhớ cục bộ của tab, API AI Dịch và Tóm tắt trên Chrome 138+ chạy hoàn toàn trên thiết bị không tải chữ ra ngoài, còn HEIC sang PDF giải mã tại tab qua cả 3 tầng. Với 7 công cụ chuyển Office (Word, Excel, PowerPoint, ODT, RTF, ODS và ODP sang PDF), tệp đi qua HTTPS tới máy chủ tại Việt Nam, chỉ nằm trong RAM không ghi đĩa, chạy trong container tách biệt không có Internet và bị xoá ngay khi yêu cầu xong hoặc lỗi.',
       },
       {
         id: 'formats-and-limits',
@@ -561,8 +581,8 @@ export default {
       },
       {
         id: 'android-permissions',
-        q: 'Vì sao ứng dụng Android và iOS không xin quyền bộ nhớ hay máy ảnh?',
-        a: 'Robindocs cho Android và iOS không tích hợp tính năng quét bằng camera mà chỉ dùng trình chọn tệp hệ thống (Storage Access Framework trên Android), hộp thoại Chia sẻ và trình chọn ảnh hệ thống khi chèn ảnh chữ ký hoặc trang ảnh. Ứng dụng di động không bao giờ xin quyền đọc bộ nhớ ngoài diện rộng, máy ảnh, micro, vị trí, danh bạ hay mã nhận dạng quảng cáo. Chỉ công cụ web Scan sang PDF mới dùng luồng camera trình duyệt, được yêu cầu đúng lúc người dùng bấm Mở camera (không bao giờ khi vừa mở trang) và dừng ngay khi đóng hoặc ẩn tab.',
+        q: 'Ứng dụng Android và iOS xin những quyền nào?',
+        a: 'Ứng dụng Android chỉ xin quyền máy ảnh khi bạn mở máy ảnh trong Scan thành PDF. Ảnh nằm lại trên điện thoại. Ứng dụng iOS không có tính năng quét bằng máy ảnh và không xin quyền máy ảnh. Cả hai ứng dụng mở tệp qua trình chọn tệp hệ thống (Storage Access Framework trên Android), hộp thoại Chia sẻ và trình chọn ảnh hệ thống khi chèn ảnh chữ ký hoặc trang ảnh. Ứng dụng di động không bao giờ xin quyền đọc bộ nhớ ngoài diện rộng, micro, vị trí, danh bạ hay mã nhận dạng quảng cáo. Trên web, Scan thành PDF xin máy ảnh khi bạn bấm Mở camera và dừng luồng khi bạn đóng máy ảnh hoặc ẩn tab.',
       },
       {
         id: 'why-five-server-tools',

@@ -112,7 +112,7 @@
       "name": "FAQ développeur Robindocs : hors ligne et sécurité",
       "description": "Réponses techniques sur le mode hors ligne, stockage navigateur, validation PDF/A, limites, signatures, caméra et permissions Robindocs.",
       "inLanguage": "fr",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-31",
       "isPartOf": {
         "@id": "https://xlabcompany.github.io/robindocs/#website"
       },
@@ -131,7 +131,7 @@
           "name": "Quels outils Robindocs fonctionnent hors ligne ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Les 16 outils de l’application Android publiée fonctionnent intégralement hors ligne via le moteur natif C++ pdfcore, y compris l’OCR latin intégré. Seuls le pack OCR vietnamien facultatif et les polices CJK de formulaire complémentaires se téléchargent une fois au premier usage. Sur le web, les 58 outils navigateur s’exécutent localement une fois la page chargée : pdfcore WebAssembly tourne en local (PDF en PDF/A télécharge 0 Ko de polices supplémentaires si les polices sont déjà incorporées et récupère uniquement les éléments requis parmi les 37 ressources de substitution sinon), HEIC en PDF décode en 3 niveaux locaux (createImageBitmap natif Safari, ISOBMFF + WebCodecs VideoDecoder ou hpvcd WASM différé) et Traduire un PDF / Résumer un PDF par IA utilisent l’IA intégrée de Chrome 138+ ordinateur après clic pour télécharger les modèles (avec repli sur pdf-to-text ou ocr-pdf sinon). Les 7 outils Office vers PDF demandent internet."
+            "text": "Dans l’application Android, 58 des 65 outils fonctionnent sur le téléphone, dont l’OCR des caractères latins. Le pack OCR vietnamien, les polices supplémentaires, les langues de traduction et le modèle de résumé demandent Internet pour leur premier téléchargement. Sur le web, les 58 outils navigateur s’exécutent localement une fois la page chargée : pdfcore WebAssembly tourne en local (PDF en PDF/A télécharge 0 Ko de polices supplémentaires si les polices sont déjà incorporées et récupère uniquement les éléments requis parmi les 37 ressources de substitution sinon), HEIC en PDF décode en 3 niveaux locaux (createImageBitmap natif Safari, ISOBMFF + WebCodecs VideoDecoder ou hpvcd WASM différé) et Traduire un PDF / Résumer un PDF par IA utilisent l’IA intégrée de Chrome 138+ ordinateur après clic pour télécharger les modèles (avec repli sur pdf-to-text ou ocr-pdf sinon). Les 7 outils Office vers PDF demandent internet."
           }
         },
         {
@@ -139,7 +139,7 @@
           "name": "Où vont les fichiers des utilisateurs pendant le traitement ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pour les 58 outils navigateur et les 16 outils Android, aucun octet PDF, image capturée par caméra ni texte extrait ne quitte l’appareil. Lorsqu’un utilisateur choisit un fichier sur une page d’outil web, il reste en stockage local du navigateur le temps d’ouvrir l’éditeur, puis est effacé aussitôt ; Scanner en PDF conserve les images caméra en mémoire locale de l’onglet, les API Traduire et Résumer de Chrome 138+ s’exécutent strictement sur l’appareil sans envoi de texte, et HEIC en PDF décode localement dans l’onglet sur les 3 niveaux. Pour les 7 convertisseurs Office (Word, Excel, PowerPoint, ODT, RTF, ODS et ODP vers PDF), les envois passent en HTTPS vers notre serveur au Vietnam, restent en RAM sans écriture disque, tournent isolés sans internet et sont purgés aussitôt."
+            "text": "Pour les 58 outils navigateur et les 58 outils sur l’appareil Android, aucun octet PDF, image capturée par caméra ni texte extrait ne quitte l’appareil. Lorsqu’un utilisateur choisit un fichier sur une page d’outil web, il reste en stockage local du navigateur le temps d’ouvrir l’éditeur, puis est effacé aussitôt ; Scanner en PDF conserve les images caméra en mémoire locale de l’onglet, les API Traduire et Résumer de Chrome 138+ s’exécutent strictement sur l’appareil sans envoi de texte, et HEIC en PDF décode localement dans l’onglet sur les 3 niveaux. Pour les 7 convertisseurs Office (Word, Excel, PowerPoint, ODT, RTF, ODS et ODP vers PDF), les envois passent en HTTPS vers notre serveur au Vietnam, restent en RAM sans écriture disque, tournent isolés sans internet et sont purgés aussitôt."
           }
         },
         {
@@ -168,10 +168,10 @@
         },
         {
           "@type": "Question",
-          "name": "Pourquoi les applis Android et iOS ne demandent-elles aucune permission caméra ou stockage ?",
+          "name": "Quelles permissions les applications Android et iOS demandent-elles ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Robindocs pour Android et iOS n’intègrent pas de numérisation par caméra et s’appuient exclusivement sur les sélecteurs système de fichiers (Storage Access Framework sur Android), les intentions Share et le sélecteur photo système lors de l’insertion de signatures ou d’images. Les applis mobiles ne demandent jamais d’accès large au stockage externe, caméra, micro, localisation, contacts ou identifiant publicitaire. Seul l’outil web Scanner en PDF utilise un flux caméra navigateur, demandé uniquement au clic sur Ouvrir l’appareil photo (jamais au montage) et coupé à la fermeture ou au masquage de l’onglet."
+            "text": "L’application Android demande la permission caméra seulement quand vous ouvrez l’appareil photo dans Scanner en PDF. Les photos restent sur le téléphone. L’application iOS n’a pas de numérisation par caméra et ne demande aucune permission caméra. Les deux applications ouvrent les fichiers avec les sélecteurs de fichiers du système (Storage Access Framework sur Android), les intents de partage et le sélecteur de photos du système pour insérer des images de signature ou de page. Les applications mobiles ne demandent jamais d’accès étendu au stockage externe, au micro, à la position, aux contacts ou à l’identifiant publicitaire. Sur le web, Scanner en PDF demande la caméra quand vous cliquez sur Ouvrir l’appareil photo et coupe le flux quand vous fermez la caméra ou masquez l’onglet."
           }
         },
         {
@@ -258,11 +258,11 @@
     <div class="faq-list">
       <article class="faq-item" id="offline-behavior">
   <h2>Quels outils Robindocs fonctionnent hors ligne ?</h2>
-  <p>Les 16 outils de l’application Android publiée fonctionnent intégralement hors ligne via le moteur natif C++ pdfcore, y compris l’OCR latin intégré. Seuls le pack OCR vietnamien facultatif et les polices CJK de formulaire complémentaires se téléchargent une fois au premier usage. Sur le web, les 58 outils navigateur s’exécutent localement une fois la page chargée : pdfcore WebAssembly tourne en local (PDF en PDF/A télécharge 0 Ko de polices supplémentaires si les polices sont déjà incorporées et récupère uniquement les éléments requis parmi les 37 ressources de substitution sinon), HEIC en PDF décode en 3 niveaux locaux (createImageBitmap natif Safari, ISOBMFF + WebCodecs VideoDecoder ou hpvcd WASM différé) et Traduire un PDF / Résumer un PDF par IA utilisent l’IA intégrée de Chrome 138+ ordinateur après clic pour télécharger les modèles (avec repli sur pdf-to-text ou ocr-pdf sinon). Les 7 outils Office vers PDF demandent internet.</p>
+  <p>Dans l’application Android, 58 des 65 outils fonctionnent sur le téléphone, dont l’OCR des caractères latins. Le pack OCR vietnamien, les polices supplémentaires, les langues de traduction et le modèle de résumé demandent Internet pour leur premier téléchargement. Sur le web, les 58 outils navigateur s’exécutent localement une fois la page chargée : pdfcore WebAssembly tourne en local (PDF en PDF/A télécharge 0 Ko de polices supplémentaires si les polices sont déjà incorporées et récupère uniquement les éléments requis parmi les 37 ressources de substitution sinon), HEIC en PDF décode en 3 niveaux locaux (createImageBitmap natif Safari, ISOBMFF + WebCodecs VideoDecoder ou hpvcd WASM différé) et Traduire un PDF / Résumer un PDF par IA utilisent l’IA intégrée de Chrome 138+ ordinateur après clic pour télécharger les modèles (avec repli sur pdf-to-text ou ocr-pdf sinon). Les 7 outils Office vers PDF demandent internet.</p>
 </article>
 <article class="faq-item" id="where-files-go">
   <h2>Où vont les fichiers des utilisateurs pendant le traitement ?</h2>
-  <p>Pour les 58 outils navigateur et les 16 outils Android, aucun octet PDF, image capturée par caméra ni texte extrait ne quitte l’appareil. Lorsqu’un utilisateur choisit un fichier sur une page d’outil web, il reste en stockage local du navigateur le temps d’ouvrir l’éditeur, puis est effacé aussitôt ; Scanner en PDF conserve les images caméra en mémoire locale de l’onglet, les API Traduire et Résumer de Chrome 138+ s’exécutent strictement sur l’appareil sans envoi de texte, et HEIC en PDF décode localement dans l’onglet sur les 3 niveaux. Pour les 7 convertisseurs Office (Word, Excel, PowerPoint, ODT, RTF, ODS et ODP vers PDF), les envois passent en HTTPS vers notre serveur au Vietnam, restent en RAM sans écriture disque, tournent isolés sans internet et sont purgés aussitôt.</p>
+  <p>Pour les 58 outils navigateur et les 58 outils sur l’appareil Android, aucun octet PDF, image capturée par caméra ni texte extrait ne quitte l’appareil. Lorsqu’un utilisateur choisit un fichier sur une page d’outil web, il reste en stockage local du navigateur le temps d’ouvrir l’éditeur, puis est effacé aussitôt ; Scanner en PDF conserve les images caméra en mémoire locale de l’onglet, les API Traduire et Résumer de Chrome 138+ s’exécutent strictement sur l’appareil sans envoi de texte, et HEIC en PDF décode localement dans l’onglet sur les 3 niveaux. Pour les 7 convertisseurs Office (Word, Excel, PowerPoint, ODT, RTF, ODS et ODP vers PDF), les envois passent en HTTPS vers notre serveur au Vietnam, restent en RAM sans écriture disque, tournent isolés sans internet et sont purgés aussitôt.</p>
 </article>
 <article class="faq-item" id="formats-and-limits">
   <h2>Quels formats et quelles limites de taille sont pris en charge ?</h2>
@@ -277,8 +277,8 @@
   <p>pdfcore WASM embarque fynepdf-pdfa (MIT, commit e6e5976) pour convertir les fichiers dans le navigateur vers PDF/A-2b (ISO 19005-2, par défaut) ou PDF/A-3b (ISO 19005-3) ; PDF/A-1b n’est pas activé. Aucun octet de police n’est téléchargé si les polices du PDF sont déjà incorporées ; sinon seules les ressources nécessaires d’un pack de 37 fichiers de substitution sont récupérées à la demande (Arimo, Tinos, Cousine, Carlito, Caladea, Noto Sans, Noto Serif sous SIL OFL 1.1 ; DroidSansFallbackFull sous Apache-2.0 ; Adobe CMap Resources sous BSD-3-Clause ; DejaVu est exclu). L’export est bloqué dès que conforms !== true afin qu’aucun fichier non conforme ne reçoive d’étiquette PDF/A erronée ; les tests veraPDF 1.30.4 du 2026-12-06 sur 533 fichiers ont montré 97,0 % de conformité et 0 fausse étiquette.</p>
 </article>
 <article class="faq-item" id="android-permissions">
-  <h2>Pourquoi les applis Android et iOS ne demandent-elles aucune permission caméra ou stockage ?</h2>
-  <p>Robindocs pour Android et iOS n’intègrent pas de numérisation par caméra et s’appuient exclusivement sur les sélecteurs système de fichiers (Storage Access Framework sur Android), les intentions Share et le sélecteur photo système lors de l’insertion de signatures ou d’images. Les applis mobiles ne demandent jamais d’accès large au stockage externe, caméra, micro, localisation, contacts ou identifiant publicitaire. Seul l’outil web Scanner en PDF utilise un flux caméra navigateur, demandé uniquement au clic sur Ouvrir l’appareil photo (jamais au montage) et coupé à la fermeture ou au masquage de l’onglet.</p>
+  <h2>Quelles permissions les applications Android et iOS demandent-elles ?</h2>
+  <p>L’application Android demande la permission caméra seulement quand vous ouvrez l’appareil photo dans Scanner en PDF. Les photos restent sur le téléphone. L’application iOS n’a pas de numérisation par caméra et ne demande aucune permission caméra. Les deux applications ouvrent les fichiers avec les sélecteurs de fichiers du système (Storage Access Framework sur Android), les intents de partage et le sélecteur de photos du système pour insérer des images de signature ou de page. Les applications mobiles ne demandent jamais d’accès étendu au stockage externe, au micro, à la position, aux contacts ou à l’identifiant publicitaire. Sur le web, Scanner en PDF demande la caméra quand vous cliquez sur Ouvrir l’appareil photo et coupe le flux quand vous fermez la caméra ou masquez l’onglet.</p>
 </article>
 <article class="faq-item" id="why-five-server-tools">
   <h2>Pourquoi 7 outils Office passent-ils par un serveur alors que PDF en Word tourne en local ?</h2>

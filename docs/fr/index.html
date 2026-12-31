@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doc développeur Robindocs : architecture et versions</title>
-<meta name="description" content="Vue technique de Robindocs : 65 outils PDF web (58 locaux, 7 serveur), 52 outils Android hors ligne, architecture, sorties et licences.">
+<meta name="description" content="Aperçu technique de Robindocs : 65 outils PDF web (58 navigateur, 7 serveur), 65 outils Android, architecture, versions et licences.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/fr/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Documentation développeur Robindocs">
 <meta property="og:title" content="Doc développeur Robindocs : architecture et versions">
-<meta property="og:description" content="Vue technique de Robindocs : 65 outils PDF web (58 locaux, 7 serveur), 52 outils Android hors ligne, architecture, sorties et licences.">
+<meta property="og:description" content="Aperçu technique de Robindocs : 65 outils PDF web (58 navigateur, 7 serveur), 65 outils Android, architecture, versions et licences.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/fr/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Doc développeur Robindocs : architecture et versions">
-<meta name="twitter:description" content="Vue technique de Robindocs : 65 outils PDF web (58 locaux, 7 serveur), 52 outils Android hors ligne, architecture, sorties et licences.">
+<meta name="twitter:description" content="Aperçu technique de Robindocs : 65 outils PDF web (58 navigateur, 7 serveur), 65 outils Android, architecture, versions et licences.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
@@ -110,9 +110,9 @@
       "@id": "https://xlabcompany.github.io/robindocs/fr/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/fr/",
       "name": "Doc développeur Robindocs : architecture et versions",
-      "description": "Vue technique de Robindocs : 65 outils PDF web (58 locaux, 7 serveur), 52 outils Android hors ligne, architecture, sorties et licences.",
+      "description": "Aperçu technique de Robindocs : 65 outils PDF web (58 navigateur, 7 serveur), 65 outils Android, architecture, versions et licences.",
       "inLanguage": "fr",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-31",
       "isPartOf": {
         "@id": "https://xlabcompany.github.io/robindocs/#website"
       },
@@ -155,7 +155,7 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Documentation développeur Robindocs</h1>
-    <p class="lead">Robindocs est un lecteur, éditeur et convertisseur PDF conçu par XLAB autour de pdfcore, un moteur maison en C++20 bâti sur PDFium et qpdf. La plateforme web en production propose 65 outils PDF plus 1 pôle de conversion (66 pages, 33 convertisseurs) en 10 langues, tandis que l’application Android offre 52 outils hors ligne sur Google Play et qu’une version iOS est en préparation.</p>
+    <p class="lead">Robindocs est un lecteur, éditeur et convertisseur PDF développé par XLAB sur pdfcore, un moteur C++20 maison construit sur PDFium et qpdf. La plateforme web propose 65 outils PDF et 1 centre de conversion de formats (66 pages, 33 convertisseurs) en 10 langues. L’application Android sur Google Play a les mêmes 65 outils (58 sur l’appareil et 7 sur le serveur), et une version iOS est en préparation.</p>
     <div class="action-row">
       <a class="btn btn-primary" href="../fr/architecture/">Architecture système<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.xlab.robindocs&amp;referrer=utm_source%3Dxlabcompany.github.io%26utm_medium%3Dweb%26utm_campaign%3Dfr_home%26utm_content%3Dhero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2a1 1 0 0 1 1.5-.86l12 7.8a1 1 0 0 1 0 1.72l-12 7.8A1 1 0 0 1 6.5 19.8V4.2z"/></svg><span>Télécharger sur Google Play</span></a>
@@ -172,9 +172,9 @@
   <p class="spec-detail">58 en WASM/IA navigateur, 7 convertisseurs Office en RAM serveur</p>
 </div>
 <div class="spec-cell">
-  <p class="spec-val num">52</p>
-  <p class="spec-lbl">Outils Android hors ligne</p>
-  <p class="spec-detail">Android 7.0+ (arm64-v8a), version 1.1.0 (build 9)</p>
+  <p class="spec-val num">65</p>
+  <p class="spec-lbl">Outils Android</p>
+  <p class="spec-detail">58 fonctionnent sur le téléphone, 7 convertisseurs Office utilisent le serveur. Android 7.0+ (arm64-v8a), version 1.2.0 (build 11)</p>
 </div>
 <div class="spec-cell">
   <p class="spec-val num">10</p>
@@ -195,13 +195,13 @@
     <h2 id="latest-release-h">Dernière version mobile</h2>
     <div class="release-panel">
       <div>
-        <p class="release-meta-ver">Android 1.1.0 (build 9)</p>
-        <p class="release-meta-date"><time datetime="2026-12-05">2026-12-05</time></p>
+        <p class="release-meta-ver">Android 1.2.0 (build 11)</p>
+        <p class="release-meta-date"><time datetime="2026-12-31">2026-12-31</time></p>
         <a class="doc-link-cta" href="../fr/changelog/"><span>Historique complet des versions</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       </div>
       <div>
-        <p>Résout les emplacements réels des fournisseurs de documents dans les détails du fichier et empêche la persistance des référents Play Store ou lanceur entre ouvertures.</p>
-        <ul><li>Affiche les chemins de dossiers résolus ou une ligne dédiée Partagé depuis &lt;appli&gt; lors de l’ouverture depuis messageries ou e-mails.</li><li>Limite strictement la capture du référent d’intention aux actions VIEW, EDIT et SEND portant un URI de fichier.</li><li>Succède à Android 1.0.2 (build 6) avec téléchargement à la demande des polices CJK de formulaire, alertes de glyphes manquants et sauvegarde sûre.</li></ul>
+        <p>L’application Android a désormais les 65 outils du site et permet de modifier le texte existant d’un PDF avec Pro.</p>
+        <ul><li>Ajoute Scanner en PDF, Comparer des PDF, Traduire un PDF et, sur les téléphones compatibles, Résumer un PDF par IA.</li><li>Convertit un PDF en Excel, PowerPoint, PDF/A et EPUB, ainsi que Markdown, HTML, EPUB, TIFF et SVG en PDF.</li><li>Demande la permission caméra seulement quand vous ouvrez l’appareil photo dans Scanner en PDF.</li></ul>
       </div>
     </div>
   </div>
@@ -229,8 +229,8 @@
 <tr>
   <td><strong>Android (com.xlab.robindocs)</strong></td>
   <td>Kotlin, Jetpack Compose, Material 3, JNI pdfcore</td>
-  <td>52 outils publiés fonctionnant hors ligne sur l’appareil ; zéro autorisation stockage ou caméra</td>
-  <td>En ligne sur Google Play (1.1.0, build 9)</td>
+  <td>58 outils fonctionnent sur le téléphone et 7 utilisent le serveur ; aucune permission de stockage ; caméra seulement pour Scanner en PDF</td>
+  <td>Disponible sur Google Play (1.2.0, build 11)</td>
 </tr>
 <tr>
   <td><strong>iOS et Mac Apple Silicon</strong></td>
@@ -259,7 +259,7 @@
 <article class="doc-link-item">
   <div>
     <h3>Journal des versions</h3>
-    <p>Historique vérifié couvrant Android 1.0.0 à 1.1.0, les mises en ligne sur robindocs.com et les jalons internes TestFlight iOS.</p>
+    <p>Historique vérifié des versions Android 1.0.0 à 1.2.0, lancements web sur robindocs.com et jalons TestFlight internes pour iOS.</p>
   </div>
   <a class="doc-link-cta" href="../fr/changelog/"><span>Voir les versions</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </article>

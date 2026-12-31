@@ -4,6 +4,9 @@
  *    (no trailing slashes on tool/locale paths) and 100% unique descriptive external anchor texts.
  */
 
+// RELEASE DATE: set the real day of the Android 1.2.0 release here.
+const RELEASE_DATE = '2026-12-31';
+
 export default {
   meta: {
     code: 'ja',
@@ -20,8 +23,8 @@ export default {
     breadcrumbLabel: 'パンくずリスト',
     onThisPage: 'このページの内容',
     lastUpdatedLabel: '更新日',
-    lastUpdatedDate: '2026-12-07',
-    pageUpdatedDates: { 'changelog/': '2026-12-08' },
+    lastUpdatedDate: RELEASE_DATE,
+    pageUpdatedDates: { 'licenses/': '2026-12-07' },
   },
 
   nav: {
@@ -61,7 +64,7 @@ export default {
 
   common: {
     playCtaHome: 'Google Play で Android 版を入手',
-    playCtaChangelog: 'Google Play で Android 1.1.0 をインストール',
+    playCtaChangelog: 'Google Play で Android 1.2.0 をインストール',
     allChangesLink: 'すべてのリリース履歴',
     readMoreArchitecture: 'pdfcore とサーバー設計を読む',
     readMoreLicenses: '許容型ライセンス一覧を確認',
@@ -76,9 +79,9 @@ export default {
 
   home: {
     title: 'Robindocs 開発者ドキュメント：設計とリリース',
-    description: 'pdfcore WebAssembly による 65 の Web PDF ツール (ブラウザ 58・サーバー 7)、52 のオフライン Android ツール、システム設計、リリース履歴、許容型ライセンスの技術概要です。',
+    description: 'Robindocs の技術概要：Web PDF ツール 65 種（ブラウザ 58、サーバー 7）、Android ツール 65 種、アーキテクチャ、リリース履歴、ライセンス。',
     h1: 'Robindocs 開発者ドキュメント',
-    lead: 'Robindocs は、XLAB が PDFium と qpdf をベースに開発した C++20 エンジン pdfcore 上で動作する PDF ビューア・編集・変換プラットフォームです。Web 版は 10 言語対応の 65 ツールと 1 つの変換ハブ (66 ページ、33 変換) を提供し、Android 版は Google Play で 52 のオフラインツールを配信しており、iOS 版も準備中です。',
+    lead: 'Robindocs は、XLAB が PDFium と qpdf をもとに自社開発した C++20 エンジン pdfcore 上の PDF ビューア、エディター、コンバーターです。Web 版は 65 の PDF ツールと 1 つの形式変換ハブ（66 ページ、33 の変換）を 10 言語で提供しています。Google Play の Android アプリには同じ 65 ツール（端末内 58、サーバー 7）があり、iOS 版は準備中です。',
     actions: {
       architecture: 'システムアーキテクチャ',
       changelog: 'リリース履歴',
@@ -86,19 +89,19 @@ export default {
     metricsAriaLabel: '技術仕様',
     metrics: [
       { value: '65 + 1', label: 'Web ツール + 変換ハブ', detail: '58 ツールはブラウザ WASM/AI、7 つの Office 変換はサーバー RAM で処理' },
-      { value: '52', label: 'オフライン Android ツール', detail: 'Android 7.0+ (arm64-v8a)、バージョン 1.1.0 (build 9)' },
+      { value: '65', label: 'Android ツール', detail: '58 種はスマートフォン上で動作し、7 種の Office 変換はサーバーを使います。Android 7.0+（arm64-v8a）、バージョン 1.2.0（ビルド 11）' },
       { value: '10', label: '対応言語', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: '許容型ライセンスのみ', detail: 'BSD、MIT、Apache-2.0、zlib、SIL OFL 1.1 のみで構成' },
     ],
     latestRelease: {
       heading: '最新のモバイルリリース',
-      version: 'Android 1.1.0 (build 9)',
-      date: '2026-12-05',
-      summary: 'ファイル詳細画面でドキュメントプロバイダーの実パスを解決し、Play ストアやランチャーのインテント参照元が別のファイルを開いた後も残らないよう修正しました。',
+      version: 'Android 1.2.0 (build 11)',
+      date: RELEASE_DATE,
+      summary: 'Android アプリに Web サイトの 65 ツールがすべてそろい、Pro で PDF の既存テキストを編集できるようになりました。',
       bullets: [
-        'チャットやメールアプリから PDF を開いた際、解決済みフォルダーパスまたは共有元の別行ラベルを表示します。',
-        'インテント参照元の取得対象をファイル URI を伴う VIEW、EDIT、SEND アクションのみに限定しました。',
-        'オンデマンド CJK フォームフォント、欠落グリフ警告、安全保存確認を含む Android 1.0.2 (build 6) に続くリリースです。',
+        'PDF スキャン、PDF 比較、PDF 翻訳、対応端末では AI PDF 要約を追加しました。',
+        'PDF を Excel、PowerPoint、PDF/A、EPUB に変換し、Markdown、HTML、EPUB、TIFF、SVG を PDF に変換します。',
+        'カメラの権限は、PDF スキャンでカメラを開くときにだけ求めます。',
       ],
     },
     platformSection: {
@@ -121,8 +124,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin、Jetpack Compose、Material 3、JNI pdfcore',
-          execution: '公開済み 52 ツールが端末内でオフライン動作、ストレージ・カメラ権限不要',
-          status: 'Google Play で公開中 (1.1.0, build 9)',
+          execution: '58 ツールはスマートフォン上で動作し、7 ツールはサーバーを使用。ストレージ権限なし。カメラ権限は PDF スキャンのみ',
+          status: 'Google Play で公開中（1.2.0、ビルド 11）',
         },
         {
           surface: 'iOS および Apple シリコン Mac',
@@ -151,7 +154,7 @@ export default {
         {
           key: 'changelog',
           title: 'リリース変更履歴',
-          summary: 'Android 1.0.0 から 1.1.0 までの検証済みリリース履歴、robindocs.com の Web 公開情報、および iOS TestFlight の社内マイルストーンを記録しています。',
+          summary: 'Android 1.0.0 から 1.2.0 まで、robindocs.com の Web 公開、iOS の社内 TestFlight を含む検証済みのバージョン履歴です。',
           href: 'changelog/',
           cta: '変更履歴を見る',
         },
@@ -179,14 +182,14 @@ export default {
 
   architecture: {
     title: 'Robindocs アーキテクチャ：WASM と RAM 変換',
-    description: '58 のブラウザ PDF ツールと 52 の Android ツールが pdfcore でローカル完結し、7 つの Office 変換が隔離されたサーバー RAM 上で実行される仕組みを解説します。',
+    description: 'Robindocs が 58 のブラウザツールと 58 の Android ツールを pdfcore で端末内実行し、7 つの Office 変換をサーバー RAM で処理する仕組みです。',
     h1: 'Robindocs システムアーキテクチャ',
-    lead: 'Robindocs は処理する形式の要件に応じて文書実行経路を 2 つの確定的なパスに分離しています。58 のブラウザ PDF・Chrome AI ツールと公開中の 52 の Android アプリツールはアップロードなしで端末内実行され、7 つの Office から PDF への変換のみが隔離されたサーバー RAM を経由して完了後に即時削除されます。',
+    lead: 'Robindocs は形式の要件に応じて、文書処理を 2 つの経路に分けています。ブラウザの 58 の PDF・Chrome AI ツールと、Android アプリの端末内 58 ツールは、文書をアップロードせずに端末内で実行します。7 つの Office から PDF への変換は、分離されたサーバー RAM を通してファイルを処理し、完了後に削除します。',
     diagram: {
       heading: '文書処理フロー',
       caption: '図 1：端末・ブラウザ内のローカル pdfcore 実行パスと、隔離された RAM 専用 Office 変換パイプラインの比較。',
       ariaLabel: 'ブラウザや Android でのローカル pdfcore 処理と、Go および Gotenberg による隔離済み Office-to-PDF RAM パイプラインを比較する構成図',
-      localTitle: 'パス A・端末とブラウザ (Web 58 + Android 16)',
+      localTitle: '経路 A · 端末内とブラウザ（Web 58 + Android 58）',
       localSub: 'アップロードなし・読み込み後はオフライン動作',
       localStep1: '1. ファイル入力',
       localStep1Detail: 'OS ピッカー / ブラウザドロップ (最大 100 MB)',
@@ -216,7 +219,8 @@ export default {
           'スキャンして PDF 作成はユーザー操作時のみカメラを要求し（マウント時は起動せず、終了やタブ非表示で停止）、ローカル写真アップロード（最大 50 ページ / 100 MB）と 4 点透視補正・フィルターを備えます。PDF インスペクターは 6 タブの読み取り専用検査を最大 500 ページ・8,000 オブジェクトまで実行し、JSON および数式インジェクション対策済み UTF-8 BOM 付き CSV で書き出せます。',
           'HEIC から PDF は 3 段階のローカルパイプラインでデコードします。Safari ネイティブの createImageBitmap、ISOBMFF パーサーと WebCodecs VideoDecoder (Display P3 から sRGB への色空間変換付き)、およびネイティブ HEIC と WebCodecs HEVC の両方が使えない場合の遅延ロード版 hpvcd (v0.3.6) WASM フォールバックに対応します。',
           'PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ の組み込み Translator、LanguageDetector、Summarizer API を用いて端末内のみで動作し（モデルの重みはユーザー操作時のみダウンロードし、本文は外部へ一切送信しません）、非対応環境ではローカルの pdf-to-text または ocr-pdf へフォールバックします。',
-          'Android アプリでは公開済み 52 ツールすべてがオフラインで動作し、任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回利用時にダウンロードされます。',
+          'Android アプリでは 58 ツールがスマートフォン上で動作します。ベトナム語 OCR パック、追加フォント、翻訳言語、要約モデルは初回ダウンロードのときにインターネットが必要です。',
+          'Android の PDF 翻訳と AI PDF 要約は Google ML Kit を使います。ファイルとそのテキストは Google に送信されません。要約は対応するスマートフォンにだけ表示されます。',
         ],
       },
       {
@@ -237,7 +241,7 @@ export default {
         bullets: [
           'テーマ設定、UI 言語選択、EEA・英国・スイスの解析同意状態はブラウザストレージにローカル保存されます。',
           'Android のクラッシュ復旧コピーはアプリ専用ストレージに保持され、端末のクラウドバックアップ対象から除外されます。',
-          'スキャンして PDF 作成はユーザーが「カメラを開く」をクリックしたときのみブラウザカメラへのアクセスを要求し、撮影したフレームをタブのローカルメモリ内にのみ保持します。Android および iOS アプリでは引き続きカメラ権限を一切要求しません。',
+          'PDF スキャンは、利用者が「カメラを開く」をクリックしたときにだけブラウザのカメラアクセスを求め、撮影画像はタブ内のメモリに保持します。Android アプリは、利用者が PDF スキャンでカメラを開くときにカメラの権限を求め、写真はスマートフォン内に残ります。iOS アプリはカメラの権限を求めません。',
           '一般ユーザー向けのポリシー全文は、',
         ],
         linkAfterBullet: {
@@ -273,7 +277,7 @@ export default {
 
   changelog: {
     title: 'Robindocs 変更履歴：Android・Web・iOS リリース',
-    description: 'Google Play で公開中の Android 1.0.0〜1.1.0、robindocs.com の 65 の Web ツール、社内 iOS TestFlight ビルドのバージョン別リリース履歴です。',
+    description: 'Robindocs のリリース履歴です。Android 1.0.0 から 1.2.0、robindocs.com の 65 の Web ツール、iOS の社内 TestFlight ビルドを掲載しています。',
     h1: 'Robindocs リリース変更履歴',
     lead: 'この変更履歴には、Google Play で配信された本番 Android リリース、robindocs.com の Web プラットフォーム更新、および社内 iOS TestFlight ビルドを記録しています。日付はすべて GMT+7 基準で、実際のタグとコミットに基づいています。',
     introLinkPrefix: 'インストール手順や対応 Android 端末の要件は ',
@@ -281,6 +285,22 @@ export default {
     introLinkText: 'robindocs.com の Google Play リリース案内',
     introLinkSuffix: ' を参照してください。',
     releases: [
+      {
+        id: 'android-1-2-0',
+        platform: 'Android',
+        version: '1.2.0 (build 11)',
+        date: RELEASE_DATE,
+        status: '製品版 · Google Play',
+        items: [
+          '13 ツールを追加し、Android アプリに Web サイトの 65 ツールがすべてそろいました。58 ツールはスマートフォン上で動作し、7 ツールはサーバーで Office ファイルを変換します。新しいツール：PDF スキャン、PDF 比較、PDF 翻訳、AI PDF 要約、PDF を Excel に変換、PDF を PowerPoint に変換、PDF を EPUB に変換、PDF を PDF/A に変換、Markdown を PDF に変換、HTML を PDF に変換、EPUB を PDF に変換、TIFF を PDF に変換、SVG を PDF に変換。',
+          'PDF の既存テキストの編集を追加しました。Pro が必要です。',
+          'PDF スキャンは、カメラを開くときにカメラの権限を求めます。カメラの権限があるのはこのバージョンが初めてです。写真はスマートフォン内に残ります。',
+          'PDF 翻訳と AI PDF 要約は、スマートフォン上の Google ML Kit を使います。翻訳言語は一度だけダウンロードします。要約は対応するスマートフォンにだけ表示され、英語、日本語、韓国語で使えます。',
+          '社内テスターだけに提供していた 1.1.0 の 20 ツールを含みます。',
+          '広告を削除する購入をした場合、ツールに広告動画の案内は表示されません。',
+          '安定性、サインイン、変換の不具合を修正しました。',
+        ],
+      },
       {
         id: 'web-2026-12-08-in-place-text-edit',
         platform: 'Web (robindocs.com)',
@@ -293,7 +313,7 @@ export default {
           'Word 風書式ツールバー（フォント、フォントサイズ、太字、斜体、下線、取り消し線、文字色、揃え、行間、箇条書き・番号付きリスト）、文字ブロックの追加・移動・リサイズ・削除、枠を連結 / 連結を解除、ページをまたいで文字を流す機能を搭載しました。',
           '表のセル編集、文書全体の検索と置換（はみ出す箇所を自動スキップ）、スキャンページ向けの文字認識して編集する (OCR) を追加しました。',
           'はみ出し時のリアルタイム警告と保存ブロック、さらに電子署名付き PDF の編集前確認（「このまま編集」）を追加しました。',
-          'Android・iOS アプリ：PDF 本文の直接編集は近日対応予定です。',
+          'Android アプリはバージョン 1.2.0 でテキスト編集に対応しました。iOS アプリは今後対応します。',
         ],
       },
       {
@@ -524,12 +544,12 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Robindocs のどのツールがオフラインで動作しますか？',
-        a: '公開中の Android アプリにある全 16 ツールは、内蔵のラテン文字 OCR を含めネイティブ pdfcore C++ エンジンにより完全オフラインで動作します。任意機能のベトナム語 OCR パックと追加 CJK フォームフォントのみ初回使用時に一度ダウンロードされます。Web 版では、ページ読み込み後に 58 ツールがローカル動作します。pdfcore WebAssembly がローカル実行され（PDF から PDF/A 変換は文書内フォントが埋め込み済みなら追加フォントを 0 KB とし、未埋め込み時のみ 37 点の代替パックから必要分を遅延取得）、HEIC から PDF は 3 段階 (Safari ネイティブ createImageBitmap、ISOBMFF + WebCodecs VideoDecoder、遅延 hpvcd WASM) でローカルデコードされ、PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ でユーザー操作後にモデルを取得して端末内で動作します (非対応環境では pdf-to-text または ocr-pdf へフォールバック)。7 つの Office から PDF への変換ツールのみ変換サーバーへ接続するためインターネット環境が必要です。',
+        a: 'Android アプリでは、65 ツールのうち 58 ツールがラテン文字の OCR を含めてスマートフォン上で動作します。ベトナム語 OCR パック、追加フォント、翻訳言語、要約モデルは初回ダウンロードのときにインターネットが必要です。Web 版では、ページ読み込み後に 58 ツールがローカル動作します。pdfcore WebAssembly がローカル実行され（PDF から PDF/A 変換は文書内フォントが埋め込み済みなら追加フォントを 0 KB とし、未埋め込み時のみ 37 点の代替パックから必要分を遅延取得）、HEIC から PDF は 3 段階 (Safari ネイティブ createImageBitmap、ISOBMFF + WebCodecs VideoDecoder、遅延 hpvcd WASM) でローカルデコードされ、PDF 翻訳と AI PDF 要約はデスクトップ版 Chrome 138+ でユーザー操作後にモデルを取得して端末内で動作します (非対応環境では pdf-to-text または ocr-pdf へフォールバック)。7 つの Office から PDF への変換ツールのみ変換サーバーへ接続するためインターネット環境が必要です。',
       },
       {
         id: 'where-files-go',
         q: '処理中にユーザーファイルはどこへ保存されますか？',
-        a: '58 のブラウザツールと Android アプリの全 16 ツールでは、PDF データ、カメラスキャンフレーム、抽出テキストが端末外に出ることはありません。Web ツール紹介ページでファイルを選んだ際のみ、エディターワークスペースが開くまでの短い受け渡し用にローカルブラウザストレージへ一時保存され、読み込み完了と同時に削除されます。スキャンして PDF 作成はカメラフレームをローカルのタブメモリに保持し、Chrome 138+ の翻訳・要約 AI API も端末内で完結して本文の外部送信はゼロで、HEIC から PDF も 3 層すべてタブ内でデコードされます。7 つの Office 変換 (Word、Excel、PowerPoint、ODT、RTF、ODS、ODP から PDF) では、HTTPS 経由でベトナム国内サーバーへ送信され、ディスクに一切書き込まず RAM 内だけで処理され、外部通信遮断コンテナでの変換完了または失敗と同時にメモリから消去されます。',
+        a: '58 のブラウザツールと Android の端末内 58 ツールでは、PDF データ、カメラスキャンフレーム、抽出テキストが端末外に出ることはありません。Web ツール紹介ページでファイルを選んだ際のみ、エディターワークスペースが開くまでの短い受け渡し用にローカルブラウザストレージへ一時保存され、読み込み完了と同時に削除されます。スキャンして PDF 作成はカメラフレームをローカルのタブメモリに保持し、Chrome 138+ の翻訳・要約 AI API も端末内で完結して本文の外部送信はゼロで、HEIC から PDF も 3 層すべてタブ内でデコードされます。7 つの Office 変換 (Word、Excel、PowerPoint、ODT、RTF、ODS、ODP から PDF) では、HTTPS 経由でベトナム国内サーバーへ送信され、ディスクに一切書き込まず RAM 内だけで処理され、外部通信遮断コンテナでの変換完了または失敗と同時にメモリから消去されます。',
       },
       {
         id: 'formats-and-limits',
@@ -548,8 +568,8 @@ export default {
       },
       {
         id: 'android-permissions',
-        q: 'Android・iOS アプリがカメラ権限やストレージ権限を要求しないのはなぜですか？',
-        a: 'Android および iOS 版 Robindocs にはカメラ撮影機能がなく、署名やページ画像の挿入時も OS 標準のシステムファイルピッカー (Android では Storage Access Framework)、共有インテント、システムフォトピッカーのみを使用します。広範な外部ストレージ読み書き権限、カメラ、マイク、位置情報、連絡先、広告 ID 権限は一切要求しません。ブラウザのカメラストリームを使うのは Web 版の「スキャンして PDF 作成」のみで、「カメラを開く」をクリックしたときにだけ要求し（マウント時は要求せず）、終了やタブ非表示時に停止します。',
+        q: 'Android と iOS のアプリはどの権限を求めますか。',
+        a: 'Android アプリがカメラの権限を求めるのは、PDF スキャンでカメラを開くときだけです。写真はスマートフォン内に残ります。iOS アプリにはカメラスキャンがなく、カメラの権限を求めません。どちらのアプリも、システムのファイル選択（Android では Storage Access Framework）、共有インテント、署名やページの画像を挿入するときのシステム写真選択からファイルを開きます。モバイルアプリは、外部ストレージへの広いアクセス、マイク、位置情報、連絡先、広告 ID を求めることはありません。Web の PDF スキャンは、「カメラを開く」をクリックするとカメラを求め、カメラを閉じるかタブを隠すと停止します。',
       },
       {
         id: 'why-five-server-tools',

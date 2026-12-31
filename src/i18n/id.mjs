@@ -4,6 +4,9 @@
  *    URLs from `robindocs-guide/scripts/ref/id.json` (no trailing slashes), and 100% unique anchor texts.
  */
 
+// RELEASE DATE: set the real day of the Android 1.2.0 release here.
+const RELEASE_DATE = '2026-12-31';
+
 export default {
   meta: {
     code: 'id',
@@ -20,8 +23,8 @@ export default {
     breadcrumbLabel: 'Navigasi',
     onThisPage: 'Di halaman ini',
     lastUpdatedLabel: 'Diperbarui',
-    lastUpdatedDate: '2026-12-07',
-    pageUpdatedDates: { 'changelog/': '2026-12-08' },
+    lastUpdatedDate: RELEASE_DATE,
+    pageUpdatedDates: { 'licenses/': '2026-12-07' },
   },
 
   nav: {
@@ -64,7 +67,7 @@ export default {
 
   common: {
     playCtaHome: 'Unduh app Android di Google Play',
-    playCtaChangelog: 'Pasang Android 1.1.0 di Google Play',
+    playCtaChangelog: 'Pasang Android 1.2.0 di Google Play',
     allChangesLink: 'Riwayat rilis lengkap',
     readMoreArchitecture: 'Baca arsitektur pdfcore dan server',
     readMoreLicenses: 'Periksa daftar pustaka permisif',
@@ -81,9 +84,9 @@ export default {
     // 55 chars (<= 60)
     title: 'Dokumentasi Pengembang Robindocs: Arsitektur & Rilis',
     // 134 chars (110-158)
-    description: 'Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 52 alat Android luring, arsitektur, riwayat rilis, dan lisensi.',
+    description: 'Ringkasan teknis Robindocs: 65 alat PDF web (58 browser, 7 server), 65 alat Android, arsitektur, riwayat rilis, dan lisensi.',
     h1: 'Dokumentasi pengembang Robindocs',
-    lead: 'Robindocs adalah pembaca, editor, dan konverter PDF buatan XLAB yang berjalan di atas pdfcore, mesin C++20 internal berbasis PDFium dan qpdf. Platform webnya menjalankan 65 alat PDF aktif ditambah 1 pusat konversi format (66 halaman, 33 konverter) dalam 10 bahasa, sedangkan aplikasi Android menyediakan 52 alat luring di Google Play dan versi iOS sedang disiapkan.',
+    lead: 'Robindocs adalah pembaca, editor, dan konverter PDF yang dikembangkan XLAB di atas pdfcore, mesin C++20 buatan sendiri berbasis PDFium dan qpdf. Platform web menjalankan 65 alat PDF serta 1 pusat konversi format (66 halaman, 33 konverter) dalam 10 bahasa. Aplikasi Android di Google Play memiliki 65 alat yang sama (58 di perangkat dan 7 di server), dan rilis iOS sedang disiapkan.',
     actions: {
       architecture: 'Arsitektur sistem',
       changelog: 'Catatan rilis',
@@ -91,19 +94,19 @@ export default {
     metricsAriaLabel: 'Spesifikasi teknis',
     metrics: [
       { value: '65 + 1', label: 'Alat web aktif + pusat konversi', detail: '58 berjalan di WASM/AI browser, 7 konverter Office berjalan di RAM server' },
-      { value: '52', label: 'Alat Android luring', detail: 'Android 7.0+ (arm64-v8a), versi 1.1.0 (build 9)' },
+      { value: '65', label: 'Alat Android', detail: '58 berjalan di ponsel, 7 konverter Office memakai server. Android 7.0+ (arm64-v8a), versi 1.2.0 (build 11)' },
       { value: '10', label: 'Bahasa yang didukung', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Tumpukan lisensi permisif', detail: 'Hanya BSD, MIT, Apache-2.0, zlib, dan SIL OFL 1.1' },
     ],
     latestRelease: {
       heading: 'Rilis seluler terbaru',
-      version: 'Android 1.1.0 (build 9)',
-      date: '2026-12-05',
-      summary: 'Menampilkan jalur penyedia dokumen asli di rincian file serta menghentikan perujuk intent Play Store atau peluncur terbawa ke pembukaan file berikutnya.',
+      version: 'Android 1.2.0 (build 11)',
+      date: RELEASE_DATE,
+      summary: 'Aplikasi Android kini memiliki semua 65 alat dari situs web dan dapat mengedit teks PDF yang sudah ada dengan Pro.',
       bullets: [
-        'Menampilkan jalur folder sebenarnya atau label sumber berbagi terpisah saat membuka PDF dari aplikasi obrolan dan email.',
-        'Membatasi pencatatan perujuk intent hanya untuk aksi VIEW, EDIT, dan SEND yang membawa URI file.',
-        'Melanjutkan Android 1.0.2 (build 6) dengan font formulir CJK sesuai permintaan, peringatan karakter hilang, dan konfirmasi simpan aman.',
+        'Menambahkan Scan ke PDF, Bandingkan PDF, Terjemahkan PDF, dan, pada ponsel yang mendukung, Ringkas PDF AI.',
+        'Mengonversi PDF ke Excel, PowerPoint, PDF/A, dan EPUB, serta Markdown, HTML, EPUB, TIFF, dan SVG ke PDF.',
+        'Meminta izin kamera hanya saat Anda membuka kamera di Scan ke PDF.',
       ],
     },
     platformSection: {
@@ -126,8 +129,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin, Jetpack Compose, Material 3, JNI pdfcore',
-          execution: '52 alat rilis berjalan luring di perangkat; nol izin penyimpanan atau kamera',
-          status: 'Tersedia di Google Play (1.1.0, build 9)',
+          execution: '58 alat berjalan di ponsel dan 7 memakai server; tanpa izin penyimpanan; izin kamera hanya untuk Scan ke PDF',
+          status: 'Tersedia di Google Play (1.2.0, build 11)',
         },
         {
           surface: 'iOS & Mac Apple silicon',
@@ -156,7 +159,7 @@ export default {
         {
           key: 'changelog',
           title: 'Catatan rilis',
-          summary: 'Riwayat versi terverifikasi mencakup Android 1.0.0 hingga 1.1.0, peluncuran web di robindocs.com, dan pencapaian TestFlight internal iOS.',
+          summary: 'Riwayat versi terverifikasi untuk Android 1.0.0 hingga 1.2.0, peluncuran web di robindocs.com, dan pencapaian TestFlight internal iOS.',
           href: 'changelog/',
           cta: 'Lihat catatan rilis',
         },
@@ -186,14 +189,14 @@ export default {
     // 47 chars (<= 60)
     title: 'Arsitektur Robindocs: pdfcore WASM & RAM Server',
     // 144 chars (110-158)
-    description: 'Pelajari cara Robindocs menjalankan 58 alat browser dan 52 alat Android secara lokal via pdfcore, serta 7 alat Office di RAM server terisolasi.',
+    description: 'Pelajari cara Robindocs menjalankan 58 alat browser dan 58 alat Android secara lokal lewat pdfcore, sedangkan 7 konverter Office di RAM server.',
     h1: 'Arsitektur sistem Robindocs',
-    lead: 'Robindocs membagi pemrosesan dokumen menjadi dua jalur deterministik berdasarkan kebutuhan format. Seluruh 58 alat PDF dan Chrome AI browser serta 52 alat aplikasi Android berjalan lokal di perangkat tanpa mengunggah file, sedangkan 7 konverter Office ke PDF memproses file lewat RAM server terisolasi dan langsung menghapusnya setelah selesai.',
+    lead: 'Robindocs membagi pemrosesan dokumen menjadi dua jalur yang pasti menurut kebutuhan format. Semua 58 alat PDF dan Chrome AI di browser serta semua 58 alat di perangkat pada aplikasi Android berjalan lokal tanpa mengunggah dokumen. 7 konverter Office ke PDF mengalirkan file melalui RAM server yang terisolasi dan menghapusnya setelah selesai.',
     diagram: {
       heading: 'Alur pemrosesan dokumen',
       caption: 'Gambar 1: Jalur eksekusi lokal pdfcore versus jalur konversi Office khusus RAM yang terisolasi.',
       ariaLabel: 'Diagram alur arsitektur yang menunjukkan pemrosesan lokal pdfcore di browser atau Android berdampingan dengan jalur RAM Go dan Gotenberg untuk Office ke PDF',
-      localTitle: 'Jalur A · Perangkat & Browser (58 Web + 45 Android)',
+      localTitle: 'Jalur A · Di perangkat & browser (58 Web + 58 Android)',
       localSub: 'Nol unggahan file · Luring setelah dimuat',
       localStep1: '1. Input file',
       localStep1Detail: 'Pemilih sistem / Letakkan file (<= 100 MB)',
@@ -223,7 +226,8 @@ export default {
           'Pindai ke PDF hanya meminta akses kamera saat pengguna mengeklik (tidak pernah saat halaman dimuat, dan berhenti saat ditutup atau tab disembunyikan), dilengkapi cadangan unggah foto lokal (hingga 50 halaman / 100 MB) dengan pelurusan perspektif 4 sudut dan filter, sedangkan PDF Inspector berjalan baca-saja di 6 tab dengan batas 500 halaman dan 8.000 objek serta ekspor JSON dan CSV UTF-8 BOM yang aman terhadap rumus.',
           'HEIC ke PDF mendekode secara lokal lewat jalur 3 tingkat: createImageBitmap asli Safari, pengurai ISOBMFF bersama WebCodecs VideoDecoder (mengonversi Display P3 ke sRGB), serta cadangan WebAssembly hpvcd (v0.3.6) vendored muat tunda saat HEIC asli maupun WebCodecs HEVC tidak tersedia.',
           'Terjemahkan PDF dan Ringkas PDF AI berjalan di perangkat pada Chrome 138+ desktop melalui API bawaan Translator, LanguageDetector, dan Summarizer (mengunduh bobot model hanya saat diklik pengguna, tanpa unggahan teks eksternal) dan beralih ke pdf-to-text atau ocr-pdf lokal di browser lain.',
-          'Di aplikasi Android, seluruh 52 alat rilis bekerja luring; hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh pada pemakaian pertama.',
+          'Di aplikasi Android, 58 alat berjalan di ponsel. Paket OCR bahasa Vietnam, font tambahan, bahasa terjemahan, dan model ringkasan memerlukan internet untuk unduhan pertama.',
+          'Di Android, Terjemahkan PDF dan Ringkas PDF AI memakai Google ML Kit. File dan teksnya tidak dikirim ke Google. Alat ringkasan hanya muncul di ponsel yang mendukungnya.',
         ],
       },
       {
@@ -244,7 +248,7 @@ export default {
         bullets: [
           'Pilihan tema, bahasa antarmuka, dan status persetujuan analitik EEA/UK/Swiss tersimpan secara lokal di penyimpanan browser.',
           'Salinan pemulihan crash di Android tetap berada di penyimpanan pribadi aplikasi dan dikecualikan dari pencadangan cloud perangkat.',
-          'Pindai ke PDF hanya meminta akses kamera browser saat pengguna mengeklik Buka kamera dan menyimpan frame tangkapan di memori tab lokal; aplikasi Android dan iOS tetap meminta nol izin kamera.',
+          'Scan ke PDF meminta akses kamera browser hanya saat pengguna mengeklik Buka kamera dan menyimpan tangkapan gambar di memori tab lokal. Aplikasi Android meminta izin kamera saat pengguna membuka kamera di Scan ke PDF, dan foto tetap berada di ponsel. Aplikasi iOS tidak meminta izin kamera.',
           'Untuk membaca bahasa kebijakan lengkap bagi pengguna akhir, silakan tinjau ',
         ],
         linkAfterBullet: {
@@ -282,7 +286,7 @@ export default {
     // 43 chars (<= 60)
     title: 'Catatan Rilis Robindocs: Android, Web & iOS',
     // 141 chars (110-158)
-    description: 'Riwayat rilis berversi untuk Robindocs meliputi Android 1.0.0 hingga 1.1.0, 65 alat web di robindocs.com, dan build TestFlight internal iOS.',
+    description: 'Riwayat rilis Robindocs untuk Android 1.0.0 hingga 1.2.0, 65 alat web di robindocs.com, dan versi TestFlight internal iOS.',
     h1: 'Catatan rilis Robindocs',
     lead: 'Catatan rilis ini mendokumentasikan rilis produksi Android di Google Play, pencapaian platform web di robindocs.com, dan build TestFlight internal iOS. Semua tanggal mengikuti GMT+7 dan mencerminkan tag rilis serta komit repositori yang sebenarnya.',
     introLinkPrefix: 'Rincian pemasangan dan persyaratan perangkat Android yang didukung dikelola di ',
@@ -290,6 +294,22 @@ export default {
     introLinkText: 'halaman unduhan dan rincian rilis Android robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'android-1-2-0',
+        platform: 'Android',
+        version: '1.2.0 (build 11)',
+        date: RELEASE_DATE,
+        status: 'Produksi · Google Play',
+        items: [
+          'Menambahkan 13 alat, sehingga aplikasi Android kini memiliki semua 65 alat dari situs web: 58 berjalan di ponsel dan 7 mengonversi file Office di server. Alat baru: Scan ke PDF, Bandingkan PDF, Terjemahkan PDF, Ringkas PDF AI, PDF ke Excel, PDF ke PowerPoint, PDF ke EPUB, PDF ke PDF/A, Markdown ke PDF, HTML ke PDF, EPUB ke PDF, TIFF ke PDF, dan SVG ke PDF.',
+          'Menambahkan pengeditan teks PDF yang sudah ada. Fitur ini memerlukan Pro.',
+          'Scan ke PDF meminta izin kamera saat Anda membuka kamera. Ini versi pertama yang memiliki izin kamera. Foto tetap berada di ponsel.',
+          'Terjemahkan PDF dan Ringkas PDF AI memakai Google ML Kit di ponsel. Setiap bahasa terjemahan diunduh satu kali. Alat ringkasan hanya muncul di ponsel yang mendukungnya, untuk bahasa Inggris, Jepang, dan Korea.',
+          'Mencakup 20 alat dari 1.1.0, yang sebelumnya hanya tersedia untuk penguji internal.',
+          'Setelah pembelian yang menghapus iklan, alat tidak lagi menawarkan video iklan.',
+          'Perbaikan stabilitas, masuk akun, dan konversi.',
+        ],
+      },
       {
         id: 'web-2026-12-08-in-place-text-edit',
         platform: 'Web (robindocs.com)',
@@ -302,7 +322,7 @@ export default {
           'Menambahkan bilah alat format bergaya Word (Font, Ukuran font, Tebal, Miring, Garis bawah, Coret, Warna teks, perataan, Jarak baris, daftar poin dan bernomor), tambah/pindah/ubah ukuran/hapus blok teks, Hubungkan bingkai / Lepas tautan, dan Alirkan teks lintas halaman.',
           'Menambahkan pengeditan Sel tabel, Cari & Ganti seluruh dokumen (melewati kecocokan yang meluap), serta Kenali teks untuk diedit (OCR) pada halaman pindaian.',
           'Menambahkan peringatan luapan langsung dengan pemblokiran simpan hingga teks muat, serta peringatan tanda tangan digital ("Tetap edit") sebelum mengubah PDF bertanda tangan.',
-          'Aplikasi Android & iOS: pengeditan teks PDF langsung segera hadir.',
+          'Aplikasi Android mendapat pengeditan teks di versi 1.2.0. Aplikasi iOS akan mendapatkannya nanti.',
         ],
       },
       {
@@ -537,12 +557,12 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Alat Robindocs mana saja yang bekerja secara luring?',
-        a: 'Semua 16 alat di aplikasi Android rilis bekerja sepenuhnya luring menggunakan mesin C++ pdfcore asli, termasuk OCR aksara Latin bawaan. Hanya paket OCR Vietnam opsional dan font formulir CJK tambahan yang diunduh sekali saat penggunaan pertama. Di web, semua 58 alat browser berjalan lokal setelah halaman dimuat: pdfcore WebAssembly berjalan lokal (PDF ke PDF/A mengunduh 0 KB font tambahan bila font sudah tertanam, atau mengambil secara tunda item yang diperlukan dari paket 37 aset pengganti), HEIC ke PDF mendekode secara lokal lewat 3 tingkat (createImageBitmap asli Safari, ISOBMFF + WebCodecs VideoDecoder, atau hpvcd WASM vendored muat tunda), dan Terjemahkan PDF / Ringkas PDF AI memakai AI bawaan perangkat di Chrome 138+ desktop setelah pengguna mengeklik unduh bobot model (atau beralih ke pdf-to-text maupun ocr-pdf lokal). Ketujuh alat Office ke PDF memerlukan koneksi internet ke server konversi.',
+        a: 'Di aplikasi Android, 58 dari 65 alat berjalan di ponsel, termasuk OCR huruf Latin. Paket OCR bahasa Vietnam, font tambahan, bahasa terjemahan, dan model ringkasan memerlukan internet untuk unduhan pertama. Di web, semua 58 alat browser berjalan lokal setelah halaman dimuat: pdfcore WebAssembly berjalan lokal (PDF ke PDF/A mengunduh 0 KB font tambahan bila font sudah tertanam, atau mengambil secara tunda item yang diperlukan dari paket 37 aset pengganti), HEIC ke PDF mendekode secara lokal lewat 3 tingkat (createImageBitmap asli Safari, ISOBMFF + WebCodecs VideoDecoder, atau hpvcd WASM vendored muat tunda), dan Terjemahkan PDF / Ringkas PDF AI memakai AI bawaan perangkat di Chrome 138+ desktop setelah pengguna mengeklik unduh bobot model (atau beralih ke pdf-to-text maupun ocr-pdf lokal). Ketujuh alat Office ke PDF memerlukan koneksi internet ke server konversi.',
       },
       {
         id: 'where-files-go',
         q: 'Ke mana file pengguna pergi selama pemrosesan?',
-        a: 'Untuk 58 alat browser dan seluruh 16 alat aplikasi Android, byte PDF, frame pindai kamera, serta teks yang diekstrak tidak pernah meninggalkan perangkat pengguna. Saat pengguna memilih file di halaman awal alat web, file disimpan sementara di penyimpanan lokal browser hanya sampai ruang kerja editor membukanya, lalu langsung dihapus dari penyimpanan; Pindai ke PDF menyimpan frame kamera di memori tab lokal, API AI Terjemahkan dan Ringkas pada Chrome 138+ berjalan ketat di perangkat tanpa unggahan teks eksternal, dan HEIC ke PDF mendekode lokal di tab di semua 3 tingkat. Untuk 7 konverter Office (Word, Excel, PowerPoint, ODT, RTF, ODS, dan ODP ke PDF), unggahan dikirim lewat HTTPS ke server kami di Vietnam, hanya berada di RAM tanpa penulisan disk, berjalan di kontainer terisolasi tanpa akses internet, dan dihapus segera setelah permintaan selesai atau gagal.',
+        a: 'Untuk 58 alat browser dan seluruh 58 alat di perangkat pada Android, byte PDF, frame pindai kamera, serta teks yang diekstrak tidak pernah meninggalkan perangkat pengguna. Saat pengguna memilih file di halaman awal alat web, file disimpan sementara di penyimpanan lokal browser hanya sampai ruang kerja editor membukanya, lalu langsung dihapus dari penyimpanan; Pindai ke PDF menyimpan frame kamera di memori tab lokal, API AI Terjemahkan dan Ringkas pada Chrome 138+ berjalan ketat di perangkat tanpa unggahan teks eksternal, dan HEIC ke PDF mendekode lokal di tab di semua 3 tingkat. Untuk 7 konverter Office (Word, Excel, PowerPoint, ODT, RTF, ODS, dan ODP ke PDF), unggahan dikirim lewat HTTPS ke server kami di Vietnam, hanya berada di RAM tanpa penulisan disk, berjalan di kontainer terisolasi tanpa akses internet, dan dihapus segera setelah permintaan selesai atau gagal.',
       },
       {
         id: 'formats-and-limits',
@@ -561,8 +581,8 @@ export default {
       },
       {
         id: 'android-permissions',
-        q: 'Mengapa aplikasi Android dan iOS meminta nol izin kamera atau penyimpanan?',
-        a: 'Robindocs untuk Android dan iOS tidak menyertakan pemindaian kamera dan mengandalkan sepenuhnya pemilih file sistem (Storage Access Framework di Android), intent berbagi, dan pemilih foto sistem saat menyisipkan gambar tanda tangan atau halaman. Aplikasi seluler tidak pernah meminta izin akses penyimpanan eksternal luas, kamera, mikrofon, lokasi, kontak, maupun ID iklan. Hanya alat web Pindai ke PDF yang memakai aliran kamera browser, diminta secara ketat saat mengeklik Buka kamera (tidak pernah saat muat) dan dihentikan saat ditutup atau tab disembunyikan.',
+        q: 'Izin apa saja yang diminta aplikasi Android dan iOS?',
+        a: 'Aplikasi Android meminta izin kamera hanya saat Anda membuka kamera di Scan ke PDF. Foto tetap berada di ponsel. Aplikasi iOS tidak memiliki pemindaian kamera dan tidak meminta izin kamera. Kedua aplikasi membuka file lewat pemilih file sistem (Storage Access Framework di Android), menu Bagikan, dan pemilih foto sistem saat menyisipkan gambar tanda tangan atau halaman. Aplikasi seluler tidak pernah meminta izin penyimpanan eksternal yang luas, mikrofon, lokasi, kontak, atau ID iklan. Di web, Scan ke PDF meminta kamera saat Anda mengeklik Buka kamera dan menghentikan aliran saat Anda menutup kamera atau menyembunyikan tab.',
       },
       {
         id: 'why-five-server-tools',

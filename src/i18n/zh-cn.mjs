@@ -4,6 +4,9 @@
  *    (no trailing slashes on tool/locale paths) and 100% unique descriptive external anchor texts.
  */
 
+// RELEASE DATE: set the real day of the Android 1.2.0 release here.
+const RELEASE_DATE = '2026-12-31';
+
 export default {
   meta: {
     code: 'zh-cn',
@@ -20,8 +23,8 @@ export default {
     breadcrumbLabel: '导航路径',
     onThisPage: '本页目录',
     lastUpdatedLabel: '更新于',
-    lastUpdatedDate: '2026-12-07',
-    pageUpdatedDates: { 'changelog/': '2026-12-08' },
+    lastUpdatedDate: RELEASE_DATE,
+    pageUpdatedDates: { 'licenses/': '2026-12-07' },
   },
 
   nav: {
@@ -61,7 +64,7 @@ export default {
 
   common: {
     playCtaHome: '前往 Google Play 获取 Android 应用',
-    playCtaChangelog: '在 Google Play 安装 Android 1.1.0',
+    playCtaChangelog: '在 Google Play 安装 Android 1.2.0',
     allChangesLink: '查看完整发布记录',
     readMoreArchitecture: '阅读 pdfcore 与服务端架构',
     readMoreLicenses: '查看宽松许可依赖清单',
@@ -76,9 +79,9 @@ export default {
 
   home: {
     title: 'Robindocs 开发者文档：架构设计与发布记录',
-    description: 'Robindocs 技术概览：基于 pdfcore WebAssembly 的 65 个网页 PDF 工具（58 个浏览器端、7 个服务端）、52 个离线 Android 工具、系统架构、发布历史与开源许可清单。',
+    description: 'Robindocs 技术概览：65 个网页 PDF 工具（浏览器 58 个，服务器 7 个）、65 个 Android 工具、架构、版本记录和许可证。',
     h1: 'Robindocs 开发者文档',
-    lead: 'Robindocs 是由 XLAB 基于自研 C++20 引擎 pdfcore（构建于 PDFium 与 qpdf 之上）开发的 PDF 阅读、编辑与转换平台。生产环境网页端面向 10 种语言提供 65 个在线 PDF 工具与 1 个格式转换中心（66 个页面，33 个转换器），Android 版已在 Google Play 上线 52 个离线工具，iOS 版本正在筹备发布。',
+    lead: 'Robindocs 是 XLAB 开发的 PDF 阅读、编辑和转换工具，基于自研的 C++20 引擎 pdfcore（建立在 PDFium 和 qpdf 之上）。网页平台以 10 种语言提供 65 个 PDF 工具和 1 个格式转换中心（66 个页面，33 个转换器）。Google Play 上的 Android 应用有同样的 65 个工具（58 个在设备上，7 个在服务器上），iOS 版本正在准备中。',
     actions: {
       architecture: '系统架构',
       changelog: '发布更新日志',
@@ -86,19 +89,19 @@ export default {
     metricsAriaLabel: '技术规格',
     metrics: [
       { value: '65 + 1', label: '网页工具 + 格式转换中心', detail: '58 个在浏览器 WASM/AI 本地运行，7 个 Office 转换在服务端内存处理' },
-      { value: '52', label: '离线 Android 工具', detail: 'Android 7.0+ (arm64-v8a)，版本 1.1.0 (build 9)' },
+      { value: '65', label: 'Android 工具', detail: '58 个在手机上运行，7 个 Office 转换工具使用服务器。Android 7.0+（arm64-v8a），版本 1.2.0（构建 11）' },
       { value: '10', label: '支持语言', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: '全宽松许可技术栈', detail: '仅采用 BSD、MIT、Apache-2.0、zlib 与 SIL OFL 1.1' },
     ],
     latestRelease: {
       heading: '最新移动端发布',
-      version: 'Android 1.1.0 (build 9)',
-      date: '2026-12-05',
-      summary: '在文件详情面板中解析真实的文档提供方路径，并防止 Play 商店或桌面启动器的 Intent 来源信息在后续打开文件时残留。',
+      version: 'Android 1.2.0 (build 11)',
+      date: RELEASE_DATE,
+      summary: 'Android 应用现在有网站的全部 65 个工具，并可以使用 Pro 编辑 PDF 的现有文字。',
       bullets: [
-        '从聊天或邮件应用打开 PDF 时，显示解析后的文件夹路径或独立标注共享来源应用。',
-        '将 Intent 来源追踪严格限制在携带文件 URI 的 VIEW、EDIT 和 SEND 操作。',
-        '衔接包含按需下载中日韩表单字体、缺字提醒与安全保存提示的 Android 1.0.2 (build 6)。',
+        '新增扫描转 PDF、对比 PDF、翻译 PDF，以及在支持的手机上的 AI PDF 摘要。',
+        '将 PDF 转为 Excel、PowerPoint、PDF/A 和 EPUB，并将 Markdown、HTML、EPUB、TIFF 和 SVG 转为 PDF。',
+        '只有当你在扫描转 PDF 中打开相机时才请求相机权限。',
       ],
     },
     platformSection: {
@@ -121,8 +124,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin、Jetpack Compose、Material 3、JNI pdfcore',
-          execution: '已发布 52 个设备端离线运行工具；零存储和相机权限',
-          status: '已在 Google Play 上线 (1.1.0, build 9)',
+          execution: '58 个工具在手机上运行，7 个使用服务器；没有存储权限；相机权限仅用于扫描转 PDF',
+          status: '已在 Google Play 上线（1.2.0，构建 11）',
         },
         {
           surface: 'iOS 与 Apple 芯片 Mac',
@@ -151,7 +154,7 @@ export default {
         {
           key: 'changelog',
           title: '版本更新日志',
-          summary: '记录经过验证的 Android 1.0.0 至 1.1.0 版本、robindocs.com 网页端上线里程碑以及 iOS TestFlight 内部构建进度。',
+          summary: '经过核实的版本记录，包括 Android 1.0.0 到 1.2.0、robindocs.com 的网页发布和 iOS 内部 TestFlight 阶段。',
           href: 'changelog/',
           cta: '查看更新日志',
         },
@@ -179,14 +182,14 @@ export default {
 
   architecture: {
     title: 'Robindocs 架构：WASM 与纯内存转换',
-    description: '深入了解 Robindocs 如何通过 pdfcore 在本地运行 58 个浏览器工具和 52 个 Android 工具，以及如何在隔离服务器内存中安全处理 7 个 Office 转换。',
+    description: '了解 Robindocs 如何用 pdfcore 在本地运行 58 个浏览器工具和 58 个 Android 工具，以及如何在服务器内存中运行 7 个 Office 转换工具。',
     h1: 'Robindocs 系统架构',
-    lead: 'Robindocs 根据文档格式的处理需求将执行路径划分为两条确定性管线。全部 58 个浏览器 PDF 与 Chrome AI 工具及已发布的 52 个 Android 应用工具均在设备本地运行且零文件上传；仅 7 个 Office 转 PDF 工具通过隔离的服务端内存流式转换并在完成后立即清除。',
+    lead: 'Robindocs 根据格式要求将文档处理分为两条确定的路径。浏览器中的 58 个 PDF 和 Chrome AI 工具，以及 Android 应用中在设备上运行的 58 个工具，都在本地运行，不上传文档。7 个 Office 转 PDF 工具通过隔离的服务器内存处理文件，并在完成后删除。',
     diagram: {
       heading: '文档处理流程',
       caption: '图 1：本地 pdfcore 执行路径与隔离的纯内存 Office 转换管道对比。',
       ariaLabel: '展示浏览器或 Android 本地 pdfcore 处理流程以及基于 Go 和 Gotenberg 的隔离 Office 转 PDF 纯内存管道的架构流程图',
-      localTitle: '路径 A · 设备与浏览器（58 网页 + 52 Android）',
+      localTitle: '路径 A · 设备与浏览器（网页 58 个 + Android 58 个）',
       localSub: '零文件上传 · 加载后支持离线运行',
       localStep1: '1. 文件输入',
       localStep1Detail: '系统选择器 / 浏览器拖放 (<= 100 MB)',
@@ -216,7 +219,8 @@ export default {
           '扫描转 PDF 仅在用户点击时请求相机权限（绝不在页面挂载时调用，关闭或隐藏标签页即停止），提供本地照片上传回退（最多 50 页 / 100 MB）、四角透视矫正与滤镜；PDF 检查器支持只读 6 标签页检测，上限 500 页与 8,000 个对象，并可导出 JSON 及防公式注入的 UTF-8 BOM CSV。',
           'HEIC 转 PDF 通过三层本地管线解码：Safari 原生 createImageBitmap、ISOBMFF 解析器配合 WebCodecs VideoDecoder（执行 Display P3 到 sRGB 转换），以及当原生 HEIC 与 WebCodecs HEVC 均不可用时按需加载的内嵌 hpvcd (v0.3.6) WASM 回退方案。',
           '翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中通过内置 Translator、LanguageDetector 与 Summarizer API 于设备本地运行（仅在用户点击时下载模型权重，绝不向外部上传文本），其他浏览器回退至本地 pdf-to-text 或 ocr-pdf。',
-          '在 Android 应用中，已上线的 52 个工具全部可离线使用，仅可选的越南语 OCR 语言包和额外中日韩表单字体会在首次使用时按需下载。',
+          '在 Android 应用中，58 个工具在手机上运行。越南语 OCR 包、附加字体、翻译语言和摘要模型在首次下载时需要联网。',
+          '在 Android 上，翻译 PDF 和 AI PDF 摘要使用 Google ML Kit。文件及其文字不会发送给 Google。摘要工具只在支持它的手机上显示。',
         ],
       },
       {
@@ -237,7 +241,7 @@ export default {
         bullets: [
           '界面主题偏好、语言选择以及面向 EEA、英国和瑞士的分析同意状态保存在本地浏览器存储中。',
           'Android 上的崩溃恢复副本保存在应用私有存储空间内，并已排除在设备云端备份之外。',
-          '扫描转 PDF 仅在用户点击“打开相机”时才请求浏览器相机访问权限，并将拍摄帧保留在当前标签页本地内存中；Android 与 iOS 应用仍保持零相机权限需求。',
+          '扫描转 PDF 只在用户点击打开相机时请求浏览器相机访问，并将拍摄的画面保存在标签页的本地内存中。Android 应用在用户于扫描转 PDF 中打开相机时请求相机权限，照片保留在手机上。iOS 应用不请求相机权限。',
           '面向终端用户的完整政策文本，请查阅 ',
         ],
         linkAfterBullet: {
@@ -273,7 +277,7 @@ export default {
 
   changelog: {
     title: 'Robindocs 更新日志：Android、网页与 iOS 发布',
-    description: '涵盖 Google Play 上 Android 1.0.0 至 1.1.0 版本、robindocs.com 65 个网页工具以及 iOS TestFlight 内部构建的已验证发布历史。',
+    description: 'Robindocs 版本记录：Android 1.0.0 到 1.2.0、robindocs.com 上的 65 个网页工具，以及 iOS 内部 TestFlight 版本。',
     h1: 'Robindocs 发布更新日志',
     lead: '本更新日志记录已在 Google Play 正式发布的 Android 版本、robindocs.com 网页端重要里程碑以及 iOS 内部 TestFlight 构建。所有日期均按 GMT+7 时区记录并对应真实代码仓库标签与提交。',
     introLinkPrefix: '安装包说明与受支持的 Android 设备要求维护在 ',
@@ -281,6 +285,22 @@ export default {
     introLinkText: 'robindocs.com 的 Google Play 发布详情页',
     introLinkSuffix: '。',
     releases: [
+      {
+        id: 'android-1-2-0',
+        platform: 'Android',
+        version: '1.2.0 (build 11)',
+        date: RELEASE_DATE,
+        status: '正式版 · Google Play',
+        items: [
+          '新增 13 个工具，Android 应用现在有网站的全部 65 个工具：58 个在手机上运行，7 个在服务器上转换 Office 文件。新工具：扫描转 PDF、对比 PDF、翻译 PDF、AI PDF 摘要、PDF 转 Excel、PDF 转 PowerPoint、PDF 转 EPUB、PDF 转 PDF/A、Markdown 转 PDF、HTML 转 PDF、EPUB 转 PDF、TIFF 转 PDF 和 SVG 转 PDF。',
+          '新增编辑 PDF 现有文字的功能。此功能需要 Pro。',
+          '扫描转 PDF 在你打开相机时请求相机权限。这是第一个带相机权限的版本。照片保留在手机上。',
+          '翻译 PDF 和 AI PDF 摘要使用手机上的 Google ML Kit。每种翻译语言下载一次。摘要工具只在支持它的手机上显示，支持英语、日语和韩语。',
+          '包含 1.1.0 的 20 个工具，该版本此前只提供给内部测试人员。',
+          '购买去除广告的方案后，工具不再提供广告视频。',
+          '修复了稳定性、登录和转换相关问题。',
+        ],
+      },
       {
         id: 'web-2026-12-08-in-place-text-edit',
         platform: 'Web (robindocs.com)',
@@ -293,7 +313,7 @@ export default {
           '提供类 Word 格式工具栏（字体、字号、加粗、斜体、下划线、删除线、文字颜色、对齐、行距、项目符号与编号列表），支持添加/移动/缩放/删除文字块、链接文本框 / 取消链接以及跨页续排文字。',
           '新增表格单元格编辑、全文档查找和替换（自动跳过会导致溢出的匹配项）以及面向扫描页的识别文字以便编辑 (OCR)。',
           '加入防溢出保护（实时警告并在超出可用空间时阻止保存）及数字签名提醒（“继续编辑”确认）。',
-          'Android 与 iOS 应用：PDF 原地文字编辑即将推出。',
+          'Android 应用在 1.2.0 版本中加入了文字编辑。iOS 应用将在以后加入。',
         ],
       },
       {
@@ -524,12 +544,12 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Robindocs 哪些工具支持离线运行？',
-        a: '已发布的 Android 应用中的全部 16 个工具均通过原生 pdfcore C++ 引擎完全离线运行，包含内置拉丁字符 OCR。只有可选的越南语 OCR 包和额外中日韩表单字体会在首次使用时按需下载一次。在网页端，页面加载完成后 58 个浏览器工具都在本地执行：pdfcore WebAssembly 本地运行（PDF 转 PDF/A 在字体已嵌入时下载 0 KB 额外字体，否则仅从 37 个资源的替代包按需获取所需项），HEIC 转 PDF 通过三层路径（Safari 原生 createImageBitmap、ISOBMFF + WebCodecs VideoDecoder 或按需加载的内嵌 hpvcd WASM）在本地解码，翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中由用户点击下载模型权重后在设备本地运行（其他环境可回退至本地 pdf-to-text 或 ocr-pdf）。仅 7 个 Office 转 PDF 工具需要联网连接转换服务器。',
+        a: '在 Android 应用中，65 个工具中有 58 个在手机上运行，包括拉丁文字 OCR。越南语 OCR 包、附加字体、翻译语言和摘要模型在首次下载时需要联网。在网页端，页面加载完成后 58 个浏览器工具都在本地执行：pdfcore WebAssembly 本地运行（PDF 转 PDF/A 在字体已嵌入时下载 0 KB 额外字体，否则仅从 37 个资源的替代包按需获取所需项），HEIC 转 PDF 通过三层路径（Safari 原生 createImageBitmap、ISOBMFF + WebCodecs VideoDecoder 或按需加载的内嵌 hpvcd WASM）在本地解码，翻译 PDF 与 AI PDF 摘要在桌面版 Chrome 138+ 中由用户点击下载模型权重后在设备本地运行（其他环境可回退至本地 pdf-to-text 或 ocr-pdf）。仅 7 个 Office 转 PDF 工具需要联网连接转换服务器。',
       },
       {
         id: 'where-files-go',
         q: '文件在处理过程中会存放在哪里？',
-        a: '对于 58 个网页本地工具和全部 16 个 Android 应用工具，PDF 字节数据、相机扫描画面与提取出的文本永远不会离开用户设备。用户在网页工具落地页选择文件后，文件仅会在跳转进入编辑器工作区的一瞬间暂存在本地浏览器存储中，工作区打开文档后即刻删除；扫描转 PDF 将相机帧保留在当前标签页内存中，Chrome 138+ 翻译与摘要 AI API 同样严格在设备端执行且绝不外传文本，HEIC 转 PDF 全部三层均在当前标签页内完成解码。7 个 Office 转换工具（Word、Excel、PowerPoint、ODT、RTF、ODS 与 ODP 转 PDF）会经 HTTPS 上传至位于越南的服务器，全程仅驻留于内存而绝不写入磁盘，并在断网隔离容器中请求完成或失败后立即清除。',
+        a: '对于 58 个网页本地工具和58 个在 Android 设备上运行的工具，PDF 字节数据、相机扫描画面与提取出的文本永远不会离开用户设备。用户在网页工具落地页选择文件后，文件仅会在跳转进入编辑器工作区的一瞬间暂存在本地浏览器存储中，工作区打开文档后即刻删除；扫描转 PDF 将相机帧保留在当前标签页内存中，Chrome 138+ 翻译与摘要 AI API 同样严格在设备端执行且绝不外传文本，HEIC 转 PDF 全部三层均在当前标签页内完成解码。7 个 Office 转换工具（Word、Excel、PowerPoint、ODT、RTF、ODS 与 ODP 转 PDF）会经 HTTPS 上传至位于越南的服务器，全程仅驻留于内存而绝不写入磁盘，并在断网隔离容器中请求完成或失败后立即清除。',
       },
       {
         id: 'formats-and-limits',
@@ -548,8 +568,8 @@ export default {
       },
       {
         id: 'android-permissions',
-        q: '为什么 Android 和 iOS 应用不需要任何存储或相机权限？',
-        a: 'Android 与 iOS 版 Robindocs 不包含相机扫描功能，在插入签名或页面图片时完全依托系统文件选择器（Android 为 Storage Access Framework）、系统分享 Intent 以及系统照片选择器。移动应用从不申请宽泛的外部存储读写权限，也不申请相机、麦克风、定位、通讯录或广告 ID 权限。仅网页端“扫描转 PDF”工具使用浏览器相机流，且严格仅在点击“打开相机”时才请求（绝不在页面挂载时请求），关闭或隐藏标签页即停止。',
+        q: 'Android 和 iOS 应用请求哪些权限？',
+        a: '只有当你在扫描转 PDF 中打开相机时，Android 应用才请求相机权限。照片保留在手机上。iOS 应用没有相机扫描功能，不请求相机权限。两个应用都通过系统文件选择器（Android 上为 Storage Access Framework）、分享意图以及插入签名或页面图片时的系统照片选择器打开文件。移动应用从不请求广泛的外部存储、麦克风、位置、通讯录或广告 ID 权限。在网页上，扫描转 PDF 在你点击打开相机时请求相机，在你关闭相机或隐藏标签页时停止视频流。',
       },
       {
         id: 'why-five-server-tools',

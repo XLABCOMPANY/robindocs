@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs Entwicklerdoku: Architektur &amp; Releases</title>
-<meta name="description" content="Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 52 Offline-Tools für Android, Architektur, Releases und Lizenzen.">
+<meta name="description" content="Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 65 Android-Tools, Architektur, Releases und Lizenzen.">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/de/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs Entwicklerdoku">
 <meta property="og:title" content="Robindocs Entwicklerdoku: Architektur &amp; Releases">
-<meta property="og:description" content="Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 52 Offline-Tools für Android, Architektur, Releases und Lizenzen.">
+<meta property="og:description" content="Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 65 Android-Tools, Architektur, Releases und Lizenzen.">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/de/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs Entwicklerdoku: Architektur &amp; Releases">
-<meta name="twitter:description" content="Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 52 Offline-Tools für Android, Architektur, Releases und Lizenzen.">
+<meta name="twitter:description" content="Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 65 Android-Tools, Architektur, Releases und Lizenzen.">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
@@ -110,9 +110,9 @@
       "@id": "https://xlabcompany.github.io/robindocs/de/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/de/",
       "name": "Robindocs Entwicklerdoku: Architektur & Releases",
-      "description": "Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 52 Offline-Tools für Android, Architektur, Releases und Lizenzen.",
+      "description": "Technischer Überblick zu Robindocs: 65 Web-PDF-Tools (58 Browser, 7 Server), 65 Android-Tools, Architektur, Releases und Lizenzen.",
       "inLanguage": "de",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-31",
       "isPartOf": {
         "@id": "https://xlabcompany.github.io/robindocs/#website"
       },
@@ -155,7 +155,7 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Robindocs Entwicklerdokumentation</h1>
-    <p class="lead">Robindocs ist ein PDF-Reader, PDF-Editor und Konverter von XLAB auf Basis von pdfcore, einer eigenen C++20-Engine über PDFium und qpdf. Die produktive Webplattform bietet 65 Live-PDF-Tools plus 1 Format-Hub (66 Seiten, 33 Konverter) in 10 Sprachen, während die Android-App 52 Offline-Tools bei Google Play liefert und eine iOS-Version vorbereitet wird.</p>
+    <p class="lead">Robindocs ist ein PDF-Reader, PDF-Editor und Konverter von XLAB auf Basis von pdfcore, einer eigenen C++20-Engine über PDFium und qpdf. Die produktive Webplattform bietet 65 Live-PDF-Tools plus 1 Format-Hub (66 Seiten, 33 Konverter) in 10 Sprachen. Die Android-App bei Google Play hat dieselben 65 Tools (58 auf dem Gerät und 7 auf dem Server), und eine iOS-Version wird vorbereitet.</p>
     <div class="action-row">
       <a class="btn btn-primary" href="../de/architecture/">Systemarchitektur<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.xlab.robindocs&amp;referrer=utm_source%3Dxlabcompany.github.io%26utm_medium%3Dweb%26utm_campaign%3Dde_home%26utm_content%3Dhero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2a1 1 0 0 1 1.5-.86l12 7.8a1 1 0 0 1 0 1.72l-12 7.8A1 1 0 0 1 6.5 19.8V4.2z"/></svg><span>Android-App bei Google Play laden</span></a>
@@ -172,9 +172,9 @@
   <p class="spec-detail">58 im Browser-WASM/KI, 7 Office-Konverter im Server-RAM</p>
 </div>
 <div class="spec-cell">
-  <p class="spec-val num">52</p>
-  <p class="spec-lbl">Offline-Android-Tools</p>
-  <p class="spec-detail">Android 7.0+ (arm64-v8a), Version 1.1.0 (Build 7)</p>
+  <p class="spec-val num">65</p>
+  <p class="spec-lbl">Android-Tools</p>
+  <p class="spec-detail">58 laufen auf dem Handy, 7 Office-Konverter nutzen den Server. Android 7.0+ (arm64-v8a), Version 1.2.0 (Build 11)</p>
 </div>
 <div class="spec-cell">
   <p class="spec-val num">10</p>
@@ -195,13 +195,13 @@
     <h2 id="latest-release-h">Neueste Mobil-Version</h2>
     <div class="release-panel">
       <div>
-        <p class="release-meta-ver">Android 1.1.0 (Build 7)</p>
-        <p class="release-meta-date"><time datetime="2026-12-05">2026-12-05</time></p>
+        <p class="release-meta-ver">Android 1.2.0 (Build 11)</p>
+        <p class="release-meta-date"><time datetime="2026-12-31">2026-12-31</time></p>
         <a class="doc-link-cta" href="../de/changelog/"><span>Vollständige Release-Historie</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       </div>
       <div>
-        <p>Löst reale Document-Provider-Pfade in den Dateidetails auf und verhindert, dass Play-Store- oder Launcher-Intent-Referrer über mehrere Dateiöffnungen bestehen bleiben.</p>
-        <ul><li>Zeigt aufgelöste Ordnerpfade oder eine separate Herkunftszeile beim Öffnen von PDFs aus Chat- und Mail-Apps.</li><li>Beschränkt die Intent-Referrer-Erfassung strikt auf VIEW-, EDIT- und SEND-Aktionen mit Datei-URI.</li><li>Folgt auf Android 1.0.2 (Build 6) mit CJK-Formularschriften bei Bedarf, Warnungen vor fehlenden Glyphen und Bestätigung vor dem Überschreiben.</li></ul>
+        <p>Die Android-App hat jetzt alle 65 Tools der Website und kann mit Pro vorhandenen PDF-Text bearbeiten.</p>
+        <ul><li>Neu sind PDF scannen, PDF vergleichen, PDF übersetzen und, auf unterstützten Handys, KI-PDF-Zusammenfassung.</li><li>Wandelt PDF in Excel, PowerPoint, PDF/A und EPUB um sowie Markdown, HTML, EPUB, TIFF und SVG in PDF.</li><li>Fragt nur nach der Kameraberechtigung, wenn du in PDF scannen die Kamera öffnest.</li></ul>
       </div>
     </div>
   </div>
@@ -229,8 +229,8 @@
 <tr>
   <td><strong>Android (com.xlab.robindocs)</strong></td>
   <td>Kotlin, Jetpack Compose, Material 3, JNI pdfcore</td>
-  <td>52 veröffentlichte Tools laufen offline auf dem Gerät; keine Speicher- oder Kameraberechtigung</td>
-  <td>Live bei Google Play (1.1.0, Build 7)</td>
+  <td>58 Tools laufen auf dem Handy und 7 nutzen den Server; keine Speicherberechtigung; Kameraberechtigung nur für PDF scannen</td>
+  <td>Live bei Google Play (1.2.0, Build 11)</td>
 </tr>
 <tr>
   <td><strong>iOS &amp; Mac mit Apple Silicon</strong></td>
@@ -259,7 +259,7 @@
 <article class="doc-link-item">
   <div>
     <h3>Release-Änderungsprotokoll</h3>
-    <p>Verifizierte Versionshistorie für Android 1.0.0 bis 1.1.0, Web-Starts auf robindocs.com und interne iOS-TestFlight-Meilensteine.</p>
+    <p>Verifizierte Versionshistorie für Android 1.0.0 bis 1.2.0, Web-Starts auf robindocs.com und interne iOS-TestFlight-Meilensteine.</p>
   </div>
   <a class="doc-link-cta" href="../de/changelog/"><span>Änderungen ansehen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </article>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robindocs 开发者文档：架构设计与发布记录</title>
-<meta name="description" content="Robindocs 技术概览：基于 pdfcore WebAssembly 的 65 个网页 PDF 工具（58 个浏览器端、7 个服务端）、52 个离线 Android 工具、系统架构、发布历史与开源许可清单。">
+<meta name="description" content="Robindocs 技术概览：65 个网页 PDF 工具（浏览器 58 个，服务器 7 个）、65 个 Android 工具、架构、版本记录和许可证。">
 <link rel="canonical" href="https://xlabcompany.github.io/robindocs/zh-cn/">
 <link rel="alternate" hreflang="en" href="https://xlabcompany.github.io/robindocs/">
 <link rel="alternate" hreflang="vi" href="https://xlabcompany.github.io/robindocs/vi/">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robindocs 开发者文档">
 <meta property="og:title" content="Robindocs 开发者文档：架构设计与发布记录">
-<meta property="og:description" content="Robindocs 技术概览：基于 pdfcore WebAssembly 的 65 个网页 PDF 工具（58 个浏览器端、7 个服务端）、52 个离线 Android 工具、系统架构、发布历史与开源许可清单。">
+<meta property="og:description" content="Robindocs 技术概览：65 个网页 PDF 工具（浏览器 58 个，服务器 7 个）、65 个 Android 工具、架构、版本记录和许可证。">
 <meta property="og:url" content="https://xlabcompany.github.io/robindocs/zh-cn/">
 <meta property="og:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robindocs 开发者文档：架构设计与发布记录">
-<meta name="twitter:description" content="Robindocs 技术概览：基于 pdfcore WebAssembly 的 65 个网页 PDF 工具（58 个浏览器端、7 个服务端）、52 个离线 Android 工具、系统架构、发布历史与开源许可清单。">
+<meta name="twitter:description" content="Robindocs 技术概览：65 个网页 PDF 工具（浏览器 58 个，服务器 7 个）、65 个 Android 工具、架构、版本记录和许可证。">
 <meta name="twitter:image" content="https://xlabcompany.github.io/robindocs/og.png">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
@@ -108,9 +108,9 @@
       "@id": "https://xlabcompany.github.io/robindocs/zh-cn/#webpage",
       "url": "https://xlabcompany.github.io/robindocs/zh-cn/",
       "name": "Robindocs 开发者文档：架构设计与发布记录",
-      "description": "Robindocs 技术概览：基于 pdfcore WebAssembly 的 65 个网页 PDF 工具（58 个浏览器端、7 个服务端）、52 个离线 Android 工具、系统架构、发布历史与开源许可清单。",
+      "description": "Robindocs 技术概览：65 个网页 PDF 工具（浏览器 58 个，服务器 7 个）、65 个 Android 工具、架构、版本记录和许可证。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-31",
       "isPartOf": {
         "@id": "https://xlabcompany.github.io/robindocs/#website"
       },
@@ -153,7 +153,7 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Robindocs 开发者文档</h1>
-    <p class="lead">Robindocs 是由 XLAB 基于自研 C++20 引擎 pdfcore（构建于 PDFium 与 qpdf 之上）开发的 PDF 阅读、编辑与转换平台。生产环境网页端面向 10 种语言提供 65 个在线 PDF 工具与 1 个格式转换中心（66 个页面，33 个转换器），Android 版已在 Google Play 上线 52 个离线工具，iOS 版本正在筹备发布。</p>
+    <p class="lead">Robindocs 是 XLAB 开发的 PDF 阅读、编辑和转换工具，基于自研的 C++20 引擎 pdfcore（建立在 PDFium 和 qpdf 之上）。网页平台以 10 种语言提供 65 个 PDF 工具和 1 个格式转换中心（66 个页面，33 个转换器）。Google Play 上的 Android 应用有同样的 65 个工具（58 个在设备上，7 个在服务器上），iOS 版本正在准备中。</p>
     <div class="action-row">
       <a class="btn btn-primary" href="../zh-cn/architecture/">系统架构<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.xlab.robindocs&amp;referrer=utm_source%3Dxlabcompany.github.io%26utm_medium%3Dweb%26utm_campaign%3Dzh-cn_home%26utm_content%3Dhero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2a1 1 0 0 1 1.5-.86l12 7.8a1 1 0 0 1 0 1.72l-12 7.8A1 1 0 0 1 6.5 19.8V4.2z"/></svg><span>前往 Google Play 获取 Android 应用</span></a>
@@ -170,9 +170,9 @@
   <p class="spec-detail">58 个在浏览器 WASM/AI 本地运行，7 个 Office 转换在服务端内存处理</p>
 </div>
 <div class="spec-cell">
-  <p class="spec-val num">52</p>
-  <p class="spec-lbl">离线 Android 工具</p>
-  <p class="spec-detail">Android 7.0+ (arm64-v8a)，版本 1.1.0 (build 9)</p>
+  <p class="spec-val num">65</p>
+  <p class="spec-lbl">Android 工具</p>
+  <p class="spec-detail">58 个在手机上运行，7 个 Office 转换工具使用服务器。Android 7.0+（arm64-v8a），版本 1.2.0（构建 11）</p>
 </div>
 <div class="spec-cell">
   <p class="spec-val num">10</p>
@@ -193,13 +193,13 @@
     <h2 id="latest-release-h">最新移动端发布</h2>
     <div class="release-panel">
       <div>
-        <p class="release-meta-ver">Android 1.1.0 (build 9)</p>
-        <p class="release-meta-date"><time datetime="2026-12-05">2026-12-05</time></p>
+        <p class="release-meta-ver">Android 1.2.0 (build 11)</p>
+        <p class="release-meta-date"><time datetime="2026-12-31">2026-12-31</time></p>
         <a class="doc-link-cta" href="../zh-cn/changelog/"><span>查看完整发布记录</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       </div>
       <div>
-        <p>在文件详情面板中解析真实的文档提供方路径，并防止 Play 商店或桌面启动器的 Intent 来源信息在后续打开文件时残留。</p>
-        <ul><li>从聊天或邮件应用打开 PDF 时，显示解析后的文件夹路径或独立标注共享来源应用。</li><li>将 Intent 来源追踪严格限制在携带文件 URI 的 VIEW、EDIT 和 SEND 操作。</li><li>衔接包含按需下载中日韩表单字体、缺字提醒与安全保存提示的 Android 1.0.2 (build 6)。</li></ul>
+        <p>Android 应用现在有网站的全部 65 个工具，并可以使用 Pro 编辑 PDF 的现有文字。</p>
+        <ul><li>新增扫描转 PDF、对比 PDF、翻译 PDF，以及在支持的手机上的 AI PDF 摘要。</li><li>将 PDF 转为 Excel、PowerPoint、PDF/A 和 EPUB，并将 Markdown、HTML、EPUB、TIFF 和 SVG 转为 PDF。</li><li>只有当你在扫描转 PDF 中打开相机时才请求相机权限。</li></ul>
       </div>
     </div>
   </div>
@@ -227,8 +227,8 @@
 <tr>
   <td><strong>Android (com.xlab.robindocs)</strong></td>
   <td>Kotlin、Jetpack Compose、Material 3、JNI pdfcore</td>
-  <td>已发布 52 个设备端离线运行工具；零存储和相机权限</td>
-  <td>已在 Google Play 上线 (1.1.0, build 9)</td>
+  <td>58 个工具在手机上运行，7 个使用服务器；没有存储权限；相机权限仅用于扫描转 PDF</td>
+  <td>已在 Google Play 上线（1.2.0，构建 11）</td>
 </tr>
 <tr>
   <td><strong>iOS 与 Apple 芯片 Mac</strong></td>
@@ -257,7 +257,7 @@
 <article class="doc-link-item">
   <div>
     <h3>版本更新日志</h3>
-    <p>记录经过验证的 Android 1.0.0 至 1.1.0 版本、robindocs.com 网页端上线里程碑以及 iOS TestFlight 内部构建进度。</p>
+    <p>经过核实的版本记录，包括 Android 1.0.0 到 1.2.0、robindocs.com 的网页发布和 iOS 内部 TestFlight 阶段。</p>
   </div>
   <a class="doc-link-cta" href="../zh-cn/changelog/"><span>查看更新日志</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </article>

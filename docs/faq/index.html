@@ -112,7 +112,7 @@
       "name": "Robindocs Developer FAQ: Offline, Limits & Security",
       "description": "Technical answers on Robindocs offline tools, browser storage, PDF/A validation, file limits, signatures, camera boundaries, and permissions.",
       "inLanguage": "en",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-31",
       "isPartOf": {
         "@id": "https://xlabcompany.github.io/robindocs/#website"
       },
@@ -131,7 +131,7 @@
           "name": "Which Robindocs tools work offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "All 16 tools in the released Android app run completely offline using the native pdfcore C++ engine, including built-in Latin OCR. Only the optional Vietnamese OCR pack and extra CJK form fonts download once on first use. On the web, all 58 browser tools execute locally after the page loads: pdfcore WebAssembly runs locally (PDF to PDF/A downloads 0 KB of extra fonts when fonts are already embedded, lazily fetching only required items from the 37-asset substitute pack otherwise), HEIC-to-PDF decodes locally across 3 tiers (Safari native createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, or lazy vendored hpvcd WASM), and Translate PDF / AI PDF Summarizer use desktop Chrome 138+ built-in on-device AI once the user clicks to download model weights (falling back to local pdf-to-text or ocr-pdf otherwise). The 7 Office-to-PDF tools require an internet connection to reach the conversion server."
+            "text": "In the Android app, 58 of the 65 tools run on the phone, including Latin OCR. The Vietnamese OCR pack, extra fonts, translation languages and the summary model need internet for their first download. On the web, all 58 browser tools execute locally after the page loads: pdfcore WebAssembly runs locally (PDF to PDF/A downloads 0 KB of extra fonts when fonts are already embedded, lazily fetching only required items from the 37-asset substitute pack otherwise), HEIC-to-PDF decodes locally across 3 tiers (Safari native createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, or lazy vendored hpvcd WASM), and Translate PDF / AI PDF Summarizer use desktop Chrome 138+ built-in on-device AI once the user clicks to download model weights (falling back to local pdf-to-text or ocr-pdf otherwise). The 7 Office-to-PDF tools require an internet connection to reach the conversion server."
           }
         },
         {
@@ -139,7 +139,7 @@
           "name": "Where do user files go during processing?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For the 58 browser tools and all 16 Android app tools, PDF bytes, camera scan frames, and extracted text never leave the user device. When a user selects a file on a web tool landing page, it is stored temporarily in local browser storage only until the editor workspace opens it, then immediately deleted from storage; Scan to PDF keeps camera frames in local tab memory, Chrome 138+ Translate and Summarize AI APIs run strictly on-device with zero external text upload, and HEIC-to-PDF decodes locally in-tab across all 3 tiers. For the 7 Office converters (Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF), uploads travel over HTTPS to our server in Vietnam, stay strictly in RAM with zero disk writes, run in an isolated container with no internet access, and are deleted as soon as the request completes or fails."
+            "text": "For the 58 browser tools and the 58 on-device Android tools, PDF bytes, camera scan frames, and extracted text never leave the user device. When a user selects a file on a web tool landing page, it is stored temporarily in local browser storage only until the editor workspace opens it, then immediately deleted from storage; Scan to PDF keeps camera frames in local tab memory, Chrome 138+ Translate and Summarize AI APIs run strictly on-device with zero external text upload, and HEIC-to-PDF decodes locally in-tab across all 3 tiers. For the 7 Office converters (Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF), uploads travel over HTTPS to our server in Vietnam, stay strictly in RAM with zero disk writes, run in an isolated container with no internet access, and are deleted as soon as the request completes or fails."
           }
         },
         {
@@ -168,10 +168,10 @@
         },
         {
           "@type": "Question",
-          "name": "Why do Android and iOS apps request zero camera or storage permissions?",
+          "name": "Which permissions do the Android and iOS apps request?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Robindocs for Android and iOS do not include camera scanning and rely exclusively on system file pickers (Storage Access Framework on Android), Share intents, and the system photo picker when inserting signature or page images. The mobile apps never ask for broad external storage, camera, microphone, location, contacts, or advertising ID permissions. Only the web Scan to PDF tool uses a browser camera stream, requested strictly when clicking Open camera (never on mount) and stopped on close or tab hide."
+            "text": "The Android app asks for the camera permission only when you open the camera in Scan to PDF. Photos stay on the phone. The iOS app has no camera scan and requests no camera permission. Both apps open files through system file pickers (Storage Access Framework on Android), Share intents, and the system photo picker when inserting signature or page images. The mobile apps never ask for broad external storage, microphone, location, contacts, or advertising ID permissions. On the web, Scan to PDF asks for the camera when you click Open camera and stops the stream when you close the camera or hide the tab."
           }
         },
         {
@@ -258,11 +258,11 @@
     <div class="faq-list">
       <article class="faq-item" id="offline-behavior">
   <h2>Which Robindocs tools work offline?</h2>
-  <p>All 16 tools in the released Android app run completely offline using the native pdfcore C++ engine, including built-in Latin OCR. Only the optional Vietnamese OCR pack and extra CJK form fonts download once on first use. On the web, all 58 browser tools execute locally after the page loads: pdfcore WebAssembly runs locally (PDF to PDF/A downloads 0 KB of extra fonts when fonts are already embedded, lazily fetching only required items from the 37-asset substitute pack otherwise), HEIC-to-PDF decodes locally across 3 tiers (Safari native createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, or lazy vendored hpvcd WASM), and Translate PDF / AI PDF Summarizer use desktop Chrome 138+ built-in on-device AI once the user clicks to download model weights (falling back to local pdf-to-text or ocr-pdf otherwise). The 7 Office-to-PDF tools require an internet connection to reach the conversion server.</p>
+  <p>In the Android app, 58 of the 65 tools run on the phone, including Latin OCR. The Vietnamese OCR pack, extra fonts, translation languages and the summary model need internet for their first download. On the web, all 58 browser tools execute locally after the page loads: pdfcore WebAssembly runs locally (PDF to PDF/A downloads 0 KB of extra fonts when fonts are already embedded, lazily fetching only required items from the 37-asset substitute pack otherwise), HEIC-to-PDF decodes locally across 3 tiers (Safari native createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, or lazy vendored hpvcd WASM), and Translate PDF / AI PDF Summarizer use desktop Chrome 138+ built-in on-device AI once the user clicks to download model weights (falling back to local pdf-to-text or ocr-pdf otherwise). The 7 Office-to-PDF tools require an internet connection to reach the conversion server.</p>
 </article>
 <article class="faq-item" id="where-files-go">
   <h2>Where do user files go during processing?</h2>
-  <p>For the 58 browser tools and all 16 Android app tools, PDF bytes, camera scan frames, and extracted text never leave the user device. When a user selects a file on a web tool landing page, it is stored temporarily in local browser storage only until the editor workspace opens it, then immediately deleted from storage; Scan to PDF keeps camera frames in local tab memory, Chrome 138+ Translate and Summarize AI APIs run strictly on-device with zero external text upload, and HEIC-to-PDF decodes locally in-tab across all 3 tiers. For the 7 Office converters (Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF), uploads travel over HTTPS to our server in Vietnam, stay strictly in RAM with zero disk writes, run in an isolated container with no internet access, and are deleted as soon as the request completes or fails.</p>
+  <p>For the 58 browser tools and the 58 on-device Android tools, PDF bytes, camera scan frames, and extracted text never leave the user device. When a user selects a file on a web tool landing page, it is stored temporarily in local browser storage only until the editor workspace opens it, then immediately deleted from storage; Scan to PDF keeps camera frames in local tab memory, Chrome 138+ Translate and Summarize AI APIs run strictly on-device with zero external text upload, and HEIC-to-PDF decodes locally in-tab across all 3 tiers. For the 7 Office converters (Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF), uploads travel over HTTPS to our server in Vietnam, stay strictly in RAM with zero disk writes, run in an isolated container with no internet access, and are deleted as soon as the request completes or fails.</p>
 </article>
 <article class="faq-item" id="formats-and-limits">
   <h2>What are the supported formats and file size limits?</h2>
@@ -277,8 +277,8 @@
   <p>pdfcore WASM embeds fynepdf-pdfa (MIT, commit e6e5976) to convert files in-browser to PDF/A-2b (ISO 19005-2, default) or PDF/A-3b (ISO 19005-3); PDF/A-1b is not enabled. It downloads 0 KB of extra fonts when PDF fonts are already embedded and lazily fetches only needed assets from a 37-asset substitute pack (Arimo, Tinos, Cousine, Carlito, Caladea, Noto Sans, Noto Serif under SIL OFL 1.1; DroidSansFallbackFull under Apache-2.0; Adobe CMap Resources under BSD-3-Clause; DejaVu is excluded). Export is strictly blocked whenever conforms !== true so non-conforming files never receive a false PDF/A label; veraPDF 1.30.4 testing on 2026-12-06 across 533 sample files showed 97.0% conformance and 0 false labels.</p>
 </article>
 <article class="faq-item" id="android-permissions">
-  <h2>Why do Android and iOS apps request zero camera or storage permissions?</h2>
-  <p>Robindocs for Android and iOS do not include camera scanning and rely exclusively on system file pickers (Storage Access Framework on Android), Share intents, and the system photo picker when inserting signature or page images. The mobile apps never ask for broad external storage, camera, microphone, location, contacts, or advertising ID permissions. Only the web Scan to PDF tool uses a browser camera stream, requested strictly when clicking Open camera (never on mount) and stopped on close or tab hide.</p>
+  <h2>Which permissions do the Android and iOS apps request?</h2>
+  <p>The Android app asks for the camera permission only when you open the camera in Scan to PDF. Photos stay on the phone. The iOS app has no camera scan and requests no camera permission. Both apps open files through system file pickers (Storage Access Framework on Android), Share intents, and the system photo picker when inserting signature or page images. The mobile apps never ask for broad external storage, microphone, location, contacts, or advertising ID permissions. On the web, Scan to PDF asks for the camera when you click Open camera and stops the stream when you close the camera or hide the tab.</p>
 </article>
 <article class="faq-item" id="why-five-server-tools">
   <h2>Why do 7 Office tools use a server while PDF to Word runs locally?</h2>

@@ -4,6 +4,9 @@
  *    from `robindocs-guide/scripts/ref/fr.json` and 100% unique descriptive external anchors.
  */
 
+// RELEASE DATE: set the real day of the Android 1.2.0 release here.
+const RELEASE_DATE = '2026-12-31';
+
 export default {
   meta: {
     code: 'fr',
@@ -20,8 +23,8 @@ export default {
     breadcrumbLabel: 'Fil d’Ariane',
     onThisPage: 'Sur cette page',
     lastUpdatedLabel: 'Mis à jour',
-    lastUpdatedDate: '2026-12-07',
-    pageUpdatedDates: { 'changelog/': '2026-12-08' },
+    lastUpdatedDate: RELEASE_DATE,
+    pageUpdatedDates: { 'licenses/': '2026-12-07' },
   },
 
   nav: {
@@ -61,7 +64,7 @@ export default {
 
   common: {
     playCtaHome: 'Télécharger sur Google Play',
-    playCtaChangelog: 'Installer Android 1.1.0 sur Google Play',
+    playCtaChangelog: 'Installer Android 1.2.0 sur Google Play',
     allChangesLink: 'Historique complet des versions',
     readMoreArchitecture: 'Lire l’architecture pdfcore et serveur',
     readMoreLicenses: 'Consulter les dépendances permissives',
@@ -76,9 +79,9 @@ export default {
 
   home: {
     title: 'Doc développeur Robindocs : architecture et versions',
-    description: 'Vue technique de Robindocs : 65 outils PDF web (58 locaux, 7 serveur), 52 outils Android hors ligne, architecture, sorties et licences.',
+    description: 'Aperçu technique de Robindocs : 65 outils PDF web (58 navigateur, 7 serveur), 65 outils Android, architecture, versions et licences.',
     h1: 'Documentation développeur Robindocs',
-    lead: 'Robindocs est un lecteur, éditeur et convertisseur PDF conçu par XLAB autour de pdfcore, un moteur maison en C++20 bâti sur PDFium et qpdf. La plateforme web en production propose 65 outils PDF plus 1 pôle de conversion (66 pages, 33 convertisseurs) en 10 langues, tandis que l’application Android offre 52 outils hors ligne sur Google Play et qu’une version iOS est en préparation.',
+    lead: 'Robindocs est un lecteur, éditeur et convertisseur PDF développé par XLAB sur pdfcore, un moteur C++20 maison construit sur PDFium et qpdf. La plateforme web propose 65 outils PDF et 1 centre de conversion de formats (66 pages, 33 convertisseurs) en 10 langues. L’application Android sur Google Play a les mêmes 65 outils (58 sur l’appareil et 7 sur le serveur), et une version iOS est en préparation.',
     actions: {
       architecture: 'Architecture système',
       changelog: 'Journal des versions',
@@ -86,19 +89,19 @@ export default {
     metricsAriaLabel: 'Spécifications techniques',
     metrics: [
       { value: '65 + 1', label: 'Outils web + pôle formats', detail: '58 en WASM/IA navigateur, 7 convertisseurs Office en RAM serveur' },
-      { value: '52', label: 'Outils Android hors ligne', detail: 'Android 7.0+ (arm64-v8a), version 1.1.0 (build 9)' },
+      { value: '65', label: 'Outils Android', detail: '58 fonctionnent sur le téléphone, 7 convertisseurs Office utilisent le serveur. Android 7.0+ (arm64-v8a), version 1.2.0 (build 11)' },
       { value: '10', label: 'Langues prises en charge', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Pile 100 % permissive', detail: 'Uniquement BSD, MIT, Apache-2.0, zlib et SIL OFL 1.1' },
     ],
     latestRelease: {
       heading: 'Dernière version mobile',
-      version: 'Android 1.1.0 (build 9)',
-      date: '2026-12-05',
-      summary: 'Résout les emplacements réels des fournisseurs de documents dans les détails du fichier et empêche la persistance des référents Play Store ou lanceur entre ouvertures.',
+      version: 'Android 1.2.0 (build 11)',
+      date: RELEASE_DATE,
+      summary: 'L’application Android a désormais les 65 outils du site et permet de modifier le texte existant d’un PDF avec Pro.',
       bullets: [
-        'Affiche les chemins de dossiers résolus ou une ligne dédiée Partagé depuis <appli> lors de l’ouverture depuis messageries ou e-mails.',
-        'Limite strictement la capture du référent d’intention aux actions VIEW, EDIT et SEND portant un URI de fichier.',
-        'Succède à Android 1.0.2 (build 6) avec téléchargement à la demande des polices CJK de formulaire, alertes de glyphes manquants et sauvegarde sûre.',
+        'Ajoute Scanner en PDF, Comparer des PDF, Traduire un PDF et, sur les téléphones compatibles, Résumer un PDF par IA.',
+        'Convertit un PDF en Excel, PowerPoint, PDF/A et EPUB, ainsi que Markdown, HTML, EPUB, TIFF et SVG en PDF.',
+        'Demande la permission caméra seulement quand vous ouvrez l’appareil photo dans Scanner en PDF.',
       ],
     },
     platformSection: {
@@ -121,8 +124,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin, Jetpack Compose, Material 3, JNI pdfcore',
-          execution: '52 outils publiés fonctionnant hors ligne sur l’appareil ; zéro autorisation stockage ou caméra',
-          status: 'En ligne sur Google Play (1.1.0, build 9)',
+          execution: '58 outils fonctionnent sur le téléphone et 7 utilisent le serveur ; aucune permission de stockage ; caméra seulement pour Scanner en PDF',
+          status: 'Disponible sur Google Play (1.2.0, build 11)',
         },
         {
           surface: 'iOS et Mac Apple Silicon',
@@ -151,7 +154,7 @@ export default {
         {
           key: 'changelog',
           title: 'Journal des versions',
-          summary: 'Historique vérifié couvrant Android 1.0.0 à 1.1.0, les mises en ligne sur robindocs.com et les jalons internes TestFlight iOS.',
+          summary: 'Historique vérifié des versions Android 1.0.0 à 1.2.0, lancements web sur robindocs.com et jalons TestFlight internes pour iOS.',
           href: 'changelog/',
           cta: 'Voir les versions',
         },
@@ -179,14 +182,14 @@ export default {
 
   architecture: {
     title: 'Architecture Robindocs : pdfcore WASM et RAM',
-    description: 'Découvrez comment Robindocs exécute 58 outils web et 52 outils Android en local avec pdfcore, et 7 convertisseurs Office en RAM isolée.',
+    description: 'Comment Robindocs exécute 58 outils navigateur et 58 outils Android en local avec pdfcore, et 7 convertisseurs Office dans la RAM du serveur.',
     h1: 'Architecture système de Robindocs',
-    lead: 'Robindocs sépare le traitement des documents en deux circuits déterministes selon les contraintes de format. Les 58 outils PDF et Chrome AI navigateur ainsi que les 52 outils de l’appli Android tournent localement sans envoi de fichier, tandis que 7 convertisseurs Office vers PDF transitent uniquement par la RAM isolée du serveur et sont purgés dès la fin.',
+    lead: 'Robindocs sépare le traitement des documents en deux parcours définis selon le format. Les 58 outils PDF et Chrome AI du navigateur et les 58 outils sur l’appareil de l’application Android fonctionnent en local sans envoyer de document. Les 7 convertisseurs Office vers PDF font passer les fichiers par la RAM isolée du serveur et les suppriment à la fin.',
     diagram: {
       heading: 'Flux de traitement des documents',
       caption: 'Figure 1 : Exécution locale via pdfcore face au pipeline isolé en RAM seule pour la conversion Office.',
       ariaLabel: 'Schéma d’architecture montrant le traitement local pdfcore sur navigateur ou Android aux côtés du pipeline isolé Go et Gotenberg en RAM',
-      localTitle: 'Voie A · Appareil et navigateur (58 Web + 45 Android)',
+      localTitle: 'Parcours A · Sur l’appareil et le navigateur (58 Web + 58 Android)',
       localSub: 'Zéro envoi · Fonctionne hors ligne après chargement',
       localStep1: '1. Entrée fichier',
       localStep1Detail: 'Sélecteur système / Dépôt navigateur (<= 100 Mo)',
@@ -216,7 +219,8 @@ export default {
           'Scanner en PDF demande l’accès à la caméra uniquement au clic de l’utilisateur (jamais au montage, et coupe le flux à la fermeture ou au changement d’onglet), propose un import local de photos en secours (jusqu’à 50 pages / 100 Mo) avec redressement en perspective à 4 coins et filtres ; Inspecteur PDF fonctionne en lecture seule sur 6 onglets avec plafonds de 500 pages et 8 000 objets et export JSON ainsi que CSV UTF-8 BOM protégé contre les formules.',
           'HEIC en PDF décode en local via un pipeline à 3 niveaux : createImageBitmap natif sur Safari, parseur ISOBMFF couplé à WebCodecs VideoDecoder (conversion Display P3 vers sRGB) et repli WASM différé via hpvcd (v0.3.6) lorsque HEIC natif et WebCodecs HEVC font défaut.',
           'Traduire un PDF et Résumer un PDF par IA s’exécutent sur l’appareil dans Chrome 138+ ordinateur via les API intégrées Translator, LanguageDetector et Summarizer (téléchargement des poids au clic sans envoi de texte) avec repli vers pdf-to-text ou ocr-pdf ailleurs.',
-          'Dans l’application Android, les 52 outils publiés fonctionnent hors ligne ; seuls le pack OCR vietnamien facultatif et les polices CJK complémentaires se téléchargent au premier emploi.',
+          'Dans l’application Android, 58 outils fonctionnent sur le téléphone. Le pack OCR vietnamien, les polices supplémentaires, les langues de traduction et le modèle de résumé demandent Internet pour leur premier téléchargement.',
+          'Sur Android, Traduire un PDF et Résumer un PDF par IA utilisent Google ML Kit. Le fichier et son texte ne sont pas envoyés à Google. Le résumé apparaît seulement sur les téléphones compatibles.',
         ],
       },
       {
@@ -237,7 +241,7 @@ export default {
         bullets: [
           'Le choix du thème, la langue d’interface et l’état de consentement analytique pour l’EEE, le Royaume-Uni et la Suisse restent enregistrés localement dans le navigateur.',
           'Les copies de reprise après plantage sous Android demeurent dans le stockage privé de l’application et sont exclues des sauvegardes cloud de l’appareil.',
-          'Scanner en PDF ne demande l’accès caméra du navigateur que lorsque l’utilisateur clique sur Ouvrir l’appareil photo et garde les images capturées en mémoire locale de l’onglet ; les applications Android et iOS ne demandent toujours aucune permission caméra.',
+          'Scanner en PDF demande l’accès à la caméra du navigateur seulement quand l’utilisateur clique sur Ouvrir l’appareil photo et garde les images capturées dans la mémoire locale de l’onglet. L’application Android demande la permission caméra quand l’utilisateur ouvre l’appareil photo dans Scanner en PDF, et les photos restent sur le téléphone. L’application iOS ne demande aucune permission caméra.',
           'Pour le texte complet destiné aux utilisateurs, consultez ',
         ],
         linkAfterBullet: {
@@ -273,7 +277,7 @@ export default {
 
   changelog: {
     title: 'Journal des versions Robindocs : Android, web et iOS',
-    description: 'Historique vérifié des versions Robindocs pour Android 1.0.0 à 1.1.0, 65 outils web sur robindocs.com et builds internes iOS TestFlight.',
+    description: 'Historique des versions de Robindocs : Android 1.0.0 à 1.2.0, 65 outils web sur robindocs.com et versions TestFlight internes pour iOS.',
     h1: 'Journal des versions Robindocs',
     lead: 'Ce journal recense les versions de production vérifiées sur Google Play pour Android, les jalons de la plateforme web sur robindocs.com et les builds internes TestFlight sur iOS. Toutes les dates suivent le fuseau GMT+7 et reflètent les tags et commits réels du dépôt.',
     introLinkPrefix: 'Les instructions d’installation et appareils Android pris en charge sont maintenus sur ',
@@ -281,6 +285,22 @@ export default {
     introLinkText: 'la fiche de téléchargement Android de Robindocs sur Google Play',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'android-1-2-0',
+        platform: 'Android',
+        version: '1.2.0 (build 11)',
+        date: RELEASE_DATE,
+        status: 'Production · Google Play',
+        items: [
+          '13 outils ajoutés, l’application Android a donc désormais les 65 outils du site : 58 fonctionnent sur le téléphone et 7 convertissent des fichiers Office sur le serveur. Nouveaux outils : Scanner en PDF, Comparer des PDF, Traduire un PDF, Résumer un PDF par IA, PDF en Excel, PDF en PowerPoint, PDF en EPUB, PDF en PDF/A, Markdown en PDF, HTML en PDF, EPUB en PDF, TIFF en PDF et SVG en PDF.',
+          'Ajout de la modification du texte existant d’un PDF. Cela demande Pro.',
+          'Scanner en PDF demande la permission caméra quand vous ouvrez l’appareil photo. C’est la première version avec une permission caméra. Les photos restent sur le téléphone.',
+          'Traduire un PDF et Résumer un PDF par IA utilisent Google ML Kit sur le téléphone. Chaque langue de traduction est téléchargée une fois. Le résumé apparaît seulement sur les téléphones compatibles, en anglais, japonais et coréen.',
+          'Comprend les 20 outils de la version 1.1.0, réservée aux testeurs internes.',
+          'Après un achat qui supprime les publicités, les outils ne proposent plus de vidéos publicitaires.',
+          'Corrections de stabilité, de connexion et de conversion.',
+        ],
+      },
       {
         id: 'web-2026-12-08-in-place-text-edit',
         platform: 'Web (robindocs.com)',
@@ -293,7 +313,7 @@ export default {
           'Barre de mise en forme façon Word (Police, Taille de police, Gras, Italique, Souligné, Barré, Couleur du texte, alignement, Interligne, listes à puces et numérotées), ajout/déplacement/redimensionnement/suppression de blocs, Lier les cadres / Délier le cadre et Faire couler le texte entre les pages.',
           'Édition de Cellule de tableau, Rechercher et remplacer sur tout le document (en ignorant les remplacements qui déborderaient) et Reconnaître le texte pour modifier (OCR) sur les pages scannées.',
           'Protection anti-débordement avec alerte en direct et blocage de l’enregistrement tant que le texte déborde, plus avertissement de signature numérique (« Modifier quand même ») avant de modifier un PDF signé.',
-          'Applications Android et iOS : modification directe de texte PDF bientôt disponible.',
+          'L’application Android a reçu la modification du texte dans la version 1.2.0. L’application iOS l’aura plus tard.',
         ],
       },
       {
@@ -524,12 +544,12 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Quels outils Robindocs fonctionnent hors ligne ?',
-        a: 'Les 16 outils de l’application Android publiée fonctionnent intégralement hors ligne via le moteur natif C++ pdfcore, y compris l’OCR latin intégré. Seuls le pack OCR vietnamien facultatif et les polices CJK de formulaire complémentaires se téléchargent une fois au premier usage. Sur le web, les 58 outils navigateur s’exécutent localement une fois la page chargée : pdfcore WebAssembly tourne en local (PDF en PDF/A télécharge 0 Ko de polices supplémentaires si les polices sont déjà incorporées et récupère uniquement les éléments requis parmi les 37 ressources de substitution sinon), HEIC en PDF décode en 3 niveaux locaux (createImageBitmap natif Safari, ISOBMFF + WebCodecs VideoDecoder ou hpvcd WASM différé) et Traduire un PDF / Résumer un PDF par IA utilisent l’IA intégrée de Chrome 138+ ordinateur après clic pour télécharger les modèles (avec repli sur pdf-to-text ou ocr-pdf sinon). Les 7 outils Office vers PDF demandent internet.',
+        a: 'Dans l’application Android, 58 des 65 outils fonctionnent sur le téléphone, dont l’OCR des caractères latins. Le pack OCR vietnamien, les polices supplémentaires, les langues de traduction et le modèle de résumé demandent Internet pour leur premier téléchargement. Sur le web, les 58 outils navigateur s’exécutent localement une fois la page chargée : pdfcore WebAssembly tourne en local (PDF en PDF/A télécharge 0 Ko de polices supplémentaires si les polices sont déjà incorporées et récupère uniquement les éléments requis parmi les 37 ressources de substitution sinon), HEIC en PDF décode en 3 niveaux locaux (createImageBitmap natif Safari, ISOBMFF + WebCodecs VideoDecoder ou hpvcd WASM différé) et Traduire un PDF / Résumer un PDF par IA utilisent l’IA intégrée de Chrome 138+ ordinateur après clic pour télécharger les modèles (avec repli sur pdf-to-text ou ocr-pdf sinon). Les 7 outils Office vers PDF demandent internet.',
       },
       {
         id: 'where-files-go',
         q: 'Où vont les fichiers des utilisateurs pendant le traitement ?',
-        a: 'Pour les 58 outils navigateur et les 16 outils Android, aucun octet PDF, image capturée par caméra ni texte extrait ne quitte l’appareil. Lorsqu’un utilisateur choisit un fichier sur une page d’outil web, il reste en stockage local du navigateur le temps d’ouvrir l’éditeur, puis est effacé aussitôt ; Scanner en PDF conserve les images caméra en mémoire locale de l’onglet, les API Traduire et Résumer de Chrome 138+ s’exécutent strictement sur l’appareil sans envoi de texte, et HEIC en PDF décode localement dans l’onglet sur les 3 niveaux. Pour les 7 convertisseurs Office (Word, Excel, PowerPoint, ODT, RTF, ODS et ODP vers PDF), les envois passent en HTTPS vers notre serveur au Vietnam, restent en RAM sans écriture disque, tournent isolés sans internet et sont purgés aussitôt.',
+        a: 'Pour les 58 outils navigateur et les 58 outils sur l’appareil Android, aucun octet PDF, image capturée par caméra ni texte extrait ne quitte l’appareil. Lorsqu’un utilisateur choisit un fichier sur une page d’outil web, il reste en stockage local du navigateur le temps d’ouvrir l’éditeur, puis est effacé aussitôt ; Scanner en PDF conserve les images caméra en mémoire locale de l’onglet, les API Traduire et Résumer de Chrome 138+ s’exécutent strictement sur l’appareil sans envoi de texte, et HEIC en PDF décode localement dans l’onglet sur les 3 niveaux. Pour les 7 convertisseurs Office (Word, Excel, PowerPoint, ODT, RTF, ODS et ODP vers PDF), les envois passent en HTTPS vers notre serveur au Vietnam, restent en RAM sans écriture disque, tournent isolés sans internet et sont purgés aussitôt.',
       },
       {
         id: 'formats-and-limits',
@@ -548,8 +568,8 @@ export default {
       },
       {
         id: 'android-permissions',
-        q: 'Pourquoi les applis Android et iOS ne demandent-elles aucune permission caméra ou stockage ?',
-        a: 'Robindocs pour Android et iOS n’intègrent pas de numérisation par caméra et s’appuient exclusivement sur les sélecteurs système de fichiers (Storage Access Framework sur Android), les intentions Share et le sélecteur photo système lors de l’insertion de signatures ou d’images. Les applis mobiles ne demandent jamais d’accès large au stockage externe, caméra, micro, localisation, contacts ou identifiant publicitaire. Seul l’outil web Scanner en PDF utilise un flux caméra navigateur, demandé uniquement au clic sur Ouvrir l’appareil photo (jamais au montage) et coupé à la fermeture ou au masquage de l’onglet.',
+        q: 'Quelles permissions les applications Android et iOS demandent-elles ?',
+        a: 'L’application Android demande la permission caméra seulement quand vous ouvrez l’appareil photo dans Scanner en PDF. Les photos restent sur le téléphone. L’application iOS n’a pas de numérisation par caméra et ne demande aucune permission caméra. Les deux applications ouvrent les fichiers avec les sélecteurs de fichiers du système (Storage Access Framework sur Android), les intents de partage et le sélecteur de photos du système pour insérer des images de signature ou de page. Les applications mobiles ne demandent jamais d’accès étendu au stockage externe, au micro, à la position, aux contacts ou à l’identifiant publicitaire. Sur le web, Scanner en PDF demande la caméra quand vous cliquez sur Ouvrir l’appareil photo et coupe le flux quand vous fermez la caméra ou masquez l’onglet.',
       },
       {
         id: 'why-five-server-tools',

@@ -6,6 +6,9 @@
  *    slashes on robindocs.com tool or locale paths).
  */
 
+// RELEASE DATE: set the real day of the Android 1.2.0 release here.
+const RELEASE_DATE = '2026-12-31';
+
 export default {
   meta: {
     code: 'en',
@@ -22,8 +25,8 @@ export default {
     breadcrumbLabel: 'Breadcrumb',
     onThisPage: 'On this page',
     lastUpdatedLabel: 'Updated',
-    lastUpdatedDate: '2026-12-07',
-    pageUpdatedDates: { 'changelog/': '2026-12-08' },
+    lastUpdatedDate: RELEASE_DATE,
+    pageUpdatedDates: { 'licenses/': '2026-12-07' },
   },
 
   nav: {
@@ -68,7 +71,7 @@ export default {
 
   common: {
     playCtaHome: 'Get Android app on Google Play',
-    playCtaChangelog: 'Install Android 1.1.0 on Google Play',
+    playCtaChangelog: 'Install Android 1.2.0 on Google Play',
     allChangesLink: 'Full release history',
     readMoreArchitecture: 'Read pdfcore and server architecture',
     readMoreLicenses: 'Inspect permissive dependency list',
@@ -85,10 +88,10 @@ export default {
     // 49 chars (limit <= 60)
     title: 'Robindocs Developer Docs: Architecture & Releases',
     // 137 chars (limit 110-158)
-    description: 'Technical overview of Robindocs: 65 web PDF tools (58 browser, 7 server), 52 Android tools, architecture, releases, and licenses.',
+    description: 'Technical overview of Robindocs: 65 web PDF tools (58 browser, 7 server), 65 Android tools, architecture, releases, and licenses.',
     h1: 'Robindocs developer documentation',
     // Answer-first L0 immediately under H1 (~65 words, E-A-V structured, zero links/widgets interrupting first 400 chars)
-    lead: 'Robindocs is a PDF viewer, editor, and converter developed by XLAB on pdfcore, an in-house C++20 engine built over PDFium and qpdf. The production web platform runs 65 live PDF tools plus 1 format conversion hub (66 pages, 33 converters) across 10 languages, while the Android app ships 52 tools (45 on-device + 7 server) on Google Play and an iOS release is in preparation.',
+    lead: 'Robindocs is a PDF viewer, editor, and converter developed by XLAB on pdfcore, an in-house C++20 engine built over PDFium and qpdf. The production web platform runs 65 live PDF tools plus 1 format conversion hub (66 pages, 33 converters) across 10 languages, while the Android app ships the same 65 tools (58 on-device + 7 server) on Google Play and an iOS release is in preparation.',
     actions: {
       architecture: 'System architecture',
       changelog: 'Release changelog',
@@ -96,19 +99,19 @@ export default {
     metricsAriaLabel: 'Technical specifications',
     metrics: [
       { value: '65 + 1', label: 'Live web tools + converter hub', detail: '58 run in browser WASM/AI, 7 Office converters run in server RAM' },
-      { value: '52', label: 'Offline Android tools', detail: 'Android 7.0+ (arm64-v8a), version 1.1.0 (build 9)' },
+      { value: '65', label: 'Android tools', detail: '58 run on the phone, 7 Office converters use the server. Android 7.0+ (arm64-v8a), version 1.2.0 (build 11)' },
       { value: '10', label: 'Supported languages', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Permissive-only stack', detail: 'BSD, MIT, Apache-2.0, zlib, and SIL OFL 1.1 only' },
     ],
     latestRelease: {
       heading: 'Latest mobile release',
-      version: 'Android 1.1.0 (build 9)',
-      date: '2026-12-05',
-      summary: 'Resolves real document provider paths in file details and stops Play Store or launcher intent referrers from persisting across file opens.',
+      version: 'Android 1.2.0 (build 11)',
+      date: RELEASE_DATE,
+      summary: 'The Android app now has all 65 tools of the website and can edit existing PDF text with Pro.',
       bullets: [
-        'Shows resolved folder paths or a separate shared-source label when opening PDFs from chat and mail apps.',
-        'Restricts intent referrer capture strictly to VIEW, EDIT, and SEND actions carrying a file URI.',
-        'Follows Android 1.0.2 (build 6) with on-demand CJK form fonts, missing-glyph warnings, and safe-save prompts.',
+        'Adds Scan to PDF, Compare PDF, Translate PDF and, on supported phones, AI PDF Summarizer.',
+        'Converts PDF to Excel, PowerPoint, PDF/A and EPUB, and Markdown, HTML, EPUB, TIFF and SVG to PDF.',
+        'Asks for the camera permission only when you open the camera in Scan to PDF.',
       ],
     },
     platformSection: {
@@ -131,8 +134,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin, Jetpack Compose, Material 3, JNI pdfcore',
-          execution: '45 on-device tools run offline on-device; zero storage or camera permissions',
-          status: 'Live on Google Play (1.1.0, build 9)',
+          execution: '58 tools run on the phone and 7 use the server; no storage permission; camera permission only for Scan to PDF',
+          status: 'Live on Google Play (1.2.0, build 11)',
         },
         {
           surface: 'iOS & Apple silicon Mac',
@@ -161,7 +164,7 @@ export default {
         {
           key: 'changelog',
           title: 'Release changelog',
-          summary: 'Verified version history covering Android 1.0.0 to 1.1.0, web launches on robindocs.com, and iOS TestFlight internal milestones.',
+          summary: 'Verified version history covering Android 1.0.0 to 1.2.0, web launches on robindocs.com, and iOS TestFlight internal milestones.',
           href: 'changelog/',
           cta: 'View changelog',
         },
@@ -191,14 +194,14 @@ export default {
     // 49 chars (limit <= 60)
     title: 'Robindocs Architecture: pdfcore WASM & Office RAM',
     // 138 chars (limit 110-158)
-    description: 'Explore how Robindocs runs 58 browser and 45 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.',
+    description: 'Explore how Robindocs runs 58 browser and 58 Android PDF tools locally via pdfcore, while 7 Office converters run in isolated server RAM.',
     h1: 'Robindocs system architecture',
-    lead: 'Robindocs splits document execution into two deterministic paths based on format requirements. All 58 browser PDF and Chrome AI tools and all 45 on-device Android app tools run locally on-device with zero document upload, whereas 7 Office-to-PDF converters stream files through isolated server RAM and delete them on completion.',
+    lead: 'Robindocs splits document execution into two deterministic paths based on format requirements. All 58 browser PDF and Chrome AI tools and all 58 on-device Android app tools run locally on-device with zero document upload, whereas 7 Office-to-PDF converters stream files through isolated server RAM and delete them on completion.',
     diagram: {
       heading: 'Document processing flow',
       caption: 'Figure 1: Local pdfcore execution path versus isolated RAM-only Office conversion pipeline.',
       ariaLabel: 'Architectural flow diagram showing local pdfcore processing in browser or Android alongside the isolated Go and Gotenberg Office-to-PDF RAM pipeline',
-      localTitle: 'Path A · On-Device & Browser (58 Web + 45 Android)',
+      localTitle: 'Path A · On-Device & Browser (58 Web + 58 Android)',
       localSub: 'Zero file upload · Runs offline after load',
       localStep1: '1. File input',
       localStep1Detail: 'System picker / Browser drop (<= 100 MB)',
@@ -228,7 +231,8 @@ export default {
           'Scan to PDF requests camera access only on user click (never on mount, stopping on close or tab hide), includes a local photo upload fallback (up to 50 pages / 100 MB) with 4-corner perspective warp and filters, while PDF Inspector runs read-only across 6 tabs with 500-page and 8,000-object caps plus JSON and formula-safe UTF-8 BOM CSV export.',
           'HEIC-to-PDF decodes locally via a 3-tier pipeline: Safari native createImageBitmap, an ISOBMFF parser paired with WebCodecs VideoDecoder (converting Display P3 to sRGB), and a lazy-loaded vendored hpvcd (v0.3.6) WASM fallback when neither native HEIC nor WebCodecs HEVC is available.',
           'Translate PDF and AI PDF Summarizer run on-device in desktop Chrome 138+ via the built-in Translator, LanguageDetector, and Summarizer APIs (downloading weights only on user click, with zero external text upload) and fall back to local pdf-to-text or ocr-pdf elsewhere.',
-          'In the Android app, all 45 on-device tools work offline; only the optional Vietnamese OCR pack and extra CJK form fonts download on first use.',
+          'In the Android app, 58 tools run on the phone. The Vietnamese OCR pack, extra fonts, translation languages and the summary model need internet for their first download.',
+          'On Android, Translate PDF and AI PDF Summarizer use Google ML Kit. The file and its text are not sent to Google. The summarizer appears only on phones that support it.',
         ],
       },
       {
@@ -249,7 +253,7 @@ export default {
         bullets: [
           'Theme selection, UI language choice, and EEA/UK/Switzerland analytics consent state persist locally in browser storage.',
           'Crash recovery copies on Android stay in private app storage and are excluded from cloud device backups.',
-          'Scan to PDF requests browser camera access only when the user clicks Open camera and keeps captured frames in local tab memory; Android and iOS apps still request zero camera permissions.',
+          'Scan to PDF requests browser camera access only when the user clicks Open camera and keeps captured frames in local tab memory. The Android app asks for the camera permission when the user opens the camera in Scan to PDF, and photos stay on the phone. The iOS app requests no camera permission.',
           'For full consumer-facing policy language, review the ',
         ],
         linkAfterBullet: {
@@ -287,7 +291,7 @@ export default {
     // 48 chars (limit <= 60)
     title: 'Robindocs Changelog: Android, Web & iOS Releases',
     // 139 chars (limit 110-158)
-    description: 'Versioned release history for Robindocs across Android 1.0.0 to 1.1.0, 65 web tools on robindocs.com, and internal iOS TestFlight builds.',
+    description: 'Versioned release history for Robindocs across Android 1.0.0 to 1.2.0, 65 web tools on robindocs.com, and internal iOS TestFlight builds.',
     h1: 'Robindocs release changelog',
     lead: 'This changelog records verified production Android releases on Google Play, web platform milestones on robindocs.com, and internal iOS TestFlight builds. All dates follow GMT+7 and reflect actual repository release tags and commits.',
     introLinkPrefix: 'Install details and supported Android device requirements are maintained on the ',
@@ -295,6 +299,22 @@ export default {
     introLinkText: 'Google Play release details on robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'android-1-2-0',
+        platform: 'Android',
+        version: '1.2.0 (build 11)',
+        date: RELEASE_DATE,
+        status: 'Production · Google Play',
+        items: [
+          'Added 13 tools, so the Android app now has all 65 tools of the website: 58 run on the phone and 7 convert Office files on the server. New tools: Scan to PDF, Compare PDF, Translate PDF, AI PDF Summarizer, PDF to Excel, PDF to PowerPoint, PDF to EPUB, PDF to PDF/A, Markdown to PDF, HTML to PDF, EPUB to PDF, TIFF to PDF and SVG to PDF.',
+          'Added editing of existing PDF text. This needs Pro.',
+          'Scan to PDF asks for the camera permission when you open the camera. This is the first version that has a camera permission. Photos stay on the phone.',
+          'Translate PDF and AI PDF Summarizer use Google ML Kit on the phone. Translation downloads each language once. The summarizer appears only on phones that support it, for English, Japanese and Korean.',
+          'Includes the 20 tools of 1.1.0, which was available to internal testers only.',
+          'After a purchase that removes ads, tools no longer offer ad videos.',
+          'Fixes for stability, sign-in and conversion.',
+        ],
+      },
       {
         id: 'web-2026-12-08-in-place-text-edit',
         platform: 'Web (robindocs.com)',
@@ -307,7 +327,7 @@ export default {
           'Added a Word-style formatting toolbar (Font, Font size, Bold, Italic, Underline, Strikethrough, Text colour, alignment, Line spacing, Bulleted and Numbered lists), Add/move/resize/delete text blocks, Link frames / Unlink frame, and Flow text across pages.',
           'Added Table cell editing, whole-document Find & Replace (with overflow-safe match skipping), and Recognize text to edit (OCR) on scanned pages.',
           'Added live overflow warnings with save blocking until text fits, plus a digital signature warning ("Edit anyway") before modifying signed documents.',
-          'Android & iOS apps: in-place PDF text editing is coming soon.',
+          'The Android app got text editing in version 1.2.0. The iOS app will get it later.',
         ],
       },
       {
@@ -542,12 +562,12 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Which Robindocs tools work offline?',
-        a: 'All 16 tools in the released Android app run completely offline using the native pdfcore C++ engine, including built-in Latin OCR. Only the optional Vietnamese OCR pack and extra CJK form fonts download once on first use. On the web, all 58 browser tools execute locally after the page loads: pdfcore WebAssembly runs locally (PDF to PDF/A downloads 0 KB of extra fonts when fonts are already embedded, lazily fetching only required items from the 37-asset substitute pack otherwise), HEIC-to-PDF decodes locally across 3 tiers (Safari native createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, or lazy vendored hpvcd WASM), and Translate PDF / AI PDF Summarizer use desktop Chrome 138+ built-in on-device AI once the user clicks to download model weights (falling back to local pdf-to-text or ocr-pdf otherwise). The 7 Office-to-PDF tools require an internet connection to reach the conversion server.',
+        a: 'In the Android app, 58 of the 65 tools run on the phone, including Latin OCR. The Vietnamese OCR pack, extra fonts, translation languages and the summary model need internet for their first download. On the web, all 58 browser tools execute locally after the page loads: pdfcore WebAssembly runs locally (PDF to PDF/A downloads 0 KB of extra fonts when fonts are already embedded, lazily fetching only required items from the 37-asset substitute pack otherwise), HEIC-to-PDF decodes locally across 3 tiers (Safari native createImageBitmap, ISOBMFF + WebCodecs VideoDecoder, or lazy vendored hpvcd WASM), and Translate PDF / AI PDF Summarizer use desktop Chrome 138+ built-in on-device AI once the user clicks to download model weights (falling back to local pdf-to-text or ocr-pdf otherwise). The 7 Office-to-PDF tools require an internet connection to reach the conversion server.',
       },
       {
         id: 'where-files-go',
         q: 'Where do user files go during processing?',
-        a: 'For the 58 browser tools and all 16 Android app tools, PDF bytes, camera scan frames, and extracted text never leave the user device. When a user selects a file on a web tool landing page, it is stored temporarily in local browser storage only until the editor workspace opens it, then immediately deleted from storage; Scan to PDF keeps camera frames in local tab memory, Chrome 138+ Translate and Summarize AI APIs run strictly on-device with zero external text upload, and HEIC-to-PDF decodes locally in-tab across all 3 tiers. For the 7 Office converters (Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF), uploads travel over HTTPS to our server in Vietnam, stay strictly in RAM with zero disk writes, run in an isolated container with no internet access, and are deleted as soon as the request completes or fails.',
+        a: 'For the 58 browser tools and the 58 on-device Android tools, PDF bytes, camera scan frames, and extracted text never leave the user device. When a user selects a file on a web tool landing page, it is stored temporarily in local browser storage only until the editor workspace opens it, then immediately deleted from storage; Scan to PDF keeps camera frames in local tab memory, Chrome 138+ Translate and Summarize AI APIs run strictly on-device with zero external text upload, and HEIC-to-PDF decodes locally in-tab across all 3 tiers. For the 7 Office converters (Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF), uploads travel over HTTPS to our server in Vietnam, stay strictly in RAM with zero disk writes, run in an isolated container with no internet access, and are deleted as soon as the request completes or fails.',
       },
       {
         id: 'formats-and-limits',
@@ -566,8 +586,8 @@ export default {
       },
       {
         id: 'android-permissions',
-        q: 'Why do Android and iOS apps request zero camera or storage permissions?',
-        a: 'Robindocs for Android and iOS do not include camera scanning and rely exclusively on system file pickers (Storage Access Framework on Android), Share intents, and the system photo picker when inserting signature or page images. The mobile apps never ask for broad external storage, camera, microphone, location, contacts, or advertising ID permissions. Only the web Scan to PDF tool uses a browser camera stream, requested strictly when clicking Open camera (never on mount) and stopped on close or tab hide.',
+        q: 'Which permissions do the Android and iOS apps request?',
+        a: 'The Android app asks for the camera permission only when you open the camera in Scan to PDF. Photos stay on the phone. The iOS app has no camera scan and requests no camera permission. Both apps open files through system file pickers (Storage Access Framework on Android), Share intents, and the system photo picker when inserting signature or page images. The mobile apps never ask for broad external storage, microphone, location, contacts, or advertising ID permissions. On the web, Scan to PDF asks for the camera when you click Open camera and stops the stream when you close the camera or hide the tab.',
       },
       {
         id: 'why-five-server-tools',

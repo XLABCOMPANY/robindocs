@@ -4,6 +4,9 @@
  *    URLs from `robindocs-guide/scripts/ref/pt-br.json` (no trailing slashes), and 100% unique anchor texts.
  */
 
+// RELEASE DATE: set the real day of the Android 1.2.0 release here.
+const RELEASE_DATE = '2026-12-31';
+
 export default {
   meta: {
     code: 'pt-br',
@@ -20,8 +23,8 @@ export default {
     breadcrumbLabel: 'Navegação estrutural',
     onThisPage: 'Nesta página',
     lastUpdatedLabel: 'Atualizado',
-    lastUpdatedDate: '2026-12-07',
-    pageUpdatedDates: { 'changelog/': '2026-12-08' },
+    lastUpdatedDate: RELEASE_DATE,
+    pageUpdatedDates: { 'licenses/': '2026-12-07' },
   },
 
   nav: {
@@ -64,7 +67,7 @@ export default {
 
   common: {
     playCtaHome: 'Baixar app Android no Google Play',
-    playCtaChangelog: 'Instalar Android 1.1.0 no Google Play',
+    playCtaChangelog: 'Instalar o Android 1.2.0 no Google Play',
     allChangesLink: 'Histórico completo de versões',
     readMoreArchitecture: 'Ler arquitetura do pdfcore e servidor',
     readMoreLicenses: 'Inspecionar lista de dependências permissivas',
@@ -81,9 +84,9 @@ export default {
     // 55 chars (<= 60)
     title: 'Documentação Técnica Robindocs: Arquitetura e Versões',
     // 143 chars (110-158)
-    description: 'Visão técnica do Robindocs: 65 ferramentas PDF web (58 navegador, 7 servidor), 52 ferramentas Android offline, arquitetura, versões e licenças.',
+    description: 'Visão técnica do Robindocs: 65 ferramentas PDF web (58 navegador, 7 servidor), 65 no Android, arquitetura, versões e licenças.',
     h1: 'Documentação para desenvolvedores Robindocs',
-    lead: 'O Robindocs é um leitor, editor e conversor de PDF desenvolvido pela XLAB sobre o pdfcore, um motor interno em C++20 construído sobre PDFium e qpdf. A plataforma web executa 65 ferramentas PDF ativas mais 1 central de conversão de formatos (66 páginas, 33 conversores) em 10 idiomas, enquanto o aplicativo Android entrega 52 ferramentas offline no Google Play e a versão iOS está em preparação.',
+    lead: 'Robindocs é um leitor, editor e conversor de PDF desenvolvido pela XLAB sobre o pdfcore, um motor C++20 próprio construído sobre PDFium e qpdf. A plataforma web oferece 65 ferramentas PDF e 1 central de conversão de formatos (66 páginas, 33 conversores) em 10 idiomas. O app Android no Google Play tem as mesmas 65 ferramentas (58 no aparelho e 7 no servidor), e a versão iOS está em preparação.',
     actions: {
       architecture: 'Arquitetura do sistema',
       changelog: 'Histórico de versões',
@@ -91,19 +94,19 @@ export default {
     metricsAriaLabel: 'Especificações técnicas',
     metrics: [
       { value: '65 + 1', label: 'Ferramentas web + conversor central', detail: '58 rodam em WASM/IA no navegador, 7 conversores Office rodam na RAM do servidor' },
-      { value: '52', label: 'Ferramentas Android offline', detail: 'Android 7.0+ (arm64-v8a), versão 1.1.0 (build 9)' },
+      { value: '65', label: 'Ferramentas no Android', detail: '58 rodam no celular, 7 conversores do Office usam o servidor. Android 7.0+ (arm64-v8a), versão 1.2.0 (build 11)' },
       { value: '10', label: 'Idiomas suportados', detail: 'en, vi, id, pt-br, es, de, fr, ja, ko, zh-cn' },
       { value: '0 GPL', label: 'Pilha 100% permissiva', detail: 'Somente BSD, MIT, Apache-2.0, zlib e SIL OFL 1.1' },
     ],
     latestRelease: {
       heading: 'Último lançamento móvel',
-      version: 'Android 1.1.0 (build 9)',
-      date: '2026-12-05',
-      summary: 'Resolve caminhos reais do provedor de documentos nos detalhes do arquivo e impede que referenciadores de intent da Play Store ou do launcher persistam em aberturas futuras.',
+      version: 'Android 1.2.0 (build 11)',
+      date: RELEASE_DATE,
+      summary: 'O app Android agora tem todas as 65 ferramentas do site e edita o texto existente de um PDF com o Pro.',
       bullets: [
-        'Exibe caminhos reais de pasta ou um rótulo separado de origem compartilhada ao abrir PDFs de aplicativos de mensagens e e-mail.',
-        'Restringe a captura do referenciador de intent estritamente às ações VIEW, EDIT e SEND que carregam um URI de arquivo.',
-        'Dá sequência ao Android 1.0.2 (build 6) com fontes CJK sob demanda para formulários, avisos de glifos ausentes e confirmação de salvamento seguro.',
+        'Adiciona Digitalizar para PDF, Comparar PDF, Traduzir PDF e, em celulares compatíveis, Resumir PDF com IA.',
+        'Converte PDF para Excel, PowerPoint, PDF/A e EPUB, e Markdown, HTML, EPUB, TIFF e SVG para PDF.',
+        'Pede a permissão da câmera somente quando você abre a câmera em Digitalizar para PDF.',
       ],
     },
     platformSection: {
@@ -126,8 +129,8 @@ export default {
         {
           surface: 'Android (com.xlab.robindocs)',
           stack: 'Kotlin, Jetpack Compose, Material 3, JNI pdfcore',
-          execution: '52 ferramentas lançadas rodam offline no aparelho; zero permissões de armazenamento ou câmera',
-          status: 'No ar no Google Play (1.1.0, build 9)',
+          execution: '58 ferramentas rodam no celular e 7 usam o servidor; sem permissão de armazenamento; câmera apenas para Digitalizar para PDF',
+          status: 'Disponível no Google Play (1.2.0, build 11)',
         },
         {
           surface: 'iOS e Mac Apple silicon',
@@ -156,7 +159,7 @@ export default {
         {
           key: 'changelog',
           title: 'Histórico de versões',
-          summary: 'Registro versionado cobrindo Android 1.0.0 a 1.1.0, lançamentos web em robindocs.com e marcos internos de TestFlight no iOS.',
+          summary: 'Histórico de versões verificado do Android 1.0.0 ao 1.2.0, lançamentos web no robindocs.com e marcos internos do TestFlight no iOS.',
           href: 'changelog/',
           cta: 'Ver histórico',
         },
@@ -186,14 +189,14 @@ export default {
     // 53 chars (<= 60)
     title: 'Arquitetura Robindocs: pdfcore WASM e RAM do Servidor',
     // 139 chars (110-158)
-    description: 'Veja como o Robindocs executa 58 ferramentas web e 52 Android localmente via pdfcore, enquanto 7 conversores Office operam em RAM isolada.',
+    description: 'Veja como o Robindocs roda 58 ferramentas no navegador e 58 no Android localmente com pdfcore, e 7 conversores do Office na RAM do servidor.',
     h1: 'Arquitetura do sistema Robindocs',
-    lead: 'O Robindocs divide a execução de documentos em dois caminhos determinísticos conforme os requisitos de formato. Todas as 58 ferramentas PDF e de IA do Chrome no navegador e as 52 ferramentas lançadas no app Android rodam localmente no dispositivo sem enviar arquivos, enquanto 7 conversores Office para PDF processam arquivos na RAM isolada do servidor e os apagam ao concluir.',
+    lead: 'O Robindocs divide o processamento de documentos em dois caminhos definidos pelo formato. Todas as 58 ferramentas PDF e Chrome AI do navegador e todas as 58 ferramentas no aparelho do app Android rodam localmente sem enviar documentos. Os 7 conversores de Office para PDF passam os arquivos pela RAM isolada do servidor e os apagam ao terminar.',
     diagram: {
       heading: 'Fluxo de processamento de documentos',
       caption: 'Figura 1: Caminho de execução local pdfcore versus fluxo de conversão Office isolado somente em RAM.',
       ariaLabel: 'Diagrama de fluxo arquitetural mostrando o processamento local do pdfcore no navegador ou Android ao lado do fluxo isolado Go e Gotenberg em RAM para Office para PDF',
-      localTitle: 'Caminho A · Dispositivo e Navegador (58 Web + 45 Android)',
+      localTitle: 'Caminho A · No aparelho e no navegador (58 Web + 58 Android)',
       localSub: 'Zero envio de arquivos · Roda offline após carregar',
       localStep1: '1. Entrada do arquivo',
       localStep1Detail: 'Seletor do sistema / Arrastar (<= 100 MB)',
@@ -223,7 +226,8 @@ export default {
           'Digitalizar para PDF solicita acesso à câmera apenas ao clique do usuário (nunca ao montar a página, encerrando ao fechar ou ocultar a aba), inclui alternativa de envio de fotos locais (até 50 páginas / 100 MB) com ajuste de perspectiva em 4 cantos e filtros, enquanto o Inspetor de PDF funciona somente leitura em 6 abas com limites de 500 páginas e 8.000 objetos além de exportação JSON e CSV UTF-8 BOM protegido contra fórmulas.',
           'HEIC para PDF decodifica localmente em um fluxo de 3 camadas: createImageBitmap nativo no Safari, analisador ISOBMFF junto ao WebCodecs VideoDecoder (convertendo Display P3 para sRGB) e um fallback WebAssembly hpvcd (v0.3.6) incorporado e carregado sob demanda quando nem HEIC nativo nem WebCodecs HEVC estão disponíveis.',
           'Traduzir PDF e Resumir PDF com IA rodam no dispositivo no Chrome 138+ para desktop pelas APIs integradas Translator, LanguageDetector e Summarizer (baixando pesos do modelo somente ao clique do usuário, com zero envio externo de texto) e recorrem ao pdf-to-text ou ocr-pdf local nos demais navegadores.',
-          'No aplicativo Android, todas as 52 ferramentas lançadas funcionam offline; apenas o pacote opcional de OCR vietnamita e fontes extras CJK para formulários são baixados no primeiro uso.',
+          'No app Android, 58 ferramentas rodam no celular. O pacote de OCR em vietnamita, as fontes extras, os idiomas de tradução e o modelo de resumo precisam de internet no primeiro download.',
+          'No Android, Traduzir PDF e Resumir PDF com IA usam o Google ML Kit. O arquivo e o texto dele não são enviados ao Google. O resumo aparece somente em celulares compatíveis.',
         ],
       },
       {
@@ -244,7 +248,7 @@ export default {
         bullets: [
           'Escolha de tema, idioma da interface e estado de consentimento analítico no EEE/Reino Unido/Suíça persistem localmente no armazenamento do navegador.',
           'Cópias de recuperação de falhas no Android ficam no armazenamento privado do aplicativo e são excluídas dos backups em nuvem do dispositivo.',
-          'Digitalizar para PDF solicita acesso à câmera do navegador apenas quando o usuário clica em Abrir câmera e mantém os quadros capturados na memória local da aba; os aplicativos Android e iOS continuam exigindo zero permissões de câmera.',
+          'Digitalizar para PDF pede acesso à câmera do navegador somente quando o usuário clica em Abrir câmera e mantém as capturas na memória local da aba. O app Android pede a permissão da câmera quando o usuário abre a câmera em Digitalizar para PDF, e as fotos ficam no celular. O app iOS não pede permissão de câmera.',
           'Para consultar o texto integral da política voltada ao consumidor, leia a ',
         ],
         linkAfterBullet: {
@@ -282,7 +286,7 @@ export default {
     // 50 chars (<= 60)
     title: 'Histórico de Versões Robindocs: Android, Web e iOS',
     // 139 chars (110-158)
-    description: 'Histórico versionado de lançamentos do Robindocs abrangendo Android 1.0.0 a 1.1.0, 65 ferramentas web em robindocs.com e TestFlight iOS.',
+    description: 'Histórico de versões do Robindocs: Android 1.0.0 a 1.2.0, 65 ferramentas web no robindocs.com e builds internas do TestFlight para iOS.',
     h1: 'Histórico de lançamentos do Robindocs',
     lead: 'Este registro documenta lançamentos verificados em produção no Google Play para Android, marcos da plataforma web em robindocs.com e compilações internas de TestFlight no iOS. Todas as datas seguem GMT+7 e refletem tags e commits reais do repositório.',
     introLinkPrefix: 'Instruções de instalação e requisitos de aparelhos Android compatíveis ficam na ',
@@ -290,6 +294,22 @@ export default {
     introLinkText: 'página de download e detalhes do app Android no robindocs.com',
     introLinkSuffix: '.',
     releases: [
+      {
+        id: 'android-1-2-0',
+        platform: 'Android',
+        version: '1.2.0 (build 11)',
+        date: RELEASE_DATE,
+        status: 'Produção · Google Play',
+        items: [
+          'Adicionadas 13 ferramentas, então o app Android agora tem todas as 65 ferramentas do site: 58 rodam no celular e 7 convertem arquivos do Office no servidor. Ferramentas novas: Digitalizar para PDF, Comparar PDF, Traduzir PDF, Resumir PDF com IA, PDF para Excel, PDF para PowerPoint, PDF para EPUB, PDF para PDF/A, Markdown para PDF, HTML para PDF, EPUB para PDF, TIFF para PDF e SVG para PDF.',
+          'Adicionada a edição do texto existente de um PDF. Isso exige o Pro.',
+          'Digitalizar para PDF pede a permissão da câmera quando você abre a câmera. Esta é a primeira versão com permissão de câmera. As fotos ficam no celular.',
+          'Traduzir PDF e Resumir PDF com IA usam o Google ML Kit no celular. Cada idioma de tradução é baixado uma vez. O resumo aparece somente em celulares compatíveis, em inglês, japonês e coreano.',
+          'Inclui as 20 ferramentas da versão 1.1.0, que estava disponível apenas para testadores internos.',
+          'Depois de uma compra que remove anúncios, as ferramentas não oferecem mais vídeos com anúncios.',
+          'Correções de estabilidade, login e conversão.',
+        ],
+      },
       {
         id: 'web-2026-12-08-in-place-text-edit',
         platform: 'Web (robindocs.com)',
@@ -302,7 +322,7 @@ export default {
           'Adicionou barra de formatação estilo Word (Fonte, Tamanho da fonte, Negrito, Itálico, Sublinhado, Tachado, Cor do texto, alinhamento, Espaçamento entre linhas, listas com marcadores e numeradas), adicionar/mover/redimensionar/excluir blocos, Conectar quadros / Desconectar quadro e Fluir texto entre páginas.',
           'Adicionou edição de Célula da tabela, Localizar e substituir em todo o documento (pulando trechos que causariam estouro) e Reconhecer texto para editar (OCR) em páginas digitalizadas.',
           'Adicionou proteção contra estouro ao vivo que bloqueia o salvamento até o texto caber, além de aviso de assinatura digital ("Editar mesmo assim") antes de alterar documentos assinados.',
-          'Apps Android e iOS: edição direta de texto em PDF em breve.',
+          'O app Android ganhou a edição de texto na versão 1.2.0. O app iOS vai recebê-la depois.',
         ],
       },
       {
@@ -537,12 +557,12 @@ export default {
       {
         id: 'offline-behavior',
         q: 'Quais ferramentas do Robindocs funcionam offline?',
-        a: 'Todas as 16 ferramentas do aplicativo Android lançado rodam totalmente offline usando o motor C++ nativo pdfcore, incluindo o OCR em alfabeto latino integrado. Apenas o pacote opcional de OCR vietnamita e fontes CJK extras de formulário são baixados uma vez no primeiro uso. Na web, todas as 58 ferramentas de navegador executam localmente após o carregamento: o pdfcore WebAssembly roda localmente (PDF para PDF/A baixa 0 KB de fontes extras quando as fontes já estão incorporadas, buscando sob demanda apenas os itens necessários do pacote de 37 ativos substitutos), HEIC para PDF decodifica localmente em 3 camadas (createImageBitmap nativo no Safari, ISOBMFF + WebCodecs VideoDecoder ou hpvcd WASM incorporado sob demanda) e Traduzir PDF / Resumir PDF com IA usam a IA integrada no dispositivo do Chrome 138+ desktop após o usuário clicar para baixar pesos do modelo (recorrendo a pdf-to-text ou ocr-pdf localmente nos demais casos). As 7 ferramentas Office para PDF exigem conexão para alcançar o servidor de conversão.',
+        a: 'No app Android, 58 das 65 ferramentas rodam no celular, incluindo o OCR do alfabeto latino. O pacote de OCR em vietnamita, as fontes extras, os idiomas de tradução e o modelo de resumo precisam de internet no primeiro download. Na web, todas as 58 ferramentas de navegador executam localmente após o carregamento: o pdfcore WebAssembly roda localmente (PDF para PDF/A baixa 0 KB de fontes extras quando as fontes já estão incorporadas, buscando sob demanda apenas os itens necessários do pacote de 37 ativos substitutos), HEIC para PDF decodifica localmente em 3 camadas (createImageBitmap nativo no Safari, ISOBMFF + WebCodecs VideoDecoder ou hpvcd WASM incorporado sob demanda) e Traduzir PDF / Resumir PDF com IA usam a IA integrada no dispositivo do Chrome 138+ desktop após o usuário clicar para baixar pesos do modelo (recorrendo a pdf-to-text ou ocr-pdf localmente nos demais casos). As 7 ferramentas Office para PDF exigem conexão para alcançar o servidor de conversão.',
       },
       {
         id: 'where-files-go',
         q: 'Para onde vão os arquivos do usuário durante o processamento?',
-        a: 'Nas 58 ferramentas de navegador e nas 16 ferramentas do app Android, os bytes do PDF, os quadros da câmera de digitalização e o texto extraído nunca saem do dispositivo do usuário. Ao selecionar um arquivo na página de entrada web, ele fica guardado temporariamente no armazenamento local do navegador apenas até a aba do editor carregá-lo, sendo apagado logo em seguida; Digitalizar para PDF mantém os quadros da câmera na memória local da aba, as APIs de IA Traduzir e Resumir no Chrome 138+ rodam estritamente no dispositivo com zero envio externo de texto, e HEIC para PDF decodifica localmente na aba em todas as 3 camadas. Nos 7 conversores Office (Word, Excel, PowerPoint, ODT, RTF, ODS e ODP para PDF), o envio vai por HTTPS ao nosso servidor no Vietnã, permanece estritamente em RAM sem gravação em disco, roda em contêiner isolado sem acesso à internet e é apagado ao concluir ou falhar a requisição.',
+        a: 'Nas 58 ferramentas de navegador e nas 58 ferramentas no aparelho do Android, os bytes do PDF, os quadros da câmera de digitalização e o texto extraído nunca saem do dispositivo do usuário. Ao selecionar um arquivo na página de entrada web, ele fica guardado temporariamente no armazenamento local do navegador apenas até a aba do editor carregá-lo, sendo apagado logo em seguida; Digitalizar para PDF mantém os quadros da câmera na memória local da aba, as APIs de IA Traduzir e Resumir no Chrome 138+ rodam estritamente no dispositivo com zero envio externo de texto, e HEIC para PDF decodifica localmente na aba em todas as 3 camadas. Nos 7 conversores Office (Word, Excel, PowerPoint, ODT, RTF, ODS e ODP para PDF), o envio vai por HTTPS ao nosso servidor no Vietnã, permanece estritamente em RAM sem gravação em disco, roda em contêiner isolado sem acesso à internet e é apagado ao concluir ou falhar a requisição.',
       },
       {
         id: 'formats-and-limits',
@@ -561,8 +581,8 @@ export default {
       },
       {
         id: 'android-permissions',
-        q: 'Por que os apps Android e iOS solicitam zero permissões de câmera ou armazenamento?',
-        a: 'O Robindocs para Android e iOS não inclui digitalização por câmera e utiliza exclusivamente o seletor de arquivos do sistema (Storage Access Framework no Android), intents de compartilhamento e o seletor de fotos do sistema ao inserir assinaturas ou páginas. Os apps móveis nunca pedem acesso amplo ao armazenamento externo, câmera, microfone, localização, contatos ou ID de publicidade. Apenas a ferramenta web Digitalizar para PDF usa transmissão da câmera do navegador, solicitada estritamente ao clicar em Abrir câmera (nunca ao abrir a página) e encerrada ao fechar ou ocultar a aba.',
+        q: 'Quais permissões os apps Android e iOS pedem?',
+        a: 'O app Android pede a permissão da câmera somente quando você abre a câmera em Digitalizar para PDF. As fotos ficam no celular. O app iOS não digitaliza com a câmera e não pede permissão de câmera. Os dois apps abrem arquivos pelos seletores de arquivo do sistema (Storage Access Framework no Android), por intenções de compartilhamento e pelo seletor de fotos do sistema ao inserir imagens de assinatura ou de página. Os apps móveis nunca pedem acesso amplo ao armazenamento externo, microfone, localização, contatos ou ID de publicidade. Na web, Digitalizar para PDF pede a câmera quando você clica em Abrir câmera e interrompe o fluxo quando você fecha a câmera ou oculta a aba.',
       },
       {
         id: 'why-five-server-tools',

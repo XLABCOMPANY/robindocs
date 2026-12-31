@@ -16,33 +16,44 @@
 
 ---
 
-Robindocs lets users read, edit text in place (on the web), annotate, fill forms, sign, organize, compress, and convert PDF files across the web and mobile devices. It is developed and operated by [XLAB](https://xlabcompany.com/) on `pdfcore`, an in-house C++20 engine built over PDFium and qpdf. This repository holds the public developer documentation, architecture diagrams, release changelog, and static build scripts.
+Robindocs lets users read, edit text in place, annotate, fill forms, sign, organize, compress, and convert PDF files across the web and mobile devices. It is developed and operated by [XLAB](https://xlabcompany.com/) on `pdfcore`, an in-house C++20 engine built over PDFium and qpdf. This repository holds the public developer documentation, architecture diagrams, release changelog, and static build scripts.
 
 > **Official channel.** Robindocs for Android is [distributed on Google Play](https://play.google.com/store/apps/details?id=com.xlab.robindocs&referrer=utm_source%3Dgithub.com%26utm_medium%3Dweb%26utm_campaign%3Drobindocs%26utm_content%3Dreadme), its official distribution channel. This repository does not offer an APK download.
 
 ## Platform scope
 
 - **Web (`robindocs.com`)**: `65` live PDF tools (`58` client-side browser WebAssembly / Chrome AI tools + `7` isolated RAM-only Office-to-PDF converters) plus `1` [browser PDF format conversion catalog](https://robindocs.com/pdf-converter) (`66` live pages, `33` converters: `20` to-PDF + `13` from-PDF) across 10 languages.
-- **Android (`com.xlab.robindocs`)**: `52` tools in v1.1.0 (`45` on-device tools running natively via JNI `pdfcore` + `7` Office-to-PDF server converters) on Android 7.0+ (`arm64-v8a`), with zero storage, camera, microphone, location, contacts, or advertising ID permissions (does not include camera scan).
+- **Android (`com.xlab.robindocs`)**: `65` tools in v1.2.0 (`58` on-device tools + `7` Office-to-PDF server converters) on Android 7.0+ (`arm64-v8a`). The app asks for the camera permission only when you open the camera in Scan to PDF. It requests no storage, microphone, location, contacts, or advertising ID permission.
 - **iOS & Apple silicon Mac**: Native SwiftUI/UIKit + PencilKit client currently in internal TestFlight builds `1–5` (coming soon to the App Store; zero camera permissions).
 
 ## Architecture summary
 
 Robindocs separates document processing into two paths:
 
-1. **On-device & browser (`pdfcore` C++20 / WASM / Chrome AI)**: `58` browser tools (up to 100 MB per file, including `fynepdf-pdfa` PDF/A-2b/3b archival conversion with lazy 37-asset substitute font loading and strict `conforms !== true` download blocking, `scan-to-pdf` with click-gated local camera and 50-page/100 MB photo fallback, `pdf-inspector` read-only 6-tab inspection, 3-tier local HEIC decoding with lazy `hpvcd` WASM fallback, and desktop Chrome 138+ built-in AI for translation/summarization) and all `45` on-device Android tools process files locally without uploading document bytes. Native apps use incremental append-only saves so earlier digital signatures remain verifiable while flagging subsequent edits.
+1. **On-device & browser (`pdfcore` C++20 / WASM / Chrome AI)**: `58` browser tools (up to 100 MB per file, including `fynepdf-pdfa` PDF/A-2b/3b archival conversion with lazy 37-asset substitute font loading and strict `conforms !== true` download blocking, `scan-to-pdf` with click-gated local camera and 50-page/100 MB photo fallback, `pdf-inspector` read-only 6-tab inspection, 3-tier local HEIC decoding with lazy `hpvcd` WASM fallback, and desktop Chrome 138+ built-in AI for translation/summarization) and all `58` on-device Android tools process files locally without uploading document bytes. Native apps use incremental append-only saves so earlier digital signatures remain verifiable while flagging subsequent edits.
 2. **Isolated Office conversion in RAM (`7` server tools)**: Word, Excel, PowerPoint, ODT, RTF, ODS, and ODP to PDF conversions verify callers with Cloudflare Turnstile (web) or Firebase App Check (Play Integrity / App Attest), hold uploads strictly in RAM with zero disk writes inside isolated Gotenberg containers without internet access, and delete input and output immediately when the request ends.
 
 Full architecture diagram and lifecycle details: [Robindocs engine and server architecture](https://xlabcompany.github.io/robindocs/architecture/).
 
 ## Latest release
 
+<!-- RELEASE DATE: set the real day of the Android 1.2.0 release on the next line. -->
+**Android 1.2.0 (build 11) · 2026-12-31**
+
+- Added 13 tools, so the Android app now has all 65 tools of the website: 58 run on the phone and 7 convert Office files on the server. New tools: Scan to PDF, Compare PDF, Translate PDF, AI PDF Summarizer, PDF to Excel, PDF to PowerPoint, PDF to EPUB, PDF to PDF/A, Markdown to PDF, HTML to PDF, EPUB to PDF, TIFF to PDF and SVG to PDF.
+- Added editing of existing PDF text. This needs Pro.
+- Scan to PDF asks for the camera permission when you open the camera. This is the first version that has a camera permission. Photos stay on the phone.
+- Translate PDF and AI PDF Summarizer use Google ML Kit on the phone. Translation downloads each language once. The summarizer appears only on phones that support it, for English, Japanese and Korean.
+- Includes the 20 tools of 1.1.0, which was available to internal testers only.
+- After a purchase that removes ads, tools no longer offer ad videos.
+- Fixes for stability, sign-in and conversion.
+
 **Web (`robindocs.com`) Word-like in-place PDF text editing · 2026-12-08**
 
 - Shipped Word-like in-place PDF text editing on `/edit-pdf` (powered by `pdfcore 0.13`): opens on the default **Edit text** tab so users can click existing paragraphs to rewrite text directly with automatic reflow inside frames.
 - Added 4-tier lazy font matching (OFL/Apache, not bundled into WASM): embedded document fonts first, then 30 open-source font families (Be Vietnam Pro, Roboto, Inter, and more), metric-compatible packs (Liberation, Carlito, Caladea, Gelasio, Selawik), and Noto fallback with substitution notices.
 - Added full Word-style text formatting, Link frames & flow across pages, Add/move/resize/delete text blocks, table cell editing, whole-document Find & Replace, OCR-to-edit on scanned pages, overflow protection, and digital signature warnings (`Edit anyway`).
-- Android & iOS apps: in-place PDF text editing is coming soon.
+- The Android app got text editing in version 1.2.0. The iOS app will get it later.
 
 **Web (`robindocs.com`) Desktop workspace overhaul · 2026-12-07**
 
